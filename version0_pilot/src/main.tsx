@@ -15,6 +15,9 @@ const WalkLab = lazy(() => import('./experiments/04-city/WalkLab'))
 const ViewLab = lazy(() => import('./experiments/04-city/ViewLab'))
 const Environment = lazy(() => import('./experiments/05-environment'))
 const LakeLab = lazy(() => import('./experiments/05-environment/LakeLab'))
+const PivotLab = lazy(() => import('./experiments/06-animation'))
+const ImportLab = lazy(() => import('./experiments/06-animation/ImportLab'))
+const MotionLab = lazy(() => import('./experiments/06-animation/MotionLab'))
 const routes = [
   { hash: '#00-map', title: '잠실과 한강 일대', scene: MapLab },
   { hash: '#01-basic-scene', title: '좌표와 카메라 투영', scene: BasicScene },
@@ -26,6 +29,9 @@ const routes = [
   { hash: '#04-view', title: '타워와 호수', scene: ViewLab },
   { hash: '#05-environment', title: '정오와 노을, 밤', scene: Environment },
   { hash: '#05-lake', title: '호수와 음향', scene: LakeLab },
+  { hash: '#06-animation', title: '캐릭터와 피벗', scene: PivotLab },
+  { hash: '#06-import', title: '캐릭터 교체', scene: ImportLab },
+  { hash: '#06-motion', title: '모션 전환', scene: MotionLab },
 ]
 const currentPhase = () => routes.find((route) => route.hash === location.hash) ?? routes[0]
 

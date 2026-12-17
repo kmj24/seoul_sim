@@ -1,6 +1,6 @@
-import { Sunset, BookOpen, Building2, Box, Atom, Footprints, Map, Orbit } from 'lucide-react'
+import { Bot, Sunset, BookOpen, Building2, Box, Atom, Footprints, Map, Orbit } from 'lucide-react'
 
-export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5; onHelp: () => void }) {
+export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5 | 6; onHelp: () => void }) {
   return (
     <header>
       <div className="wrap">
@@ -36,6 +36,10 @@ export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5; onHelp
           <a href="#05-environment" aria-current={phase === 5 ? 'page' : undefined}>
             <Sunset />
             P5 빛 실험
+          </a>
+          <a href="#06-animation" aria-current={phase === 6 ? 'page' : undefined}>
+            <Bot />
+            P6 캐릭터
           </a>
         </nav>
         <button className="help" onClick={onHelp}>

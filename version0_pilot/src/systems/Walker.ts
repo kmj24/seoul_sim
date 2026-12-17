@@ -51,18 +51,26 @@ export class Walker {
   dropped = 0
   face: Face | null = null
   constructor(
-    blocks: Solid[],
+    blocks: (Solid | { plane: true; y: number; ignoreCamera?: boolean })[],
     private safeGround: GroundTest,
     start: Position,
     sensor?: R.ColliderDesc,
   ) {
     this.world.timestep = dt
-    blocks.forEach(({ x, y, z, w, h, d, tilt = 0 }, i) => {
-      const collider = this.world.createCollider(
-        R.ColliderDesc.cuboid(w / 2, h / 2, d / 2)
-          .setTranslation(x, y, z)
-          .setRotation({ x: Math.sin(tilt / 2), y: 0, z: 0, w: Math.cos(tilt / 2) }),
-      )
+    blocks.forEach((block, i) => {
+      // 평지 전용 실험은 무한 수평면을 사용한다. 도시는 기존의 유한 상자를 유지한다.
+      const description =
+        'plane' in block
+          ? new R.ColliderDesc(new R.HalfSpace({ x: 0, y: 1, z: 0 })).setTranslation(0, block.y, 0)
+          : R.ColliderDesc.cuboid(block.w / 2, block.h / 2, block.d / 2)
+              .setTranslation(block.x, block.y, block.z)
+              .setRotation({
+                x: Math.sin((block.tilt ?? 0) / 2),
+                y: 0,
+                z: 0,
+                w: Math.cos((block.tilt ?? 0) / 2),
+              })
+      const collider = this.world.createCollider(description)
       if (blocks[i].ignoreCamera) this.cameraExcluded.add(collider.handle)
       this.indices.set(collider.handle, i)
       this.solids.push(collider)

@@ -1116,3 +1116,20 @@ code {
   .phase-links{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
   .phase-links a{font-size:12px}
 }
+
+@media(max-width:1350px){
+  .phase-links a{padding-inline:8px}
+  .logo small,.logo i{display:none}
+}
+@media(max-width:1120px){
+  .phase-links svg{display:none}
+}
+@media(max-width:900px){
+  header .wrap{height:auto;padding:12px 0 10px;flex-wrap:wrap;row-gap:12px}
+  .phase-links{order:3;width:100%}
+  .phase-links a{flex:1;padding:8px 0}
+}
+@media(max-width:610px){
+  .phase-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  .phase-links a{font-size:clamp(10px,2.8vw,12px);white-space:nowrap}
+}

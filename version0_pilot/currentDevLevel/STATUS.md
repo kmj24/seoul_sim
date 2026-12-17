@@ -1,21 +1,21 @@
 # 파일럿 상태 · V0
 
-**다음 작업은 [P6 / L12 · GLB와 피벗](phases/P6.md#l12)**이다.
+**다음 작업은 [P7 / L14 · NPC와 지도](phases/P7.md#l14)**다.
 
 | 항목 | 현재 값 |
 |---|---|
-| 최신 기록 | [S013](SESSION_LOG.md#s013) · 이전 [S012](SESSION_LOG.md#s012) |
-| 진척 | 11 / 20개 · 55% · P0~P5 완료, P6~P9 미착수 |
-| 실행 | version0_pilot에서 npm run dev · [실험 메뉴](../README.md) · 미리보기 [빛 실험](http://127.0.0.1:4173/#05-environment) · [호수와 음향](http://127.0.0.1:4173/#05-lake) |
-| 검증 | Vitest 112개, 타입 검사와 정적 빌드 통과. 내장 브라우저에서 효과 전환, 측정, 확대·복원과 음원 정리 확인 |
-| 제약 | 300m 가상 도시와 합성음. Playwright용 Chromium은 macOS Mach 포트 권한으로 실행 불가. L07과 L11의 파일 다운로드 완료는 미확인 |
+| 최신 기록 | [S017 모션 전환](SESSION_LOG.md#s017) · 이전 [S016](SESSION_LOG.md#s016) · [누적 현황](PROGRESS.md) |
+| 진척 | 13 / 20개 · 65% · P0~P6 및 추가 실험 L12.5 완료, P7~P9 미착수 |
+| 실행 | version0_pilot에서 npm run dev · [실험 메뉴](../README.md) · [모션 전환](http://127.0.0.1:4173/#06-motion) · [도시 보행](http://127.0.0.1:4173/#04-walk) |
+| 검증 | Vitest 16개 파일 138개, 타입 검사와 빌드 통과. 브라우저에서 7개 측정 조건과 모아 설정 복원, 장면 왕복 확인 |
+| 제약 | L13은 독립 평지 트랙이며 누리만 발 오차를 측정한다. 독립 Chromium의 macOS Mach 포트 권한 문제로 E2E 16건 미실행. 세부 미검증 범위는 누적 현황 참조 |
 | 시간 | 실제 투입 시간 미기록 |
 
-1. [S013](SESSION_LOG.md#s013), [P6](phases/P6.md), [모델 노트](../../learning/08_ANIMATION.md)를 읽고 npm test로 기준선을 확인한다.
-2. src/systems/Walker.ts와 src/experiments/03-physics/의 계단 및 캡슐 기준을 확인한다. 테스트 캐릭터의 출처와 사용 범위를 문서화한다.
-3. src/experiments/06-animation/에서 GLB를 읽고 발 위치·앞 방향·스케일을 별도 부모 그룹에서 맞춘다. 충돌체와 뼈대를 함께 표시한다.
-4. 정면·측면·계단 위에서 발 위치를 비교하고 모델을 숨겨도 같은 입력의 이동 거리와 충돌 결과가 일치하는지 측정한다. S014와 학습 노트에 단위·축·오프셋과 결과를 남긴다. 모션 전환은 L13이다.
+## S018 시작 순서
 
-S008에서 복구한 파일럿과 학습 노트를 사용한다. 디스크에서 누락된 루트 문서와 다른 버전의 사본은 L10 백업에서 이어서 L11 전체 ZIP에 포함한다.
+1. [S017](SESSION_LOG.md#s017), [P7](phases/P7.md#l14), [게임 시스템 노트](../../learning/09_GAME_SYSTEM.md)를 읽고 version0_pilot에서 npm test로 기준선을 확인한다.
+2. [P4 도시](../src/experiments/04-city/district.ts), [동선](../src/experiments/04-city/routes.ts), [보행](../src/experiments/04-city/WalkLab.tsx), [구도](../src/experiments/04-city/framing.ts)를 살핀다. 300m 가상 도시의 m 단위 좌표를 사용한다.
+3. 안내원 1명과 경유점을 걷는 시민 2명을 준비한다. [L13 동작](../src/experiments/06-animation/motion.ts)의 Animator를 활용할 때는 도시의 수평 변위와 접지를 전달한다. 직선 트랙과 평지 전용 보정은 분리한다.
+4. E 대화의 거리·시야·대상 선택을 검사한다. 둘이 겹쳐도 한 명만 선택되는지, 벽 뒤 인물을 배제하는지, 북쪽 이동이 미니맵 상단과 일치하는지 확인한다. 사진 의뢰는 L15, 저장 실패와 재접속은 L16에서 다룬다.
 
-[전체 작업표](README.md) · [파일럿 범위](../PROJECT_PLAN.md)
+[전체 작업표](README.md) · [파일럿 범위](../PROJECT_PLAN.md) · [지도 축척](../MAP.md)

@@ -1,0 +1,285 @@
+.glb-library,
+.glb-tools,
+.glb-tools > div,
+.glb-line,
+.glb-tabs,
+.glb-list button,
+.glb-buttons a,
+.glb-map label {
+  display: flex;
+  align-items: center;
+}
+.glb-library {
+  gap: 16px;
+}
+.glb-drop {
+  flex: 1;
+  padding: 12px 18px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  border-radius: 14px;
+  background: #edf4ff;
+  border: 1.5px dashed #96b6ee;
+  color: #1655c5;
+}
+.glb-drop span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.glb-drop b {
+  font-size: 15px;
+}
+.glb-drop small {
+  font-weight: 520;
+  color: #496385;
+  font-size: 13px;
+}
+.glb-drop svg {
+  width: 23px;
+  height: 23px;
+}
+.glb-drop.dragging,
+.glb-drop:hover {
+  background: #dbeaff;
+  border-color: #1655c5;
+}
+.glb-tools,
+.glb-tools > div,
+.glb-line,
+.glb-tabs {
+  gap: 8px;
+}
+.glb-tools {
+  flex-wrap: wrap;
+}
+.glb-tools button,
+.glb-stop,
+.glb-tabs button,
+.glb-buttons :is(button, a),
+.glb-apply {
+  padding: 11px 13px;
+  background: white;
+  color: #294264;
+  border: 1px solid #d7e0ec;
+  border-radius: 10px;
+  font-size: 13px;
+  justify-content: center;
+}
+.glb-tools button:hover,
+.glb-stop:hover,
+.glb-buttons :is(button, a):hover,
+.glb-list button:hover,
+.glb-apply:hover {
+  background: #e8f1ff;
+  color: #205bce;
+}
+.glb-tools svg,
+.glb-stop svg,
+.glb-dialog svg {
+  color: var(--blue);
+}
+.glb-line {
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #445b7a;
+  margin-top: 13px;
+}
+.glb-line strong {
+  color: #243b59;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(100%, 340px);
+  font-size: 15px;
+}
+.glb-stop {
+  color: #1e56ba;
+  padding: 6px 12px;
+}
+.glb-note {
+  font-size: 13px;
+  color: #516a8d;
+  line-height: 1.45;
+  margin: 5px 0 15px;
+  overflow-wrap: anywhere;
+}
+.pivot-label em {
+  font-style: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(22vw, 200px);
+}
+.glb-dialog {
+  width: min(540px, 94vw);
+}
+.glb-dialog h2 {
+  overflow-wrap: anywhere;
+  font-size: 21px;
+}
+.glb-dialog article p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 12px 0;
+  color: #446184;
+}
+.glb-dialog article p:empty {
+  display: none;
+}
+.glb-tabs {
+  margin: 18px 0 12px;
+}
+.glb-tabs button {
+  flex: 1;
+}
+.glb-tabs [aria-pressed='true'] {
+  background: #e8f1ff;
+  color: #1a59ce;
+  border-color: #95b4e2;
+}
+.glb-tree,
+.glb-list {
+  max-height: 38vh;
+  overflow: auto;
+  background: #f4f7fc;
+  border-radius: 12px;
+  padding: 8px;
+}
+.glb-tree div {
+  padding-block: 5px;
+  color: #354968;
+  font:
+    13px ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.glb-tree small {
+  margin-right: 10px;
+  color: #7088a7;
+}
+.glb-list button {
+  padding: 12px;
+  justify-content: start;
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.glb-list small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.glb-map,
+.glb-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.glb-map label {
+  font-size: 13px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.glb-map select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #c6d6e8;
+  border-radius: 7px;
+  background: white;
+  color: #193252;
+}
+.glb-buttons a {
+  text-decoration: none;
+  gap: 8px;
+  font-weight: 630;
+}
+.glb-dialog details {
+  margin-top: 18px;
+}
+.glb-dialog summary {
+  font-size: 14px;
+  color: var(--blue);
+  cursor: pointer;
+}
+.glb-dialog textarea {
+  margin: 12px 0;
+  width: 100%;
+  min-height: 180px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .glb-tools button {
+    padding-inline: 9px;
+  }
+  .glb-library {
+    gap: 8px;
+  }
+  .glb-drop {
+    padding: 11px 12px;
+  }
+}
+@media (max-width: 730px) {
+  .glb-library {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .glb-tools > div {
+    flex: 1;
+  }
+  .glb-tools button {
+    flex: 1;
+    white-space: nowrap;
+  }
+  .glb-drop {
+    justify-content: center;
+  }
+  .glb-drop span {
+    justify-content: center;
+  }
+  .glb-note {
+    font-size: 12px;
+  }
+}
+@media (max-width: 430px) {
+  .glb-tools button {
+    font-size: 12px;
+    padding: 9px 6px;
+    gap: 4px;
+  }
+  .glb-tools svg {
+    display: none;
+  }
+  .glb-line {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .glb-buttons :is(button, a) {
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+  .glb-map {
+    grid-template-columns: 1fr;
+  }
+  .glb-dialog article {
+    padding: 18px;
+  }
+}
+
+.pivot:has(.glb-drop.dragging) .lab-stage {
+  outline: 3px dashed var(--blue);
+  outline-offset: -4px;
+}
+.pivot .adjust button[disabled] {
+  cursor: default;
+  opacity: 0.52;
+}
+.pivot .adjust input {
+  min-width: 0;
+}

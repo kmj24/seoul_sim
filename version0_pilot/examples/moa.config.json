@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "24520-8cc0fc8d",
+  "model": "moa.glb",
+  "targetHeight": 1.548,
+  "rotationY": 180,
+  "footOffset": 0,
+  "pivot": "sole",
+  "animations": {
+    "idle": { "index": 1, "name": "LookAround" }
+  }
+}

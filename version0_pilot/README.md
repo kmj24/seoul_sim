@@ -1,6 +1,8 @@
 # V0 · 3D 오픈월드 파일럿
 
-[재개 지점](currentDevLevel/STATUS.md) · [실험 일정](currentDevLevel/README.md) · [구현 계획](PROJECT_PLAN.md) · [학습 노트](../learning/README.md)
+[누적 구현 현황](currentDevLevel/PROGRESS.md) · [재개 지점](currentDevLevel/STATUS.md) · [실험 일정](currentDevLevel/README.md) · [구현 계획](PROJECT_PLAN.md) · [학습 노트](../learning/README.md)
+
+**2026-12-17 · P0~P6, 추가 실험 L12.5 완료** — [잠실 지도 관찰](http://127.0.0.1:4173/#00-map), [가상 도시 보행](http://127.0.0.1:4173/#04-walk), [호수와 음향](http://127.0.0.1:4173/#05-lake)을 각각 실행할 수 있다. 현재 [캐릭터 모델 정렬](http://127.0.0.1:4173/#06-animation), [외부 GLB 교체](http://127.0.0.1:4173/#06-import)와 [모션 전환](http://127.0.0.1:4173/#06-motion)까지 구현했다. 다음은 [P7 L14 NPC와 지도](currentDevLevel/phases/P7.md#l14)다.
 
 기본적인 웹 개발은 익숙하다는 전제에서 시작한다. P0에서 프레임을 소유하는 앱을 세우고 P1~P8 실험을 다시 열 수 있게 구성한 뒤 P9에서 가상 광장부터 호수까지 연결한다.
 
@@ -27,6 +29,9 @@
 | [P4 반복 소품과 조망](http://127.0.0.1:4173/#04-view) | L09 기준점을 켜고 호수 전경을 저장한다. 광장과 산책로에서 가로수·가로등과 길 방향을 바꾸고 저장한 시점으로 재생성한다. [실험과 측정 결과](../learning/05_WORLD.md#l09) |
 | [P5 빛 실험](http://127.0.0.1:4173/#05-environment) | L10 정오·노을·밤의 고정 구도를 비교하고 시간·그림자·타워 거칠기를 바꾼다. 비교 저장 후 새로고침과 복원을 실험한다. [원리와 실험](../learning/06_ENVIRONMENT.md#l10) |
 | [P5 호수와 음향](http://127.0.0.1:4173/#05-lake) | L11 물결·반사·안개·그림자를 바꾸고 성능 비교로 세 장을 촬영한다. 소리 켜기 후 청취 위치를 옮긴다. [원리와 실험](../learning/06_ENVIRONMENT.md#l11) |
+| [P6 캐릭터와 피벗](http://127.0.0.1:4173/#06-animation) | L12 누리 GLB를 불러와 정면·측면·계단 위에서 발과 뼈대를 검사한다. 이동 비교로 모델 표시 전후 충돌을 측정한다. [모델과 실험](../learning/08_ANIMATION.md#l12) |
+| [P6 캐릭터 교체](http://127.0.0.1:4173/#06-import) | L12.5 모아 또는 내장 리소스를 포함한 GLB를 선택한다. 모델 정보에서 동작을 재생하고 설정 관리에서 정렬값을 저장한다. [실습](../learning/08_ANIMATION.md#l125) · [모아 설정](examples/moa.config.json) |
+| [P6 모션 전환](http://127.0.0.1:4173/#06-motion) | L13 W·S와 Shift, Space로 수변 트랙을 이동한다. 10m 걷기·달리기와 착지를 측정한다. [실습과 결과](../learning/08_ANIMATION.md#l13) · [모션 GLB](public/models/nuri-motion.glb) |
 
 ### P2에서 추적 반응 비교하기
 
@@ -48,21 +53,21 @@ npm run dev -- --host 127.0.0.1
 | 명령 | 확인하는 범위 |
 |---|---|
 | `npm run typecheck` | 타입과 테스트 코드 |
-| `npm test` | 루프 예약과 중단, 장면 리스너, 투영 좌표, 고정 시간 이동·보간, Rapier 접지와 점프, 모의 렌더러 통합 시험 |
+| `npm test` | 루프 예약과 중단, 장면 리스너, 투영 좌표, 고정 시간 이동·보간, Rapier 접지·점프, 카메라 가림, 도시 재생성, 경로, 조명, 수면, 음원 종료와 비교 결과 저장, GLB 정렬과 이동 검사 |
 | `npm run build` | 타입 검사 후 dist 생성 |
 | `npm run preview -- --host 127.0.0.1` | 빌드 결과 로컬 미리보기 |
-| `npm run test:e2e` | 빌드 후 Playwright로 장면 교체와 복귀, 좌표·캡처·이동·점프 확인. 별도 Chromium 환경과 빈 포트 4180 필요 |
+| `npm run test:e2e` | 빌드 후 Playwright로 장면 교체와 복귀, 좌표·캡처·이동·점프·도시·조명·호수·모델 정렬 확인. 별도 Chromium 환경과 빈 포트 4180 필요 |
 
-Playwright 실행 환경에서는 최초에 `npx playwright install chromium`으로 브라우저를 준비한다. 이 세션에서는 독립 프로세스 실행이 제한되어 [검증 기록](currentDevLevel/SESSION_LOG.md#s001)에 별도 브라우저 실측 결과를 남겼다.
+Playwright 실행 환경에서는 최초에 `npx playwright install chromium`으로 브라우저를 준비한다. macOS에서 별도 Chromium의 Mach 포트 권한 오류로 시나리오를 실행하지 못한 경우와 내장 브라우저의 수동 확인 결과를 [검증 기록](currentDevLevel/SESSION_LOG.md#s015)에 구분했다.
 
 ## P0에서 소스를 읽는 순서
 
 1. [main.tsx](src/main.tsx)에서 렌더러를 생성하고 [MapLab.tsx](src/MapLab.tsx)에서 Lab을 만들고 해제하는 지점을 찾는다. React의 개발용 StrictMode 재마운트에서도 기존 앱을 정리한다.
 2. [Lab.ts](src/engine/Lab.ts)의 frame과 replace를 비교한다. 렌더러는 유지하고 장면만 바꾼다. 모니터는 약 250ms 간격과 사용자 동작 때만 새 스냅샷을 받는다.
 3. [FrameLoop.ts](src/engine/FrameLoop.ts)의 ticket과 previous가 다음 콜백 중복과 긴 공백을 어떻게 방지하는지 확인한다.
-4. [scene.ts](src/engine/scene.ts)의 AbortController와 dispose를 본다. [model.ts](src/engine/model.ts)는 전환 차이를 보여 주는 OSM 기반 관찰 모형을 구성한다. 캐릭터 이동은 후속 범위다.
+4. [scene.ts](src/engine/scene.ts)의 AbortController와 dispose를 본다. [model.ts](src/engine/model.ts)는 전환 차이를 보여 주는 OSM 기반 관찰 모형을 구성한다. P0 지도에서의 캐릭터 이동은 후속 범위다.
 
-[실험 절차와 결과](../learning/02_THREEJS.md) · [다음 P1](currentDevLevel/phases/P1.md)
+[실험 절차와 결과](../learning/02_THREEJS.md) · [P1 좌표 실험](currentDevLevel/phases/P1.md)
 
 ## 잠실과 한강 일대 정사각형 지도
 

@@ -1,6 +1,6 @@
 # 실측 좌표로 넘어가기
 
-[V1 M2 실측 지도](../version1/currentDevLevel/phases/M2.md) · [기록 양식](EXPERIMENT.md) · [목록](README.md)
+[파일럿 지도와 축척](../version0_pilot/MAP.md) · V1 M2 예정 경로 `version1/currentDevLevel/phases/M2.md` · [기록 양식](EXPERIMENT.md) · [목록](README.md)
 
 V1 연결용 노트다. 경위도를 평면 게임 단위처럼 더하면 실제 거리 비율이 맞지 않는다. 투영좌표계에서 미터 단위 위치를 만든 다음 원점과의 차이만 사용한다.
 
