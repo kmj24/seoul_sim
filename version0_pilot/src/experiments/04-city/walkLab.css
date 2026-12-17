@@ -1,0 +1,136 @@
+.promenade .lab-panel {
+  gap: 14px;
+  padding: 18px;
+}
+.route-map h2 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.route-map small {
+  margin-left: auto;
+  color: #657791;
+  font-size: 12px;
+  font-weight: 550;
+}
+.district-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: #edf2f7;
+}
+.route-map p {
+  font-size: 13px;
+  margin: 9px 0 0;
+  color: #526886;
+  text-align: center;
+}
+.route-run {
+  display: grid;
+  gap: 9px;
+  align-content: center;
+}
+.route-run button,
+.promenade .study-run button {
+  border-radius: 10px;
+  min-height: 39px;
+  font-size: 13px;
+  gap: 5px;
+}
+.route-run i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.route-dir,
+.route-water,
+.route-go button:last-child {
+  background: #eef3fa;
+  color: #374e70;
+}
+.route-water {
+  background: #e0f6f6;
+  color: #056d77;
+}
+.route-dir svg {
+  margin: 0 7px;
+  color: #5474a2;
+}
+.route-go {
+  display: grid;
+  grid-template-columns: 1fr 74px;
+  gap: 8px;
+}
+.route-go button:first-child,
+.promenade .study-run button,
+.route-go button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+.route-run button:hover,
+.promenade .study-run button:hover {
+  filter: brightness(0.95);
+}
+.promenade .study-run button {
+  padding: 0 16px;
+}
+.promenade .study-run table,
+.promenade .study {
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .promenade .lab-grid {
+    grid-template-areas: 'stage' 'panel' 'coords';
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .promenade .lab-panel {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+  }
+  .promenade .lab-stage {
+    min-height: clamp(320px, 55vw, 420px);
+  }
+}
+@media (max-width: 540px) {
+  .promenade .lab-panel {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .route-map {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 0 10px;
+    align-items: center;
+  }
+  .route-map h2 {
+    font-size: 14px;
+    display: grid;
+    gap: 3px;
+    text-align: center;
+    align-self: end;
+    margin: 0;
+  }
+  .route-map small {
+    margin: 0;
+  }
+  .route-map h2 svg {
+    display: none;
+  }
+  .route-map p {
+    font-size: 11px;
+    align-self: start;
+    word-break: keep-all;
+    line-height: 1.5;
+  }
+  .district-map {
+    grid-row: 1/3;
+    grid-column: 1;
+  }
+  .promenade .actions button {
+    font-size: 11px;
+  }
+  .promenade h1 {
+    font-size: 20px;
+  }
+}

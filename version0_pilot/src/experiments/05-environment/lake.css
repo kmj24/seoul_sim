@@ -1,0 +1,180 @@
+.lake-view {
+  grid-area: stage;
+  min-width: 0;
+  align-self: start;
+}
+.lake-presets {
+  margin-top: 13px;
+}
+.lake-presets button {
+  background: white;
+  border: 1px solid var(--stroke);
+}
+.lake .lab-panel {
+  align-content: start;
+  grid-template-columns: 1fr;
+  align-self: start;
+  gap: 22px;
+}
+.lake .adjust .lake-switches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.lake .lake-switches button {
+  justify-content: space-between;
+  padding-inline: 12px;
+}
+.lake-switches i {
+  background: #adbbcc;
+  border-radius: 10px;
+  width: 26px;
+  padding: 3px;
+}
+.lake-switches i:after {
+  display: block;
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+}
+.lake-switches [aria-pressed='true'] i {
+  background: var(--blue);
+}
+.lake-switches [aria-pressed='true'] i:after {
+  margin-left: auto;
+}
+.lake .lake-audio {
+  border-top: 1px solid var(--stroke);
+  padding-top: 18px;
+  gap: 12px;
+}
+.lake-audio > div {
+  justify-content: space-between;
+}
+.lake .lake-audio button {
+  flex: none;
+  padding: 6px 12px;
+  background: var(--blue);
+  color: white;
+}
+.lake .lake-audio button:hover {
+  background: #1b51bd;
+}
+.lake-audio .lake-mix {
+  background: #129d92;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 6px;
+}
+.lake-mix i {
+  background: #416ce6;
+}
+.lake-audio p b:last-child {
+  color: #087970;
+}
+.lake-score {
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  background: white;
+  padding: 20px 22px;
+}
+.lake-score small {
+  margin-left: auto;
+  font-size: 13px;
+  color: #61708a;
+}
+.lake-score p {
+  color: #586982;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.lake-score table {
+  width: 100%;
+  font-size: 14px;
+  text-align: right;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+.lake-score :is(td, th) {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--stroke);
+}
+.lake-score th:first-child {
+  text-align: left;
+}
+@media (max-width: 1080px) and (min-width: 720px) {
+  .lake .light-controls {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas: 'stage panel';
+  }
+  .lake .lab-panel {
+    padding: 15px;
+    gap: 16px;
+  }
+  .lake .lake-view {
+    position: sticky;
+    top: 12px;
+  }
+}
+@media (max-width: 719px) {
+  .lake-view {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #f6f8fb;
+    padding: 6px 0 12px;
+  }
+  .lake .lake-view .lab-stage {
+    max-width: min(100%, 56vh);
+    margin: auto;
+  }
+  .lake-score {
+    padding: 14px;
+  }
+  .lake-score table {
+    font-size: 12px;
+  }
+}
+@media (max-height: 550px) {
+  .lake .lake-view {
+    position: static;
+  }
+}
+.lake .lake-audio button[aria-pressed='true']:hover {
+  background: #dceaff;
+}
+.lake-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.lake-strip button {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+  color: #38557f;
+  text-align: center;
+  font-weight: 620;
+  font-size: 14px;
+}
+.lake-strip img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+.lake-strip button:hover {
+  color: var(--blue);
+}
+@media (max-width: 540px) {
+  .lake-strip {
+    gap: 5px;
+  }
+  .lake-strip button {
+    font-size: 12px;
+  }
+}

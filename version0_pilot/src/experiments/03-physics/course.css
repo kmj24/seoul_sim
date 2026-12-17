@@ -1,0 +1,116 @@
+.physics-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--stroke);
+  margin: -6px 0 18px;
+}
+.physics-tabs a {
+  font-size: 14px;
+  font-weight: 660;
+  text-decoration: none;
+  color: #61708a;
+  padding: 7px 2px 11px;
+}
+.physics-tabs a[aria-current] {
+  color: var(--blue);
+  box-shadow: 0 2px var(--blue);
+}
+.course .lab-stage {
+  min-height: 460px;
+}
+.course .lab-panel {
+  gap: 19px;
+}
+.course-group,
+.course .adjust,
+.course-cam {
+  display: grid;
+  gap: 9px;
+}
+.course .adjust input {
+  margin: 0;
+}
+.course .adjust button {
+  min-height: 34px;
+  gap: 5px;
+}
+.course .adjust i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.course .study {
+  margin-top: 18px;
+}
+.course .leap {
+  background: var(--blue);
+  color: white;
+}
+.course .leap kbd {
+  border-color: #ffffff80;
+}
+.course .recovered {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 65px;
+  padding: 6px 10px;
+  background: #17395cea;
+  color: white;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  border-radius: 8px;
+  pointer-events: none;
+}
+@media (max-width: 1050px) {
+  .course .lab-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .course-group {
+    grid-column: 1/-1;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+  }
+  .course .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'stage' 'coords' 'panel';
+  }
+  .course .lab-panel h2 {
+    display: none;
+  }
+  .course .lab-stage {
+    min-height: clamp(335px, 55vw, 435px);
+  }
+}
+@media (max-width: 590px) {
+  .physics-tabs {
+    gap: 15px;
+    margin: 0 0 12px;
+  }
+  .physics-tabs a {
+    font-size: 13px;
+    padding: 3px 2px 8px;
+  }
+  .course-group {
+    grid-template-columns: 1fr;
+  }
+  .course .adjust label,
+  .course .adjust output,
+  .course .adjust strong {
+    font-size: 12px;
+  }
+  .course .adjust button {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .course .course-cam button svg {
+    display: none;
+  }
+  .course .lab-panel {
+    gap: 12px;
+  }
+  .course .adjust {
+    gap: 7px;
+  }
+}

@@ -1,0 +1,215 @@
+.physics .lab-canvas {
+  cursor: default;
+  touch-action: pan-y;
+}
+.physics .lab-stage {
+  min-height: 465px;
+}
+.physics .air,
+.physics .launch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #20406a12;
+  font-size: 14px;
+  font-weight: 670;
+}
+.physics .air {
+  background: #ffffffea;
+  padding: 8px 13px;
+  color: #254265;
+}
+.air i {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: #3681ee;
+}
+.air[data-ground='true'] i {
+  background: #09a781;
+}
+.physics .launch {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 4%;
+  padding: 11px 20px;
+  background: var(--blue);
+  color: white;
+}
+.physics .launch:hover {
+  background: #1858cd;
+}
+.launch kbd {
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 7px;
+  border: 1px solid #ffffff66;
+  border-radius: 6px;
+}
+.physics .meter {
+  position: absolute;
+  inset: 0 auto 0 19%;
+  pointer-events: none;
+}
+.physics .meter::before {
+  content: '';
+  position: absolute;
+  bottom: 20%;
+  height: 64%;
+  width: 2px;
+  background: #8ba8cc;
+}
+.physics .meter span,
+.physics .predicted {
+  position: absolute;
+  transform: translateY(50%);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: #3f5d80;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.physics .meter span {
+  right: -10px;
+}
+.physics .meter span::after {
+  content: '';
+  width: 15px;
+  height: 2px;
+  background: #8ba8cc;
+}
+.physics .meter i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #2466ea;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translate(-40%, 50%);
+}
+.physics .predicted {
+  right: 10%;
+  color: #2255aa;
+  background: #ffffffd9;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+.physics .predicted::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  width: 15vw;
+  max-width: 200px;
+  border-top: 2px dashed #4d80d5;
+}
+.physics .estimate {
+  padding: 15px;
+  background: #f1f6ff;
+  border-radius: 12px;
+  color: #1c53ae;
+  font-size: 14px;
+}
+.physics .estimate p {
+  display: flex;
+  justify-content: space-between;
+  color: #475d7d;
+  margin-top: 9px;
+}
+.physics .trials {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--stroke);
+}
+.trials p {
+  font-size: 14px;
+  color: #5e7089;
+  line-height: 1.6;
+  margin: 10px 0 18px;
+  word-break: keep-all;
+}
+.trial {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 78px 1fr 90px 90px;
+  font-size: 14px;
+  color: #365174;
+  gap: 10px;
+  margin-top: 12px;
+}
+.trial b {
+  text-align: right;
+}
+.trial div,
+.trial i {
+  display: block;
+  height: 9px;
+  background: #edf2f9;
+  border-radius: 9px;
+}
+.trial i {
+  background: #3c79eb;
+}
+.trial:nth-of-type(2) i {
+  background: #00a688;
+}
+@media (max-width: 900px) {
+  .physics .lab-stage {
+    min-height: clamp(365px, 54vw, 425px);
+  }
+  .physics .lab-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .physics .estimate {
+    display: flex;
+    justify-content: space-between;
+    grid-column: 1/-1;
+    align-items: center;
+    padding: 12px;
+  }
+  .physics .estimate p {
+    margin: 0;
+    display: block;
+  }
+}
+@media (max-width: 590px) {
+  .physics .predicted {
+    font-size: 11px;
+    right: 3%;
+    padding: 5px;
+  }
+  .physics .predicted::before {
+    width: 8vw;
+  }
+  .physics .meter {
+    left: 14%;
+  }
+  .physics .estimate,
+  .physics .air,
+  .trial {
+    font-size: 12px;
+  }
+  .physics .launch {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .physics .adjust output {
+    font-size: 13px;
+  }
+  .physics .trials {
+    padding: 15px;
+  }
+  .trial {
+    grid-template-columns: 60px 1fr 60px 60px;
+    gap: 5px;
+  }
+  .physics .adjust button {
+    font-size: 11px;
+  }
+}
