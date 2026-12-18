@@ -1,10 +1,11 @@
 # Seoul Sim · 활성 버전
 
-**2026-12-17 KST · [V0 파일럿](../version0_pilot/README.md) P0~P6 완료 · 다음은 [P7 L14 NPC와 지도](../version0_pilot/currentDevLevel/phases/P7.md#l14)**
+**2026-12-18 KST · [V0 파일럿](../version0_pilot/README.md) P7 완료 · 다음은 [P8 L17 반복 건물 부하 시험](../version0_pilot/currentDevLevel/phases/P8.md#l17)**
 
-정규 작업 20개 중 13개를 마쳤다. 추가 실험 L12.5는 별도로 집계한다. 파일럿 진척률 65%는 작업 수 기준이다.
+정규 작업 20개 중 16개를 마쳤다. 추가 실험 L12.5는 별도로 집계한다. 파일럿 진척률 80%는 작업 수 기준이다.
 
-- [누적 구현 현황](../version0_pilot/currentDevLevel/PROGRESS.md)에서 날짜별 근거와 남은 7개 작업을 확인한다.
+- [누적 구현 현황](../version0_pilot/currentDevLevel/PROGRESS.md)에서 날짜별 근거와 남은 4개 작업을 확인한다.
+- [P7 완료 기록](../version0_pilot/currentDevLevel/SESSION_LOG.md#s020)에서 사진 의뢰, 보상과 저장 실패 복구 검증을 확인한다.
 - [P6 완료 결과](../version0_pilot/currentDevLevel/PROGRESS.md#p6-results)에서 캐릭터 교체, 모션 전환, 미끄러짐 측정값을 확인한다.
 - [다음 세션 시작 순서](../version0_pilot/currentDevLevel/STATUS.md)에서 개발을 이어 간다.
 

@@ -2,7 +2,7 @@
 
 [누적 구현 현황](currentDevLevel/PROGRESS.md) · [재개 지점](currentDevLevel/STATUS.md) · [실험 일정](currentDevLevel/README.md) · [구현 계획](PROJECT_PLAN.md) · [학습 노트](../learning/README.md)
 
-**2026-12-17 · P0~P6, 추가 실험 L12.5 완료** — [잠실 지도 관찰](http://127.0.0.1:4173/#00-map), [가상 도시 보행](http://127.0.0.1:4173/#04-walk), [호수와 음향](http://127.0.0.1:4173/#05-lake)을 각각 실행할 수 있다. 현재 [캐릭터 모델 정렬](http://127.0.0.1:4173/#06-animation), [외부 GLB 교체](http://127.0.0.1:4173/#06-import)와 [모션 전환](http://127.0.0.1:4173/#06-motion)까지 구현했다. 다음은 [P7 L14 NPC와 지도](currentDevLevel/phases/P7.md#l14)다.
+**2026-12-18 · P0~P7, 추가 실험 L12.5 완료** — [잠실 지도 관찰](http://127.0.0.1:4173/#00-map), [가상 도시 보행](http://127.0.0.1:4173/#04-walk), [호수와 음향](http://127.0.0.1:4173/#05-lake)을 각각 실행할 수 있다. [캐릭터 모델 정렬](http://127.0.0.1:4173/#06-animation), [외부 GLB 교체](http://127.0.0.1:4173/#06-import)와 [모션 전환](http://127.0.0.1:4173/#06-motion)에 이어 [사진 의뢰와 자동 저장](http://127.0.0.1:4173/#07-npc)을 구현했다. 다음은 [P8 L17 반복 건물 부하 시험](currentDevLevel/phases/P8.md#l17)이다.
 
 기본적인 웹 개발은 익숙하다는 전제에서 시작한다. P0에서 프레임을 소유하는 앱을 세우고 P1~P8 실험을 다시 열 수 있게 구성한 뒤 P9에서 가상 광장부터 호수까지 연결한다.
 
@@ -32,6 +32,7 @@
 | [P6 캐릭터와 피벗](http://127.0.0.1:4173/#06-animation) | L12 누리 GLB를 불러와 정면·측면·계단 위에서 발과 뼈대를 검사한다. 이동 비교로 모델 표시 전후 충돌을 측정한다. [모델과 실험](../learning/08_ANIMATION.md#l12) |
 | [P6 캐릭터 교체](http://127.0.0.1:4173/#06-import) | L12.5 모아 또는 내장 리소스를 포함한 GLB를 선택한다. 모델 정보에서 동작을 재생하고 설정 관리에서 정렬값을 저장한다. [실습](../learning/08_ANIMATION.md#l125) · [모아 설정](examples/moa.config.json) |
 | [P6 모션 전환](http://127.0.0.1:4173/#06-motion) | L13 W·S와 Shift, Space로 수변 트랙을 이동한다. 10m 걷기·달리기와 착지를 측정한다. [실습과 결과](../learning/08_ANIMATION.md#l13) · [모션 GLB](public/models/nuri-motion.glb) |
+| [P7 NPC와 지도](http://127.0.0.1:4173/#07-npc) | L14 광장에서 WASD로 이동하고 드래그로 시선을 돌린다. 3m 안에서 금색 표시가 뜨면 E 또는 대화 버튼을 누른다. L15 안내원에게 의뢰를 받고 광장에서 남쪽으로 25m 걷거나 호수 전망점으로 이동한다. C로 전경 카메라를 열고 Space로 촬영한 뒤 광장으로 돌아가 보고한다. 선촬영도 인정한다. L16에서는 안전 위치와 사진, 진행, 보상을 같은 브라우저와 출처의 IndexedDB에 자동 저장한다. 저장 실패 안내가 보이면 새로고침 시 최근 변경을 잃을 수 있다. |
 
 ### P2에서 추적 반응 비교하기
 
@@ -41,11 +42,11 @@
 
 ### 설치와 실행
 
-개발 서버는 이 버전 폴더에서 실행한다. 최초 설치 또는 새 작업 사본에서는 `npm ci`를 먼저 실행한다. 기존 작업 폴더는 설치된 상태다.
+저장소 루트에서 시작한다. 최초 설치 시 아래 두 명령 사이에 `npm ci`를 실행한다.
 
 ~~~sh
-cd /Users/teemstone/Develop/seoul_sim/version0_pilot
-npm run dev -- --host 127.0.0.1
+cd version0_pilot
+npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
 ~~~
 
 터미널에 표시된 로컬 주소를 연다. WebGL 2가 필요하다. 테스트 환경은 Node 24.21.0, npm 11.19.0, React 19.3.1, TypeScript 5.9.3, Vite 8.4.4, Three.js 0.187.0이었다. 의존성 버전은 package-lock.json을 기준으로 한다.
@@ -53,10 +54,10 @@ npm run dev -- --host 127.0.0.1
 | 명령 | 확인하는 범위 |
 |---|---|
 | `npm run typecheck` | 타입과 테스트 코드 |
-| `npm test` | 루프 예약과 중단, 장면 리스너, 투영 좌표, 고정 시간 이동·보간, Rapier 접지·점프, 카메라 가림, 도시 재생성, 경로, 조명, 수면, 음원 종료와 비교 결과 저장, GLB 정렬과 이동 검사 |
+| `npm test` | 루프 예약과 중단, 장면 리스너, 투영 좌표, 고정 시간 이동·보간, Rapier 접지·점프, 카메라 가림, 도시 재생성, 경로, 조명, 수면, 음원 종료와 비교 결과 저장, GLB 정렬, NPC 선택, 의뢰 상태와 저장 데이터 검증 |
 | `npm run build` | 타입 검사 후 dist 생성 |
 | `npm run preview -- --host 127.0.0.1` | 빌드 결과 로컬 미리보기 |
-| `npm run test:e2e` | 빌드 후 Playwright로 장면 교체와 복귀, 좌표·캡처·이동·점프·도시·조명·호수·모델 정렬 확인. 별도 Chromium 환경과 빈 포트 4180 필요 |
+| `npm run test:e2e` | 빌드 후 Playwright로 장면 교체와 복귀, 좌표·캡처·이동·점프·도시·조명·호수·모델 정렬, 사진 의뢰와 재접속, 저장 실패 복구 확인. 별도 Chromium 환경과 빈 포트 4180 필요 |
 
 Playwright 실행 환경에서는 최초에 `npx playwright install chromium`으로 브라우저를 준비한다. macOS에서 별도 Chromium의 Mach 포트 권한 오류로 시나리오를 실행하지 못한 경우와 내장 브라우저의 수동 확인 결과를 [검증 기록](currentDevLevel/SESSION_LOG.md#s015)에 구분했다.
 

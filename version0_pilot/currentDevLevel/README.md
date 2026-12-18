@@ -13,7 +13,7 @@ L 번호는 작업 순서다. 세션 횟수나 달력 날짜와 분리한다. �
 | [P4 · 데이터로 가상 도시 만들기](phases/P4.md) | L07~L09 | 2~3일 | 8~10일 | [05_WORLD](../../learning/05_WORLD.md) | 완료 |
 | [P5 · 빛과 환경음](phases/P5.md) | L10~L11 | 2~3일 | 10~13일 | [06_ENVIRONMENT](../../learning/06_ENVIRONMENT.md) | 완료 |
 | [P6 · 캐릭터와 애니메이션](phases/P6.md) | L12~L13 | 2일 | 12~15일 | [08_ANIMATION](../../learning/08_ANIMATION.md) | 완료 · [추가 실험 L12.5](phases/P6.md#l125) 포함 |
-| [P7 · 작은 RPG와 저장](phases/P7.md) | L14~L16 | 2~3일 | 14~18일 | [09_GAME_SYSTEM](../../learning/09_GAME_SYSTEM.md) | 다음 [L14](phases/P7.md#l14) |
+| [P7 · 작은 RPG와 저장](phases/P7.md) | L14~L16 | 2~3일 | 14~18일 | [09_GAME_SYSTEM](../../learning/09_GAME_SYSTEM.md) | 완료 · [검증](SESSION_LOG.md#s020) |
 | [P8 · 성능과 월드 스트리밍](phases/P8.md) | L17~L18 | 2일 | 16~20일 | [10_OPTIMIZATION](../../learning/10_OPTIMIZATION.md) | 미착수 |
 | [P9 · 통합 플레이와 회고](phases/P9.md) | L19~L20 | 1~2일 | 17~22일 | [10_OPTIMIZATION](../../learning/10_OPTIMIZATION.md) | 미착수 |
 
