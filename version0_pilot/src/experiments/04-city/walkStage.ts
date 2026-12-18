@@ -14,6 +14,11 @@ export function startWalk(
   host: HTMLElement,
   district: District,
   show: (r: Report) => void,
+  extend?: (scene: import('three').Scene, world: Walk) => {
+    update(seconds: number, yaw: number, report: boolean): void
+    interact(): void
+    reset(): void
+  },
 ) {
   const world = new Walk(district),
     view = streets(district)
@@ -21,6 +26,8 @@ export function startWalk(
   wire.visible = false
   shadow.material.opacity = 0.34
   view.scene.add(actor, shadow)
+  const extension = extend?.(view.scene, world)
+  let alternate: ((view: ReturnType<typeof streets>, world: Walk, yaw: number) => void) | undefined
   const canvas = renderer.domElement
   canvas.tabIndex = 0
   canvas.setAttribute('aria-label', '도시 보행 · WASD 이동, 드래그 회전, 휠 확대')
@@ -63,7 +70,11 @@ export function startWalk(
     shadow.visible = world.grounded
     shadow.position.set(pos.x, 0.075, pos.z)
     view.trails.forEach((t, i) => (t.group.visible = marked && i === world.route && !world.free))
-    renderer.render(view.scene, view.camera)
+    extension?.update(seconds, rig.yaw, report)
+    if (alternate) {
+      actor.visible = shadow.visible = false
+      alternate(view, world, rig.yaw)
+    } else renderer.render(view.scene, view.camera)
     if (report)
       show({
         ...world.result(),
@@ -128,6 +139,7 @@ export function startWalk(
     Object.assign(rig, target)
     distance = target.radius
     actor.rotation.y = Math.PI + MathUtils.degToRad(world.heading)
+    extension?.reset()
     draw(0, true)
   }
   function jump() {
@@ -136,6 +148,7 @@ export function startWalk(
   function key(e: KeyboardEvent) {
     if (!loop.running || e.repeat) return
     if (e.type === 'keydown' && (e.ctrlKey || e.metaKey || e.altKey)) return
+    if (e.type === 'keydown' && e.code === 'KeyE') extension?.interact()
     if (
       e.code === 'Space' &&
       e.type === 'keydown' &&
@@ -180,6 +193,19 @@ export function startWalk(
   visibility()
   return {
     start,
+    checkpoint: () => world.checkpoint,
+    resume(x: number, z: number) {
+      world.resume(x, z)
+      draw(0, true)
+    },
+    setView(render?: typeof alternate) {
+      alternate = render
+      draw(0, true)
+    },
+    capture(render: NonNullable<typeof alternate>) {
+      if (alternate) render(view, world, rig.yaw)
+    },
+    interact: () => extension?.interact(),
     jump,
     pause(v: boolean) {
       paused = v

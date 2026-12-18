@@ -1,6 +1,6 @@
 import { Bot, Sunset, BookOpen, Building2, Box, Atom, Footprints, Map, Orbit } from 'lucide-react'
 
-export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5 | 6; onHelp: () => void }) {
+export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7; onHelp: () => void }) {
   return (
     <header>
       <div className="wrap">
@@ -40,6 +40,10 @@ export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5 | 6; on
           <a href="#06-animation" aria-current={phase === 6 ? 'page' : undefined}>
             <Bot />
             P6 캐릭터
+          </a>
+          <a href="#07-npc" aria-current={phase === 7 ? 'page' : undefined}>
+            <Map />
+            P7 NPC와 지도
           </a>
         </nav>
         <button className="help" onClick={onHelp}>

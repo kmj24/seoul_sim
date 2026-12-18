@@ -67,7 +67,7 @@ test('L13에서 반 전환과 착지, 재진입 후 단일 스텝을 확인한�
     await expect(page.getByText('0.40', { exact: true })).toBeVisible()
     if (i === 0) {
       await page.getByRole('link', { name: 'L12.5 캐릭터 교체' }).click()
-      await expect(page.getByText('nuri.glb', { exact: true })).toBeVisible()
+      await expect(page.getByRole('strong', { description: 'nuri.glb', exact: true })).toBeVisible()
       await page.getByRole('link', { name: 'L13 모션 전환' }).click()
     }
   }

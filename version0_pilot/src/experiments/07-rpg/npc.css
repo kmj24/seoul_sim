@@ -1,0 +1,50 @@
+.npc .npc-talk {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #1858c9;
+  color: white;
+  font-weight: 700;
+}
+.npc .npc-talk:disabled { background: #203959e6; opacity: 1; }
+.npc-list > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-top: 1px solid #e2eaf4;
+  padding: 14px 4px;
+  font-weight: 650;
+}
+.npc-list i { width: 10px; height: 10px; border-radius: 50%; }
+.npc-list span { margin-left: auto; color: #526886; }
+@media(max-width: 480px) {
+  .npc .npc-talk { bottom: 120px; right: 12px; font-size: 13px; }
+}
+.npc .actions { flex-wrap: wrap; }
+.npc .postcard {
+  background: #eaf3ff;
+  color: #163765;
+  padding: 14px;
+  border-radius: 13px;
+  font-size: 14px;
+}
+.postcard span { float: right; font-size: 13px; font-weight: 650; }
+.postcard p { margin: 8px 0 0; line-height: 1.55; }
+.postcard small { display: block; margin-top: 6px; font-weight: 700; }
+.postcard figure { background: white; padding: 8px; margin: 12px 0 0; box-shadow: 0 3px 7px #2637561a; }
+.postcard img { width: 100%; display: block; }
+.postcard figcaption { margin-top: 7px; font-size: 12px; letter-spacing: 1px; }
+.npc .lens { display: grid; gap: 15px; font-size: 14px; }
+.npc .lens label { display: flex; gap: 16px; }
+.npc .lens input { flex: 1; min-width: 0; }
+.npc .lens button, dialog[aria-labelledby="npc-title"] button {
+  background: #1858c9; color: white; padding: 10px 14px; border-radius: 10px; margin-right: 6px;
+}
+@media(max-width: 760px) {
+  .npc .heading { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .npc .actions button { font-size: 12px; padding-inline: 8px; }
+}
+.postcard .save-state { color: #136752; }
+.postcard .save-state[role="alert"] { color: #963513; line-height: 1.5; }

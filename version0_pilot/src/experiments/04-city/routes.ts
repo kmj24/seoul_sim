@@ -8,7 +8,7 @@ export function routePoints(index: number, back: boolean) {
   const pts = routes[index].path.map(([x, z]) => new Vector3(x, skin, z))
   return back ? pts.reverse() : pts
 }
-function isSafe(p: Position) {
+export function isSafe(p: Pick<Position, 'x' | 'z'>) {
   return (
     Math.max(Math.abs(p.x), Math.abs(p.z)) < 148 &&
     (p.x < lake.left - 2 || p.x > lake.right + 2 || p.z < lake.near - 2 || p.z > lake.far + 2)
@@ -55,6 +55,10 @@ export class Walk extends Walker {
   private bearing() {
     const p = this.points[this.next]
     return (Math.atan2(this.foot.x - p.x, this.foot.z - p.z) * 180) / Math.PI
+  }
+  resume(x: number, z: number) {
+    this.place(new Vector3(x, skin, z))
+    this.free = true
   }
   get waterTest() {
     return this.testing

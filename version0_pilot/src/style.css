@@ -1117,14 +1117,14 @@ code {
   .phase-links a{font-size:12px}
 }
 
-@media(max-width:1350px){
+@media(max-width:1500px){
   .phase-links a{padding-inline:8px}
   .logo small,.logo i{display:none}
 }
-@media(max-width:1120px){
+@media(max-width:1260px){
   .phase-links svg{display:none}
 }
-@media(max-width:900px){
+@media(max-width:1040px){
   header .wrap{height:auto;padding:12px 0 10px;flex-wrap:wrap;row-gap:12px}
   .phase-links{order:3;width:100%}
   .phase-links a{flex:1;padding:8px 0}

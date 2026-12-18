@@ -40,6 +40,9 @@ export class Walker {
   private blocksCamera = (c: R.Collider) => !this.cameraExcluded.has(c.handle)
   private sphere = new R.Ball(cameraRadius)
   private safe = new Vector3()
+  get checkpoint() {
+    return { x: this.safe.x, z: this.safe.z }
+  }
   private vy = 0
   private pending = false
   private remainder = 0
