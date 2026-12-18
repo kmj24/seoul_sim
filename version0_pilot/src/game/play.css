@@ -1,0 +1,28 @@
+.play .journey, .play .play-settings {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e0e8f3;
+  border-radius: 13px;
+  font-size: 14px;
+}
+.play .journey h2, .play .play-settings h2 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 15px; }
+.play .journey h2 svg, .play .play-settings h2 svg { width: 17px; height: 17px; color: #2563d9; }
+.play .journey em {
+  margin-left: auto; font-style: normal; font-size: 12px; font-weight: 750;
+  color: #fff; background: #d9762b; padding: 3px 9px; border-radius: 99px;
+}
+.play .journey dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+.play .journey dt { color: #526886; }
+.play .journey dd { margin: 0; font-weight: 700; color: #163765; }
+.play .journey-walk { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.play .journey-walk button, .play .play-settings button {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px; border-radius: 10px; background: #edf3fc; color: #26466c; font-weight: 650; font-size: 13px;
+}
+.play .journey-walk button svg { width: 15px; height: 15px; }
+.play .journey-fast { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #405a7c; }
+.play .journey small, .play .play-settings small { color: #526886; line-height: 1.5; }
+.play .play-confirm { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.play .play-settings .danger { background: #b93a26; color: white; }
+.play .route-map h2 small { margin-left: auto; }

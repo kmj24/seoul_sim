@@ -1,6 +1,6 @@
-import { Bot, Sunset, BookOpen, Building2, Box, Atom, Footprints, Map, Orbit } from 'lucide-react'
+import { Bot, Sunset, BookOpen, Building2, Box, Atom, Footprints, Gamepad2, Map, Orbit } from 'lucide-react'
 
-export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; onHelp: () => void }) {
+export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9; onHelp: () => void }) {
   return (
     <header>
       <div className="wrap">
@@ -48,6 +48,10 @@ export function Header({ phase, onHelp }: { phase: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
           <a href="#08-load" aria-current={phase === 8 ? 'page' : undefined}>
             <Building2 />
             P8 성능
+          </a>
+          <a href="#play" className="play-link" aria-current={phase === 9 ? 'page' : undefined}>
+            <Gamepad2 />
+            자유 플레이
           </a>
         </nav>
         <button className="help" onClick={onHelp}>

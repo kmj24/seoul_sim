@@ -1,6 +1,6 @@
 import { makeActor } from '../03-physics/actor'
 import { center } from '../03-physics/physics'
-import { MathUtils, type WebGLRenderer } from 'three'
+import { MathUtils, type Object3D, type WebGLRenderer } from 'three'
 import { FrameLoop } from '../../engine/FrameLoop'
 import { constrainCamera, direction } from '../../systems/Walker'
 import { bindOrbitInput } from '../02-character/orbitInput'
@@ -8,6 +8,10 @@ import { follow, initialRig, orbitDefaults, wrap } from '../02-character/follow'
 import type { Key } from '../02-character/movement'
 import { Walk, type District } from './routes'
 import { streets } from './streets'
+
+// 캡슐 대신 표시할 캐릭터. 물리 스텝마다 수평 이동량과 접지 상태를 받아 동작을 고른다.
+export type Avatar = { root: Object3D; step(distance: number, grounded: boolean): void; dispose(): void }
+export type WalkOptions = { view?: ReturnType<typeof streets>; avatar?: Avatar }
 
 export function startWalk(
   renderer: WebGLRenderer,
@@ -19,11 +23,20 @@ export function startWalk(
     interact(): void
     reset(): void
   },
+  { view: given, avatar }: WalkOptions = {},
 ) {
+  // 조명 장면처럼 밖에서 만든 화면을 받으면 해제도 만든 쪽이 맡는다.
   const world = new Walk(district),
-    view = streets(district)
+    view = given ?? streets(district)
   const { actor, shadow, wire } = makeActor()
   wire.visible = false
+  if (avatar) {
+    for (const part of actor.children) part.visible = false
+    // 캡슐 중심에서 발바닥으로 내리고, 정면이 -Z인 모델을 캡슐의 +Z 정면에 맞춘다.
+    avatar.root.position.y = -center
+    avatar.root.rotation.y = Math.PI
+    actor.add(avatar.root)
+  }
   shadow.material.opacity = 0.34
   view.scene.add(actor, shadow)
   const extension = extend?.(view.scene, world)
@@ -99,9 +112,17 @@ export function startWalk(
     const next = world.next,
       before = world.recoveries
     const repeat = world.auto && fast && !dir.lengthSq() ? 4 : 1
+    const steps = world.steps,
+      fromX = world.foot.x,
+      fromZ = world.foot.z
     for (let i = 0; i < repeat; i++) {
       world.advance(seconds, dir)
       if (!world.auto) break
+    }
+    const n = world.steps - steps
+    if (avatar && n > 0) {
+      const moved = before === world.recoveries ? Math.hypot(world.foot.x - fromX, world.foot.z - fromZ) : 0
+      for (let i = 0; i < n; i++) avatar.step(moved / n, world.grounded)
     }
     if (before !== world.recoveries) clear()
     if (dir.lengthSq()) actor.rotation.y = Math.atan2(dir.x, dir.z)
@@ -110,6 +131,11 @@ export function startWalk(
     if (wasAuto && !dir.lengthSq() && world.arrived && !world.back) {
       target.yaw = 180
       actor.rotation.y = 0
+    }
+    // NPC가 있는 장면에서 광장으로 돌아오면 북쪽의 안내원을 바라본다.
+    if (wasAuto && !dir.lengthSq() && world.arrived && world.back && extension) {
+      target.yaw = 0
+      actor.rotation.y = Math.PI
     }
     if (next !== world.next && world.auto) {
       const p = world.points[world.next]
@@ -226,7 +252,11 @@ export function startWalk(
       size.disconnect()
       input.dispose()
       world.dispose()
-      view.dispose()
+      if (avatar) {
+        actor.remove(avatar.root)
+        avatar.dispose()
+      }
+      if (!given) view.dispose()
       renderer.shadowMap.enabled = shadows
       canvas.removeAttribute('tabindex')
       canvas.removeAttribute('aria-label')

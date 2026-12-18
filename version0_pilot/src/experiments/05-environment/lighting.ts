@@ -15,8 +15,8 @@ export function countLights(scene: T.Scene) {
   })
   return n
 }
-export function lighting(city: CitySettings, dynamicWater = false) {
-  const district = land(city)
+// 자유 플레이는 보행 월드와 같은 district를 넘겨 충돌체와 화면이 같은 도시를 쓰게 한다.
+export function lighting(city: CitySettings, dynamicWater = false, district = land(city)) {
   const view = streets(district, true, dynamicWater)
   const { scene, camera, light, ambient, ground, trails } = view
   const glass = view.tower!.mesh.material
@@ -79,6 +79,10 @@ export function lighting(city: CitySettings, dynamicWater = false) {
     view,
     cityLights,
     update,
+    // 고정 구도가 아닌 추적 카메라에서는 매 프레임 하늘 구를 카메라 위치로 옮긴다.
+    follow() {
+      sky.mesh.position.copy(camera.position)
+    },
     dispose() {
       for (const point of cityLights.points) point.dispose()
       facade.dispose()

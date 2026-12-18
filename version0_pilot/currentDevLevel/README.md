@@ -15,6 +15,6 @@ L 번호는 작업 순서다. 세션 횟수나 달력 날짜와 분리한다. �
 | [P6 · 캐릭터와 애니메이션](phases/P6.md) | L12~L13 | 2일 | 12~15일 | [08_ANIMATION](../../learning/08_ANIMATION.md) | 완료 · [추가 실험 L12.5](phases/P6.md#l125) 포함 |
 | [P7 · 작은 RPG와 저장](phases/P7.md) | L14~L16 | 2~3일 | 14~18일 | [09_GAME_SYSTEM](../../learning/09_GAME_SYSTEM.md) | 완료 · [검증](SESSION_LOG.md#s020) |
 | [P8 · 성능과 월드 스트리밍](phases/P8.md) | L17~L18 | 2일 | 16~20일 | [10_OPTIMIZATION](../../learning/10_OPTIMIZATION.md) | [L17](phases/L17.md)·[L18](phases/L18.md) 완료 |
-| [P9 · 통합 플레이와 회고](phases/P9.md) | L19~L20 | 1~2일 | 17~22일 | [10_OPTIMIZATION](../../learning/10_OPTIMIZATION.md) | [L17 완료](phases/L17.md) · 다음 L18 |
+| [P9 · 통합 플레이와 회고](phases/P9.md) | L19~L20 | 1~2일 | 17~22일 | [10_OPTIMIZATION](../../learning/10_OPTIMIZATION.md) | [L19 완료](phases/L19.md) · 다음 L20 |
 
 P0는 앱 기반, P1~P8은 다시 열 수 있는 실험 장면, P9는 통합 자유 플레이다. 매 세션이 끝날 때 변경한 작업 ID, 실행 명령 및 결과를 기록하고 STATUS.md에서 완료·진행 중·미실행을 구분한다. 실험별 예상값은 실제 성능 기록과 분리한다.

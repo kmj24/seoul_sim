@@ -1144,3 +1144,5 @@ code {
 @media (max-width: 710px) {
   .phase-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
 }
+.phase-links .play-link { color: #b2551b; }
+.phase-links .play-link[aria-current] { color: #b2551b; }

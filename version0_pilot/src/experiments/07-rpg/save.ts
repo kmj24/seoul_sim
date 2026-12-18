@@ -2,7 +2,10 @@ import { radius } from '../03-physics/physics'
 import { isSafe, plaza, type District } from '../04-city/routes'
 import { initialQuest, type Quest } from './quest'
 
+// 실험(L16)과 자유 플레이(L19)는 서로 다른 데이터베이스를 쓴다. 한쪽의 시험 저장이 다른 쪽을 바꾸지 않는다.
 export const database = 'seoul-sim.pilot.v0.rpg'
+export const playDatabase = 'seoul-sim.pilot.v0.play'
+export type Extras = Record<string, unknown>
 const store = 'player'
 const grant = 'postcard.lake.1'
 export type Point = { x: number; z: number }
@@ -44,9 +47,9 @@ export function merge(saved: Quest, next: Quest): Quest {
     rewarded: next.rewarded }
 }
 
-function connect() {
+function connect(name: string) {
   return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(database, 1)
+    const request = indexedDB.open(name, 1)
     let blocked = false
     request.onupgradeneeded = () => request.result.createObjectStore(store)
     request.onblocked = () => { blocked = true; reject(new Error('Blocked')) }
@@ -60,28 +63,29 @@ function connect() {
   })
 }
 
-function read(db: IDBDatabase) {
-  return new Promise<{ state: Quest; point: unknown }>((resolve, reject) => {
+function read(db: IDBDatabase, keys: readonly string[]) {
+  return new Promise<{ state: Quest; point: unknown; extras: Extras }>((resolve, reject) => {
     const tx = db.transaction(store)
     const records = tx.objectStore(store)
     const quest = records.get('quest')
     const accepted = records.get('accepted')
     const reward = records.get(grant)
     const position = records.get('position')
+    const extra = keys.map(key => [key, records.get(key)] as const)
     tx.onabort = () => reject(tx.error)
     tx.oncomplete = () => {
       try {
         const state = decode(reward.result === undefined ? quest.result : reward.result)
         if (reward.result !== undefined && !state.rewarded) throw new Error('Invalid grant')
         resolve({ state: accepted.result === true ? { ...state, accepted: true } : state,
-          point: position.result })
+          point: position.result, extras: Object.fromEntries(extra.map(([key, r]) => [key, r.result])) })
       }
       catch (error) { reject(error) }
     }
   })
 }
 
-function write(db: IDBDatabase, point: Point, state?: Quest) {
+function write(db: IDBDatabase, point: Point, state?: Quest, extras?: Extras) {
   return new Promise<void>((resolve, reject) => {
     const tx = db.transaction(store, 'readwrite')
     const records = tx.objectStore(store)
@@ -90,6 +94,7 @@ function write(db: IDBDatabase, point: Point, state?: Quest) {
     // 새로고침 전 같은 이벤트에서 모든 쓰기를 예약한다. 읽기 콜백을 기다리지 않는다.
     try {
       records.put(point, 'position')
+      for (const [key, value] of Object.entries(extras ?? {})) records.put(value, key)
       if (state?.accepted) records.put(true, 'accepted')
       if (state?.rewarded) {
         records.put(encode(state), grant)
@@ -104,40 +109,57 @@ function write(db: IDBDatabase, point: Point, state?: Quest) {
 }
 
 export const failure = '저장 실패 · 이 탭에서 계속할 수 있지만 새로고침하면 최근 진행이 사라질 수 있습니다.'
-let memory: { state: Quest; point: Point } | undefined
+// 저장에 실패한 최근 상태를 같은 탭 안에서만 데이터베이스별로 보관한다.
+const memories = new Map<string, { state: Quest; point: Point; extras?: Extras }>()
 
-export async function loadGame(district: District) {
+export async function loadGame(district: District, name = database, keys: readonly string[] = []) {
   let db: IDBDatabase | undefined
   let state = initialQuest
   let point = spawn
   let recovered = false
+  let extras: Extras = {}
   try {
-    db = await connect()
-    const saved = await read(db)
+    db = await connect(name)
+    const saved = await read(db, keys)
     state = saved.state
+    extras = saved.extras
     if (validPoint(saved.point, district)) point = saved.point
     else recovered = saved.point !== undefined || saved.state !== initialQuest
   } catch {
     db?.close()
     db = undefined
   }
+  const memory = memories.get(name)
   if (memory) {
     state = merge(state, memory.state)
+    extras = { ...extras, ...memory.extras }
     if (validPoint(memory.point, district)) point = memory.point
     else { point = spawn; recovered = true }
   }
   const connection = db
   return {
-    state, point, recovered, available: !!connection, dirty: !!memory,
+    state, point, recovered, extras, available: !!connection, dirty: !!memory,
     close: () => connection?.close(),
-    async save(position: Point, current: Quest, includeQuest: boolean) {
-      const snapshot = { point: position, state: current }
-      const pending = includeQuest || !!memory
-      memory = snapshot
+    async save(position: Point, current: Quest, includeQuest: boolean, more?: Extras) {
+      const previous = memories.get(name)
+      const merged = previous?.extras || more ? { ...previous?.extras, ...more } : undefined
+      const snapshot = { point: position, state: current, extras: merged }
+      const pending = includeQuest || !!previous
+      memories.set(name, snapshot)
       if (!connection) throw new Error('Unavailable')
-      await write(connection, position, pending ? current : undefined)
-      if (memory === snapshot) memory = undefined
+      await write(connection, position, pending ? current : undefined, merged)
+      if (memories.get(name) === snapshot) memories.delete(name)
     },
   }
+}
+// 자유 플레이 기록만 지운다. 열린 연결이 있으면 onversionchange에서 닫힌다.
+export function clearSave(name: string) {
+  memories.delete(name)
+  return new Promise<void>((resolve, reject) => {
+    const request = indexedDB.deleteDatabase(name)
+    request.onsuccess = () => resolve()
+    request.onerror = () => reject(request.error)
+    request.onblocked = () => reject(new Error('Blocked'))
+  })
 }
 export type Game = Awaited<ReturnType<typeof loadGame>>
