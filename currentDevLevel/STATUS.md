@@ -1,6 +1,6 @@
 # Seoul Sim · 활성 버전
 
-**2026-12-18 KST · [V0 파일럿](../version0_pilot/README.md) P7 완료 · 다음은 [P8 L17 반복 건물 부하 시험](../version0_pilot/currentDevLevel/phases/P8.md#l17)**
+**2026-12-18 KST · [V0 파일럿](../version0_pilot/README.md) P7 완료 · [P8 L17 반복 건물 부하 시험 진행 중](../version0_pilot/currentDevLevel/phases/L17.md)**
 
 정규 작업 20개 중 16개를 마쳤다. 추가 실험 L12.5는 별도로 집계한다. 파일럿 진척률 80%는 작업 수 기준이다.
 
