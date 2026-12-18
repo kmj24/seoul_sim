@@ -4,6 +4,7 @@ import { Download, Play, Square } from 'lucide-react'
 import { Header } from '../../components/Header'
 import { aggregate, conditions, duration, height, repeats, seed, warmup, width, type Condition, type Result } from './benchmark'
 import { stage } from './stage'
+import { LoadTabs } from './LoadTabs'
 import '../../components/lab.css'
 import './load.css'
 
@@ -81,6 +82,7 @@ export default function Benchmark({ renderer }: { renderer: WebGLRenderer }) {
           <button disabled={!rows.length || running} onClick={download}><Download />원본 JSON</button>
         </div>
       </div>
+      <LoadTabs zones={false} />
       <div className="load-layout">
         <section className="load-view">
           <div ref={host} role="img" aria-label="고정 시점의 건물 배치" />
