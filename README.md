@@ -2,7 +2,7 @@
 
 서울 잠실을 배경으로 한 3D 오픈월드 RPG의 웹 파일럿이다. 실제 잠실 지도는 위에서 관찰할 수 있다. 보행과 사진 의뢰는 별도의 300m 가상 도시에서 플레이한다.
 
-**V0 진행률은 정규 작업 16/20개(80%)다.** P0~P7을 마쳤고 [P8 L17 반복 건물 부하 시험](version0_pilot/currentDevLevel/phases/L17.md)을 진행 중이다.
+**V0 진행률은 정규 작업 17/20개(85%)다.** [P8 L17 반복 건물 부하 시험](version0_pilot/currentDevLevel/phases/L17.md)을 마쳤다. 다음은 [L18 구역 생명주기](version0_pilot/currentDevLevel/phases/P8.md#l18)다.
 
 ## 실행
 
@@ -29,4 +29,4 @@ npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
 
 [파일럿 실행 안내](version0_pilot/README.md) · [누적 구현 현황](version0_pilot/currentDevLevel/PROGRESS.md) · [다음 세션](version0_pilot/currentDevLevel/STATUS.md) · [학습 자료](learning/README.md)
 
-P7 완료 시점에 타입 검사와 Vite 빌드, Vitest 150건, Windows Chrome에서 Playwright 22건을 통과했다. [세션별 검증 기록](version0_pilot/currentDevLevel/SESSION_LOG.md#s020)에서 실행 환경과 한계를 확인할 수 있다.
+L17 완료 시점에 타입 검사와 Vite 빌드, Vitest 156건, Windows Chrome에서 Playwright 24건을 통과했다. [세션별 검증 기록](version0_pilot/currentDevLevel/SESSION_LOG.md#s021)에서 실행 환경과 한계를 확인할 수 있다.
