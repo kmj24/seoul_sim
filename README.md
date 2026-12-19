@@ -2,7 +2,7 @@
 
 서울 잠실을 배경으로 한 3D 오픈월드 RPG의 웹 파일럿이다. 실제 잠실 지도는 위에서 관찰할 수 있다. 보행과 사진 의뢰는 별도의 300m 가상 도시에서 플레이한다.
 
-**V0 진행률은 정규 작업 19/20개(95%)다.** [P9 L19 자유 플레이 통합](version0_pilot/currentDevLevel/phases/L19.md)까지 마쳤다. 다음은 [L20 재현과 이관 결정](version0_pilot/currentDevLevel/phases/P9.md#l20)이다.
+**V0 파일럿의 정규 작업 20개를 모두 마쳤다(100%).** [L20 재현과 이관 결정](version0_pilot/currentDevLevel/phases/L20.md)에서 V1으로 가져갈 대상을 [이관표](version0_pilot/TRANSFER.md)에 정했다. 다음은 V1 첫 작업이다.
 
 ## 실행
 
@@ -29,4 +29,4 @@ npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
 
 [파일럿 실행 안내](version0_pilot/README.md) · [누적 구현 현황](version0_pilot/currentDevLevel/PROGRESS.md) · [다음 세션](version0_pilot/currentDevLevel/STATUS.md) · [학습 자료](learning/README.md)
 
-L19 완료 시점에 타입 검사와 Vite 빌드, Vitest 174건을 통과했다. Windows Chrome Playwright 28건 중 27건이 통과했고, phase4 수변 이탈 1건은 L18 이전 커밋에서도 실패한다. [세션별 검증 기록](version0_pilot/currentDevLevel/SESSION_LOG.md#s023)에서 실행 환경과 한계를 확인할 수 있다.
+L20에서 저장소를 새로 복제해 `npm ci`, 타입 검사, Vite 빌드, Vitest 174건을 통과했다. 그 정적 빌드에서 Windows Chrome Playwright 28건도 모두 통과했다. [세션별 검증 기록](version0_pilot/currentDevLevel/SESSION_LOG.md#s024)에서 실행 환경과 한계를 확인할 수 있다.

@@ -39,3 +39,10 @@
 - 변경 — 기존 version0_pilot 폴더를 사용했다. 잠실 계획과 D01~D50은 version1으로 옮기고 버전별 기록을 분리했다. 루트 문서는 현재 버전과 전환을 관리한다.
 - 상태 — 문서와 디렉터리만 준비했다. 게임 실행이나 테스트를 완료한 단계는 없다.
 - 다음 — [파일럿 상태](../version0_pilot/currentDevLevel/STATUS.md)에서 시작한다. S000의 V1 착수 순서는 파일럿 회고 이후에 적용한다.
+
+<a id="s002"></a>
+## S002 · 2026-12-19 KST · 파일럿 종료와 V1 이관 판정
+
+- 결과 — V0 파일럿의 정규 작업 20개를 마쳤다. 파일럿 기록은 [S003~S024](../version0_pilot/currentDevLevel/SESSION_LOG.md)에 있다. [L20](../version0_pilot/currentDevLevel/phases/L20.md)에서 깨끗한 설치의 정적 빌드(`3dbfe6e`)로 K1~K6을 통과했다.
+- 결정 — [이관표](../version0_pilot/TRANSFER.md)에 직접 이관, 수정 후 이관, 새로 구현, 제외를 정했다. 실측 잠실 지도와 지형은 새로 구현한다.
+- 다음 — `version1/`을 독립 프로젝트로 만들고 이관표의 V1 첫 작업부터 시작한다.

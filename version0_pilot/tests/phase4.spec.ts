@@ -29,6 +29,8 @@ test('시드 변경, 생성 결과, 높이와 오류 예제, P3 복귀', async (
   await expect(page.locator('canvas')).toHaveCount(1)
 })
 test('도시 설정 인계, 보행과 수변 복귀', async ({ page }) => {
+  // 시드 변경, 네 방향 측정, 4배속 보행만으로 Windows 소프트웨어 렌더링에서 약 25초가 걸린다. 기본 30초는 수변 복귀 대기 중에 끝난다.
+  test.setTimeout(90000)
   await page.goto('/#04-city')
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   await page.getByLabel('도시 시드').fill('42')

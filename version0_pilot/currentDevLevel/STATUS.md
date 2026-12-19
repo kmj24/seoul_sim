@@ -1,17 +1,18 @@
 # 파일럿 상태 · V0
 
-**다음 작업은 [P9 L20 재현과 이관 결정](phases/P9.md#l20)**다.
+**V0 파일럿의 정규 작업 20개를 모두 마쳤다. 다음은 [이관표](../TRANSFER.md#v1-첫-작업)의 V1 첫 작업이다.**
 
 | 항목 | 현재 값 |
 |---|---|
-| 최신 기록 | [S023](SESSION_LOG.md#s023) · [L19 통합](phases/L19.md) · [누적 현황](PROGRESS.md) |
-| 진척 | 19 / 20개 · 95% · P0~P8, P9 L19 및 추가 실험 L12.5 완료 |
-| 실행 | version0_pilot에서 npm run dev -- --host 127.0.0.1 --port 4173 --strictPort · [자유 플레이](http://127.0.0.1:4173/#play) |
-| 검증 | Vitest 22개 파일 174건, 타입 검사, 빌드 통과. Windows Chrome Playwright 28건 중 27건 통과. phase4 1건은 변경 전 커밋에서도 실패 |
-| 제약 | K3은 phase4 수변 이탈 실패 원인을 찾기 전까지 보류다. 자유 플레이는 실험 폴더의 모듈을 직접 가져온다. |
+| 최신 기록 | [S024](SESSION_LOG.md#s024) · [L20 재현과 이관 결정](phases/L20.md) · [누적 현황](PROGRESS.md) |
+| 진척 | 20 / 20개 · 100% · P0~P9 및 추가 실험 L12.5 완료 |
+| 빌드 식별자 | 커밋 `3dbfe6e` · dist 해시 `034057ec51717751` |
+| 실행 | version0_pilot에서 npm ci → npm run build → npm run preview -- --host 127.0.0.1 --port 4173 --strictPort · [자유 플레이](http://127.0.0.1:4173/#play) |
+| 검증 | 깨끗한 설치에서 타입 검사, Vitest 22개 파일 174건, 빌드 통과. 정적 미리보기에서 Windows Chrome Playwright 28건 모두 통과. K1~K6 통과 |
+| 제약 | 파일럿 코드는 `experiments/` 사이의 상호 의존이 남아 있다. V1으로 옮길 때 [미해결 문제](../TRANSFER.md#미해결-문제와-다음-행동)부터 정리한다. |
 
-## S024 시작 순서
+## V1 시작 순서
 
-1. [P9 L20 완료 기준](phases/P9.md#l20)과 [L19 한계](phases/L19.md#한계)를 확인한다.
-2. phase4 수변 이탈 E2E 실패 원인을 찾아 K3을 판정한다.
-3. 깨끗한 설치(npm ci)와 정적 빌드 미리보기에서 자유 플레이 의뢰를 완료·복원하고, 빌드 식별자와 함께 [이관표](../TRANSFER.md)의 판정을 채운다.
+1. [이관표](../TRANSFER.md)의 판정과 [L20 미해결 문제](phases/L20.md#미해결-문제)를 확인한다.
+2. `version1/`을 독립 Vite 프로젝트로 만들고, "직접 이관" 대상인 루프·렌더러·라우터를 테스트와 함께 옮긴다. 파일럿 경로 import 0건을 검사한다.
+3. Walker와 저장 모듈을 "수정 후 이관" 항목에 적힌 수정과 함께 옮기고, V1 세션 기록을 `version1/currentDevLevel/SESSION_LOG.md`에 S001부터 시작한다.
