@@ -14,7 +14,7 @@
 
 ## P4 L07 · 도시 데이터 정의 · S009
 
-[도시 생성](http://127.0.0.1:4173/#04-city) · [생성 규칙](../version0_pilot/src/experiments/04-city/city.ts) · [모형](../version0_pilot/src/experiments/04-city/model.ts) · [선택과 시점](../version0_pilot/src/experiments/04-city/stage.ts) · [검증](../version0_pilot/tests/city.test.ts)
+[도시 생성](http://127.0.0.1:4173/#04-city) · [생성 규칙](../version0_pilot/src/systems/city/city.ts) · [모형](../version0_pilot/src/systems/city/model.ts) · [선택과 시점](../version0_pilot/src/experiments/04-city/stage.ts) · [검증](../version0_pilot/tests/city.test.ts)
 
 1. 초기화 후 시드 2026, 일반 15동, 높이 1배에서 같은 시드로 재생성한다. 중앙 타워 T-01을 포함해 16동이다. 시드는 의사 난수의 시작값이다. 매번 같은 상태에서 21개 후보 필지를 섞는다. 드래그와 휠은 카메라에만 영향을 준다.
 2. B-01을 클릭하고 일반 건물 수를 10동에서 20동으로 늘린다. 먼저 섞은 필지 순서의 앞부분만 쓰므로 앞 10동이 유지된다. B-01의 바닥 중심은 (123, 0, -116)m, 폭·깊이·높이는 38 × 33 × 40m다. 2배에서 높이만 80m가 된다. 시드 42에서는 (121, 0, -64)m의 상업 건물로 바뀐다.
@@ -34,7 +34,7 @@ React 목록의 key처럼 ID로 선택 상태를 연결한다. 도시를 바꿀 
 
 ## P4 L08 · 지면과 동선 · S010
 
-[광장에서 호수까지](http://127.0.0.1:4173/#04-walk) · [경로와 지면](../version0_pilot/src/experiments/04-city/routes.ts) · [거리 모형](../version0_pilot/src/experiments/04-city/streets.ts) · [공통 보행 물리](../version0_pilot/src/systems/Walker.ts) · [입력과 렌더 루프](../version0_pilot/src/experiments/04-city/walkStage.ts) · [테스트](../version0_pilot/tests/routes.test.ts)
+[광장에서 호수까지](http://127.0.0.1:4173/#04-walk) · [경로와 지면](../version0_pilot/src/systems/city/routes.ts) · [거리 모형](../version0_pilot/src/systems/city/streets.ts) · [공통 보행 물리](../version0_pilot/src/systems/Walker.ts) · [입력과 렌더 루프](../version0_pilot/src/systems/city/walkStage.ts) · [테스트](../version0_pilot/tests/routes.test.ts)
 
 ### 한 번 걸어 보기
 
@@ -113,9 +113,9 @@ L09에서 **산책로 → 수변 길 → 방향 전환**을 눌러 바닥의 흰
 
 ### 코드를 따라가는 순서
 
-1. [district.ts](../version0_pilot/src/experiments/04-city/district.ts)에서 land가 도시, 소품, 보행 충돌체를 만든다. L08과 L09가 같은 데이터를 쓴다. [props.ts](../version0_pilot/src/experiments/04-city/props.ts)는 보행로를 따라 후보 지점을 반복 생성하고 건물과 너무 가까운 지점을 거른다. 나무의 크기는 좌표로 결정한다.
-2. [streets.ts](../version0_pilot/src/experiments/04-city/streets.ts)는 거리와 소품을 조립한다. arrowsFor는 각 선분에서 일정 간격으로 화살표 중심을 뽑는다. 동쪽으로 가는 단위 벡터 (1, 0)를 뒤집으면 (−1, 0)이다. 3D와 미니맵은 이 방향을 각각 Y축 회전과 SVG 회전으로 바꾼다. [Walker.ts](../version0_pilot/src/systems/Walker.ts)는 카메라 질의에서만 나무를 걸러낸다.
-3. [framing.ts](../version0_pilot/src/experiments/04-city/framing.ts)는 카메라 위치, 바라보는 점, 수직 화각을 적용한다. 기본 전경은 (−78, 51, 180)m에서 (4, 39, 35)m를 바라본다. 가로세로 비율을 1.55로 고정해 작은 화면에서도 같은 구도를 유지한다.
+1. [district.ts](../version0_pilot/src/systems/city/district.ts)에서 land가 도시, 소품, 보행 충돌체를 만든다. L08과 L09가 같은 데이터를 쓴다. [props.ts](../version0_pilot/src/systems/city/props.ts)는 보행로를 따라 후보 지점을 반복 생성하고 건물과 너무 가까운 지점을 거른다. 나무의 크기는 좌표로 결정한다.
+2. [streets.ts](../version0_pilot/src/systems/city/streets.ts)는 거리와 소품을 조립한다. arrowsFor는 각 선분에서 일정 간격으로 화살표 중심을 뽑는다. 동쪽으로 가는 단위 벡터 (1, 0)를 뒤집으면 (−1, 0)이다. 3D와 미니맵은 이 방향을 각각 Y축 회전과 SVG 회전으로 바꾼다. [Walker.ts](../version0_pilot/src/systems/Walker.ts)는 카메라 질의에서만 나무를 걸러낸다.
+3. [framing.ts](../version0_pilot/src/systems/city/framing.ts)는 카메라 위치, 바라보는 점, 수직 화각을 적용한다. 기본 전경은 (−78, 51, 180)m에서 (4, 39, 35)m를 바라본다. 가로세로 비율을 1.55로 고정해 작은 화면에서도 같은 구도를 유지한다.
 4. 타워 높이 92% 지점과 수면 바로 위 (−20, −0.355, 108)m를 화면에 투영한다. 정규화 좌표가 −1부터 1 사이일 때 CSS 왼쪽 위치는 (X + 1) × 50%, 위쪽은 (1 − Y) × 50%다. 예를 들어 (0, 0)은 화면 한가운데다. 광선으로 각 기준점보다 앞선 건물·지형·가로등을 검사한다. 타워 자신에 먼저 닿으면 정상이다. 식생은 무시한다. 이 판정은 두 지점만 확인하므로 타워 전체가 드러났다는 뜻은 아니다.
 5. [viewStage.ts](../version0_pilot/src/experiments/04-city/viewStage.ts)는 입력이나 설정, 크기가 달라질 때 그린다. [ViewLab.tsx](../version0_pilot/src/experiments/04-city/ViewLab.tsx)는 도시와 카메라, 소품 표시 여부, 길과 진행 방향을 저장한다. 복원할 때 기존 컨트롤과 GPU 자원을 해제한 뒤 새 장면을 만든다. 기준점 표시는 학습용 UI로 저장 대상에서 제외한다.
 

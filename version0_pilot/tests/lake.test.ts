@@ -9,7 +9,7 @@ import {
 } from '../src/experiments/05-environment/ambience'
 import { sampler, samples, measure, trials } from '../src/experiments/05-environment/benchmark'
 import { makeWater } from '../src/experiments/05-environment/water'
-import { daylight } from '../src/experiments/05-environment/daylight'
+import { daylight } from '../src/systems/environment/daylight'
 
 it('L08 수변 길의 모서리에서 방향을 바꾸고 끝에서는 물가와 7m 떨어진다', () => {
   expect(walkLength).toBe(88)

@@ -1,5 +1,5 @@
 import { Walker, skin, type Solid } from '../../systems/Walker'
-import { dt } from '../03-physics/physics'
+import { dt } from '../../systems/physics/physics'
 
 // -Z로 10m 평지 → 세 단 → 벽. 각 발판의 가운데에서 발 정렬을 검사한다.
 export const steps = [

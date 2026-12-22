@@ -1,5 +1,5 @@
 import { it, expect, beforeAll, afterEach, beforeEach } from 'vitest'
-import { initPhysics, dt } from '../src/experiments/03-physics/physics'
+import { initPhysics, dt } from '../src/systems/physics/physics'
 import {
   CourseWorld,
   constrainCamera,

@@ -1,9 +1,9 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { outline, rigOverlay } from './helpers'
-import { release } from './pivot'
-import { end, type Runner } from './motion'
-import { extraScenes } from './character'
+import { release } from '../../systems/animation/pivot'
+import { end, type Runner } from '../../systems/animation/motion'
+import { extraScenes } from '../../systems/animation/character'
 
 export const angles = [122, 90, 180, 0]
 export function stadium(r: Runner) {

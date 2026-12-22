@@ -14,8 +14,8 @@ import {
   X,
 } from 'lucide-react'
 import { Header } from '../../components/Header'
-import { currentSettings } from '../04-city/city'
-import { aspect, presets, preset, readShot, storageKey as viewKey } from '../04-city/framing'
+import { currentSettings } from '../../systems/city/city'
+import { aspect, presets, preset, readShot, storageKey as viewKey } from '../../systems/city/framing'
 import {
   defaults,
   periods,
@@ -24,7 +24,7 @@ import {
   storageKey,
   timeText,
   type Comparison,
-} from './daylight'
+} from '../../systems/environment/daylight'
 import { startEnvironment, type Reading } from './stage'
 import '../../components/lab.css'
 import './environment.css'

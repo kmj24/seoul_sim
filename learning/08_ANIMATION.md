@@ -50,7 +50,7 @@ root           Walker.foot를 복사하는 물리 기준
 ~~~
 
 - 캡슐 높이는 직선부 1m와 양쪽 반구의 반지름 0.36m씩을 더한 **1.72m**다. 키를 맞추는 배율은 1.72 / 1.60 = **1.075**다. 화면의 100%는 이 보정이 적용된 상태다.
-- [pivot.ts](../version0_pilot/src/experiments/06-animation/pivot.ts)는 모델을 처음 읽은 자세에서 실제 정점의 최저 Y를 구한다. 발바닥 기준이면 offset을 +0.68m 올린다. 골반 기준이면 이 값이 0이다. 부모의 배율이 적용되면 두 기준의 차이는 0.68 × 1.075 = **0.731m**다.
+- [pivot.ts](../version0_pilot/src/systems/animation/pivot.ts)는 모델을 처음 읽은 자세에서 실제 정점의 최저 Y를 구한다. 발바닥 기준이면 offset을 +0.68m 올린다. 골반 기준이면 이 값이 0이다. 부모의 배율이 적용되면 두 기준의 차이는 0.68 × 1.075 = **0.731m**다.
 - [Walker.ts](../version0_pilot/src/systems/Walker.ts)는 지면에서 0.012m의 여유를 둔다. 시각 그룹을 0.012m 내리면 밑창은 평지에 닿는다. 계단 2단의 높이가 0.4m이면 물리 발점은 0.412m, 밑창은 0.400m다.
 - 회전은 Y축 기준 180°다. 원본의 +Z가 코스 진행 방향 −Z를 향한다. 물리 이동 방향은 고정하고 시각 모델만 회전한다. 캡슐은 몸통 근사치라서 장갑과 헤드셋 일부가 선 바깥으로 나올 수 있다.
 
@@ -127,7 +127,7 @@ const soleY = footY - 0.012 + liftCm / 100 + (minY + localOffset) * scale
 2. 발바닥 기준으로 모델 크기를 90%로 줄인다. 1.720 × 0.90 = 1.548m이며 평지 간격은 0mm다. 높이 보정을 +10cm로 바꾸면 간격이 +100mm가 된다. 긴 옷이나 장식이 발보다 아래에 있으면 실제 신발을 보고 보정한다.
 3. 캡슐에 맞춘 뒤 누리와 모아에서 각각 **이동 비교**를 실행한다. 한 번의 비교는 같은 캐릭터를 표시한 경우와 숨긴 경우를 재현한다. 두 캐릭터 모두 1/60초씩 270스텝 동안 10m를 160스텝에 통과하고 256스텝에 벽에 닿았다. 전진 15.828m, 상승 0.600m, 표시 전후 최대 위치 차이 0.000mm였다.
 
-[피벗 계산](../version0_pilot/src/experiments/06-animation/pivot.ts)은 기준 자세의 경계 상자에서 XZ 중심과 가장 낮은 Y를 구한다. 메시를 중앙으로 옮기고 발바닥 기준이면 최저 Y도 0에 맞춘다. 원본 원점 선택은 Y 보정만 생략한다. 부모 그룹에서 목표 키를 원본 키로 나눈 배율을 적용하고 물리 여유 12mm를 뺀 뒤 높이 보정값을 더한다. 물리 캡슐의 치수와 이동은 그대로 유지한다.
+[피벗 계산](../version0_pilot/src/systems/animation/pivot.ts)은 기준 자세의 경계 상자에서 XZ 중심과 가장 낮은 Y를 구한다. 메시를 중앙으로 옮기고 발바닥 기준이면 최저 Y도 0에 맞춘다. 원본 원점 선택은 Y 보정만 생략한다. 부모 그룹에서 목표 키를 원본 키로 나눈 배율을 적용하고 물리 여유 12mm를 뺀 뒤 높이 보정값을 더한다. 물리 캡슐의 치수와 이동은 그대로 유지한다.
 
 ### 4. 실험 C · 같은 모델의 설정을 다시 쓰기
 
@@ -150,12 +150,12 @@ const soleY = footY - 0.012 + liftCm / 100 + (minY + localOffset) * scale
 }
 ```
 
-4. 누리에서 같은 설정을 적용해 본다. 다른 모델이라는 안내가 나오고 누리는 유지된다. [설정 코드](../version0_pilot/src/experiments/06-animation/profile.ts)는 키·높이 보정은 m, 회전은 도 단위로 기록한다. 동작은 0부터 세는 인덱스와 이름을 함께 검사한다. 파일 길이와 FNV-1a 32비트 값은 설정을 구분하는 용도다. 모델을 다시 내보내면 식별값이 달라질 수 있어 보정값을 재확인해야 한다.
+4. 누리에서 같은 설정을 적용해 본다. 다른 모델이라는 안내가 나오고 누리는 유지된다. [설정 코드](../version0_pilot/src/systems/animation/profile.ts)는 키·높이 보정은 m, 회전은 도 단위로 기록한다. 동작은 0부터 세는 인덱스와 이름을 함께 검사한다. 파일 길이와 FNV-1a 32비트 값은 설정을 구분하는 용도다. 모델을 다시 내보내면 식별값이 달라질 수 있어 보정값을 재확인해야 한다.
 
 ### 5. FE 관점에서 구현 읽기
 
 - [가져오기 UI](../version0_pilot/src/experiments/06-animation/importer.tsx)는 파일 선택과 드롭을 같은 함수로 보낸다. 비동기 결과가 늦게 도착해도 화면을 떠났으면 적용하지 않고 해제한다.
-- [GLB 로더](../version0_pilot/src/experiments/06-animation/character.ts)는 파일 헤더와 외부 참조를 확인한 뒤 GLTFLoader로 읽는다. LoadingManager에서도 로컬 데이터 URL과 Blob URL만 허용한다.
+- [GLB 로더](../version0_pilot/src/systems/animation/character.ts)는 파일 헤더와 외부 참조를 확인한 뒤 GLTFLoader로 읽는다. LoadingManager에서도 로컬 데이터 URL과 Blob URL만 허용한다.
 - [장면 교체](../version0_pilot/src/experiments/06-animation/stage.ts)는 새 모델의 첫 렌더링이 성공할 때까지 기존 모델을 유지한다. 실패하면 이전 화면으로 복구한다. 성공하면 이전 모델의 재생을 멈추고 공유 지오메트리·재질·텍스처·골격을 한 번씩 해제한다. React에서 요소가 사라져도 WebGL 자원은 별도로 정리해야 한다.
 - [자동 검사](../version0_pilot/tests/import.test.ts)를 `npm test -- tests/import.test.ts`로 실행한다. 손상된 파일, 외부 참조, 다른 모델의 설정, 교체 도중 렌더링 오류와 자원 해제를 확인한다.
 
@@ -220,7 +220,7 @@ React에서 화면 전환의 진행률을 관리하듯이 각 동작의 비중�
 
 1. [모션 생성기](../version0_pilot/tools/nuri-motion.mjs)에서 발목의 목표점을 먼저 정한다. 허벅지 0.264m와 종아리 0.266m 길이를 알고 있으므로 코사인 법칙으로 무릎 각도를 구할 수 있다. 발 위치에서 관절 각도로 거슬러 올라가는 역기구학(IK)의 예다. 초당 120개 간격으로 회전과 골반 높이를 기록한다. 런타임은 이 키프레임을 보간한다.
 2. [모델 생성기](../version0_pilot/tools/make-nuri.mjs)를 `node tools/make-nuri.mjs --motion`으로 실행하면 nuri-motion.glb를 만든다. L12의 nuri.glb는 유지된다. 원본 1.60m, +Y 위, +Z 앞, 골반 원점, 관절 18개다. 1.075배와 Y축 180° 회전, 발바닥 정렬 및 캡슐 여유 −12mm를 적용한다. 대기 Idle 3초, 걷기 Walk 0.8초, 달리기 Run 0.56초, 점프 Jump 0.9초, 착지 Land 0.35초가 들어 있다.
-3. [Walker](../version0_pilot/src/systems/Walker.ts)로 캡슐을 이동한 다음 [Runner와 Animator](../version0_pilot/src/experiments/06-animation/motion.ts)에서 실제 변위와 접지 상태를 읽는다. 공중과 착지를 우선하고 속도 0.08m/s 미만이면 대기한다. 달리기 진입은 2.45m/s 초과, 유지 기준은 2.1m/s 초과다. 경계에서 상태가 자주 뒤집히는 현상을 줄였다.
+3. [Walker](../version0_pilot/src/systems/Walker.ts)로 캡슐을 이동한 다음 [Runner와 Animator](../version0_pilot/src/systems/animation/motion.ts)에서 실제 변위와 접지 상태를 읽는다. 공중과 착지를 우선하고 속도 0.08m/s 미만이면 대기한다. 달리기 진입은 2.45m/s 초과, 유지 기준은 2.1m/s 초과다. 경계에서 상태가 자주 뒤집히는 현상을 줄였다.
 4. [재생 루프](../version0_pilot/src/experiments/06-animation/motionStage.ts)는 남은 시간을 모아 1/60초씩 소비한다. 각 Action의 시간을 직접 설정하고 AnimationMixer.update(0)으로 지정한 자세를 계산한다. [화면](../version0_pilot/src/experiments/06-animation/MotionLab.tsx)은 측정값을 받아 표시한다. 일시 정지나 탭 숨김 시 루프가 멈추고 퇴장 시 믹서와 이벤트, GPU 자원 및 물리 월드를 정리한다.
 
 걷기와 달리기는 같은 발이 한 주기를 마칠 때의 설계 거리 1.04m와 1.90m를 사용한다. 한 주기에서 현재 위치를 phase라고 하면 다음과 같다.

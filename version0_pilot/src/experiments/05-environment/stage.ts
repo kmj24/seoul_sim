@@ -1,7 +1,7 @@
 import type { WebGLRenderer } from 'three'
-import { aspect } from '../04-city/framing'
-import { lighting } from './lighting'
-import { periods, type Comparison } from './daylight'
+import { aspect } from '../../systems/city/framing'
+import { lighting } from '../../systems/environment/lighting'
+import { periods, type Comparison } from '../../systems/environment/daylight'
 
 export type Reading = ReturnType<ReturnType<typeof lighting>['update']> & { draws: number }
 

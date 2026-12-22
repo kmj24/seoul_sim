@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { center, halfSegment, radius } from '../03-physics/physics'
-import type { Actor } from './pivot'
+import { center, halfSegment, radius } from '../../systems/physics/physics'
+import type { Actor } from '../../systems/animation/pivot'
 
 // 반투명 선으로 캡슐의 두 반구와 직선부가 만나는 지점을 표시한다.
 export function outline() {

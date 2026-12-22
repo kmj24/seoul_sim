@@ -1,8 +1,8 @@
 import { beforeAll, expect, it } from 'vitest'
 import { Vector3 } from 'three'
 import { Walker } from '../src/systems/Walker'
-import { initPhysics } from '../src/experiments/03-physics/physics'
-import { residents, advance, select } from '../src/experiments/07-rpg/people'
+import { initPhysics } from '../src/systems/physics/physics'
+import { residents, advance, select } from '../src/systems/rpg/people'
 
 beforeAll(initPhysics)
 const world = { foot: new Vector3(), sight: () => null }

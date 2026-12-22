@@ -1,9 +1,9 @@
 import { beforeAll, it, expect, vi } from 'vitest'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { initPhysics, radius } from '../src/experiments/03-physics/physics'
+import { initPhysics, radius } from '../src/systems/physics/physics'
 import { skin } from '../src/systems/Walker'
-import { align, bindActor, defaults, height, release } from '../src/experiments/06-animation/pivot'
+import { align, bindActor, defaults, height, release } from '../src/systems/animation/pivot'
 import {
   course,
   tick,

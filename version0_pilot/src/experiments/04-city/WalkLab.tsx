@@ -1,16 +1,16 @@
-import { arrowsFor } from './district'
+import { arrowsFor } from '../../systems/city/district'
 import { useRef, useState, useLayoutEffect } from 'react'
 import type { WebGLRenderer } from 'three'
 import { Pause, Play, RotateCcw, Route, X, Footprints, Waves, Timer, ArrowLeftRight } from 'lucide-react'
 import { Header } from '../../components/Header'
-import { initPhysics } from '../03-physics/physics'
+import { initPhysics } from '../../systems/physics/physics'
 import { CityTabs } from './CityTabs'
-import { currentSettings } from './city'
-import { land, lake, lengthOf, measureRoutes, routes, type District, type Result } from './routes'
-import { emptyReport, startWalk, type Report } from './walkStage'
+import { currentSettings } from '../../systems/city/city'
+import { land, lake, lengthOf, measureRoutes, routes, type District, type Result } from '../../systems/city/routes'
+import { emptyReport, startWalk, type Report } from '../../systems/city/walkStage'
 import '../../components/lab.css'
-import '../02-character/walk.css'
-import './walkLab.css'
+import '../../systems/movement/walk.css'
+import '../../systems/city/walkLab.css'
 
 function MiniMap({ district, m }: { district: District; m: Report }) {
   const selected = routes[m.route]

@@ -1,10 +1,24 @@
 # Seoul Sim
 
-서울 잠실을 배경으로 한 3D 오픈월드 RPG의 웹 파일럿이다. 실제 잠실 지도는 위에서 관찰할 수 있다. 보행과 사진 의뢰는 별도의 300m 가상 도시에서 플레이한다.
+서울 잠실을 배경으로 한 웹 3D 오픈월드 RPG 프로젝트다. 현재 개발 버전은 [V1](version1/README.md)이다.
 
-**V0 파일럿의 정규 작업 20개를 모두 마쳤다(100%).** [L20 재현과 이관 결정](version0_pilot/currentDevLevel/phases/L20.md)에서 V1으로 가져갈 대상을 [이관표](version0_pilot/TRANSFER.md)에 정했다. 다음은 V1 첫 작업이다.
+## V1 · 석촌호수 산책
 
-## 실행
+[바로 걷기](http://127.0.0.1:5174/#walk) · [구역 지도](http://127.0.0.1:5174/#map) · [현재 상태](version1/currentDevLevel/STATUS.md) · [첫 단계 학습 노트](version1/currentDevLevel/phases/M0.md)
+
+저장소 루트에서 아래 명령을 실행한다.
+
+~~~sh
+cd version1
+npm ci
+npm run dev
+~~~
+
+WASD로 걷고 Shift를 누르면 달린다. Space로 점프하고 드래그로 시선을 돌린다. M은 지도, Esc는 일시정지다. 첫 보행 범위는 동호 남측 100m × 100m다. 위치와 시선은 V1 전용 브라우저 저장소에 남는다. 지도에서 [71.3m 호숫길 안내](version1/currentDevLevel/phases/M0.md#d03)를 켜거나 [6% 모의 경사](version1/currentDevLevel/phases/M0.md#d02)로 전환할 수 있다. 평지의 [금색 전망 지점](version1/currentDevLevel/phases/M0.md#d04)에서 타워를 바라보고 E나 화면 버튼을 누르면 전망을 감상할 수 있다. 감상 중 P로 촬영하고 L로 [산책 앨범](version1/currentDevLevel/phases/M0.md#d08)을 열면 최근 사진 한 장을 볼 수 있다. 출발점 왼쪽에서 E를 눌러 [수달 안내원 다온](version1/currentDevLevel/phases/M0.md#d07)과 대화하거나 Q로 일지를 연다. [첫 선택 의뢰 ‘호수 너머의 탑’](version1/currentDevLevel/phases/M0.md#d05)을 수락하면 전망 감상과 호숫길 도착에 도전할 수 있다. 같은 브라우저와 주소로 접속하면 [의뢰 진행과 완료 도장](version1/currentDevLevel/phases/M0.md#d06)을 복원한다. 실측 지면은 후속 범위다.
+
+## V0 · 파일럿 실행
+
+[V0](version0_pilot/README.md)는 정규 작업 20개를 완료했다. 3.85km 정사각형 잠실 지도와 300m 가상 도시의 사진 의뢰를 각각 열 수 있다. [이관 결정](version0_pilot/TRANSFER.md)과 [누적 기록](version0_pilot/currentDevLevel/PROGRESS.md)을 보존한다.
 
 저장소 루트에서 Node.js 24와 npm을 사용한다. 새로 받은 작업 사본에서는 의존성을 먼저 설치한다.
 
@@ -14,19 +28,27 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-터미널을 열어 둔 상태에서 [잠실 지도](http://127.0.0.1:4173/#00-map) 또는 [한 장의 엽서](http://127.0.0.1:4173/#07-npc)를 연다. WebGL 2를 지원하는 브라우저가 필요하다.
+터미널을 열어 두고 WebGL 2를 지원하는 브라우저에서 [자유 플레이](http://127.0.0.1:4173/#play)를 연다. [잠실 지도](http://127.0.0.1:4173/#00-map)는 석촌역에서 잠실대교 북단까지 3.85km × 3.85km를 관찰하는 화면이다.
 
-## 한 장의 엽서
+### V0 잠실 거리 걷기
+
+[잠실 보행 화면](http://127.0.0.1:4173/#jamsil-walk)에서 석촌호수 남측, 석촌역, 롯데월드타워 앞, 잠실역, 잠실대교 양 끝 중 하나를 선택한다. WASD로 걷고 Shift를 누른 채 이동하면 달린다. 드래그로 시선을 돌리고 휠로 거리를 조절한다. 직접 이동할 때 걷기는 1.6m/s, 달리기는 4m/s다. 두 화면 모두 **항상 달리기**를 켤 수 있다.
+
+OSM 기반 평면 지도에 건물·물가 충돌과 잠실대교 경사로를 추가했다. 교량과 높이는 모형을 기준으로 근사했다. [구현 원리와 범위](version0_pilot/MAP.md)
+
+### V0 자유 플레이에서 한 장의 엽서 받기
 
 1. 광장에서 안내원 하늘을 바라보고 E를 눌러 의뢰를 수락한다.
-2. WASD로 남쪽 수변까지 걷거나 **호수 전망점**을 선택한다.
+2. **수변 길로 가기**를 선택하거나 WASD로 호숫가까지 이동한다.
 3. C로 촬영 모드를 열고 타워 상단과 수면이 모두 보일 때 Space를 누른다.
-4. **광장으로** 돌아가 안내원에게 사진을 보고하면 촬영한 사진으로 만든 엽서 1장과 경험치 100을 받는다. 수락 전에 찍은 사진도 인정된다.
+4. **타워 길로 돌아오기**를 선택한다. 광장에 도착한 뒤 안내원에게 **사진 보고**를 하면 엽서 1장과 경험치 100을 받는다. 갈 때와 올 때 다른 길을 이용하면 **두 길 왕복**이 표시된다.
 
-안전 위치, 사진, 의뢰 진행과 보상은 브라우저의 IndexedDB에 저장된다. 같은 프로필과 주소로 접속해야 복원된다. 저장 실패 안내가 뜨면 같은 탭에서 계속 플레이할 수 있지만 새로고침하면 최근 변경이 사라질 수 있다.
+[사진 의뢰 실험](http://127.0.0.1:4173/#07-npc)에서는 **호수 전망점**과 **광장으로** 버튼으로 이동을 생략할 수 있다. 실험과 자유 플레이의 진행 기록은 각각 별도 데이터베이스에 저장된다.
 
-## 개발과 검증
+안전 위치, 사진, 의뢰 진행과 보상은 브라우저의 IndexedDB에 저장된다. 같은 프로필과 주소로 접속해야 복원된다. 저장 실패 안내가 뜨면 같은 탭에서 계속 플레이할 수 있지만 새로고침하면 최근 변경이 사라질 수 있다. **자유 플레이 새로 시작**이 대기 중이면 다른 탭의 자유 플레이를 닫는다. 삭제가 실패하면 탭에 남은 진행을 유지하고 안내를 표시한다.
 
-[파일럿 실행 안내](version0_pilot/README.md) · [누적 구현 현황](version0_pilot/currentDevLevel/PROGRESS.md) · [다음 세션](version0_pilot/currentDevLevel/STATUS.md) · [학습 자료](learning/README.md)
+### V0 개발과 검증
 
-L20에서 저장소를 새로 복제해 `npm ci`, 타입 검사, Vite 빌드, Vitest 174건을 통과했다. 그 정적 빌드에서 Windows Chrome Playwright 28건도 모두 통과했다. [세션별 검증 기록](version0_pilot/currentDevLevel/SESSION_LOG.md#s024)에서 실행 환경과 한계를 확인할 수 있다.
+[파일럿 실행 안내](version0_pilot/README.md) · [누적 구현 현황](version0_pilot/currentDevLevel/PROGRESS.md) · [파일럿 종료 기록](version0_pilot/currentDevLevel/STATUS.md) · [학습 자료](learning/README.md)
+
+L20에서 저장소를 새로 복제해 `npm ci`, 타입 검사, Vite 빌드, Vitest 174건을 통과했다. 그 정적 빌드에서 Windows Chrome Playwright 28건도 모두 통과했다. [세션별 검증 기록](version0_pilot/currentDevLevel/SESSION_LOG.md#s024)에서 실행 환경과 한계를 확인할 수 있다. [12월 21일 수정 기록](version0_pilot/currentDevLevel/SESSION_LOG.md#s026)에 저장·이동 수정, 잠실 보행 실험과 검증 범위를 남겼다.

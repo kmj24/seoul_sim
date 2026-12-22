@@ -14,7 +14,7 @@
 
 ## P2 L03 이동 실험 · S005
 
-[이동 실험 열기](http://127.0.0.1:4173/#02-character) · [이동 계산](../version0_pilot/src/experiments/02-character/movement.ts) · [입력과 표시](../version0_pilot/src/experiments/02-character/field.ts) · [검증](../version0_pilot/tests/movement.test.ts)
+[이동 실험 열기](http://127.0.0.1:4173/#02-character) · [이동 계산](../version0_pilot/src/systems/movement/movement.ts) · [입력과 표시](../version0_pilot/src/experiments/02-character/field.ts) · [검증](../version0_pilot/tests/movement.test.ts)
 
 이 장면은 지면 한 칸이 1m인 평면이다. 파란 고리는 출발점이고 초록 표식은 10m 간격이다. 주황색 캡슐은 이동 위치를 보여 준다. 표식에 충돌하지 않는다. 기본값은 4m/s, 카메라 방위 0°, 표시 제한 없음이다. 속도는 1~10m/s에서 1씩, 방향은 0~360°에서 1°씩 바꾸고 표시 제한은 30Hz, 60Hz, 없음 중에서 고른다. 초기화하면 위치와 설정이 복원된다.
 
@@ -58,9 +58,9 @@ Vitest에서도 1·4·10m/s와 0·37·90·270° 조합을 확인했다. L04에�
 
 ### 좌표를 계산하는 순서
 
-- [orbitInput.ts](../version0_pilot/src/experiments/02-character/orbitInput.ts)에서 드래그 또는 고정 마우스의 이동량으로 목표 각도를, 휠로 목표 거리를 바꾼다. 장면을 나가면 리스너와 마우스 고정을 해제한다.
-- [movement.ts](../version0_pilot/src/experiments/02-character/movement.ts)의 W는 직전 표시 방위 ψ를 기준으로 (−sin ψ, 0, −cos ψ) 방향이다. 수직 기울기를 제외한다. 1/60초마다 이동하고 표시용 위치만 보간한다. 점프 누름은 다음 스텝이 실행될 때까지 보관한 뒤 첫 스텝에서 한 번만 소비한다.
-- [follow.ts](../version0_pilot/src/experiments/02-character/follow.ts)는 보간된 위치·거리·수평과 수직 각도를 부드럽게 따라간다. 359°에서 1°로 바뀌면 +2°만 움직인다. 피벗은 카메라가 회전하는 기준점이다. 발에서 1.24m 위, 카메라 기준 오른쪽으로 최대 0.46m 옮긴다. 가까운 거리와 좁은 화면에서는 옆으로 미는 양을 줄인다. 위치 지연은 0.85m와 거리의 13% 중 작은 값으로 제한한다.
+- [orbitInput.ts](../version0_pilot/src/systems/movement/orbitInput.ts)에서 드래그 또는 고정 마우스의 이동량으로 목표 각도를, 휠로 목표 거리를 바꾼다. 장면을 나가면 리스너와 마우스 고정을 해제한다.
+- [movement.ts](../version0_pilot/src/systems/movement/movement.ts)의 W는 직전 표시 방위 ψ를 기준으로 (−sin ψ, 0, −cos ψ) 방향이다. 수직 기울기를 제외한다. 1/60초마다 이동하고 표시용 위치만 보간한다. 점프 누름은 다음 스텝이 실행될 때까지 보관한 뒤 첫 스텝에서 한 번만 소비한다.
+- [follow.ts](../version0_pilot/src/systems/movement/follow.ts)는 보간된 위치·거리·수평과 수직 각도를 부드럽게 따라간다. 359°에서 1°로 바뀌면 +2°만 움직인다. 피벗은 카메라가 회전하는 기준점이다. 발에서 1.24m 위, 카메라 기준 오른쪽으로 최대 0.46m 옮긴다. 가까운 거리와 좁은 화면에서는 옆으로 미는 양을 줄인다. 위치 지연은 0.85m와 거리의 13% 중 작은 값으로 제한한다.
 - [field.ts](../version0_pilot/src/experiments/02-character/field.ts)는 표시를 건너뛴 시간도 모아 다음 카메라 갱신에 사용한다. [index.tsx](../version0_pilot/src/experiments/02-character/index.tsx)에서는 입력과 약 250ms 간격의 측정값을 받아 표시한다. 실측 타이머는 렌더 시점에 종료된다.
 
 | 설정 | 초기값 | 조절 범위 |

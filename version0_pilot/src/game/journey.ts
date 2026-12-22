@@ -1,5 +1,5 @@
-import { plaza, routes } from '../experiments/04-city/district'
-import { atLake } from '../experiments/07-rpg/photo'
+import { plaza, routes } from '../systems/city/district'
+import { atLake } from '../systems/rpg/photo'
 
 // 광장 → 호숫가(갈 때)와 호숫가 → 광장(올 때)에 어느 길을 썼는지 기록한다.
 // 0은 타워 길, 1은 수변 길이다. 광장 북쪽(z < 40)을 지났으면 타워 길로 본다.

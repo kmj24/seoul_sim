@@ -59,9 +59,9 @@ L09에서 저장한 시점이 있으면 해당 도시와 카메라를 선택할 
 
 ### 실행 흐름과 관찰값
 
-1. [index.tsx](../version0_pilot/src/experiments/05-environment/index.tsx)는 React 상태로 시간·시점·재질을 관리한다. [daylight.ts](../version0_pilot/src/experiments/05-environment/daylight.ts)는 같은 시간에 같은 결과를 반환한다. CSS 그라데이션처럼 구간 끝의 변화가 완만해지도록 smoothstep으로 색과 밝기를 보간한다.
-2. [lighting.ts](../version0_pilot/src/experiments/05-environment/lighting.ts)는 P4 거리 모델을 만들 때 타워만 별도로 묶는다. 시간 변경 시에는 기존 조명의 위치·색·세기와 그림자 카메라 범위를 수정한다. 해가 지평선 이하이면 태양 그림자를 끈다.
-3. [sky.ts](../version0_pilot/src/experiments/05-environment/sky.ts)는 카메라를 감싸는 구 안쪽에 하늘을 그린다. 태양 원반과 방향광이 같은 방향 벡터를 쓴다. [cityLights.ts](../version0_pilot/src/experiments/05-environment/cityLights.ts)는 전구·창문·빛 번짐을 묶는다. [reflection.ts](../version0_pilot/src/experiments/05-environment/reflection.ts)는 타워의 반사용 텍스처를 만든다.
+1. [index.tsx](../version0_pilot/src/experiments/05-environment/index.tsx)는 React 상태로 시간·시점·재질을 관리한다. [daylight.ts](../version0_pilot/src/systems/environment/daylight.ts)는 같은 시간에 같은 결과를 반환한다. CSS 그라데이션처럼 구간 끝의 변화가 완만해지도록 smoothstep으로 색과 밝기를 보간한다.
+2. [lighting.ts](../version0_pilot/src/systems/environment/lighting.ts)는 P4 거리 모델을 만들 때 타워만 별도로 묶는다. 시간 변경 시에는 기존 조명의 위치·색·세기와 그림자 카메라 범위를 수정한다. 해가 지평선 이하이면 태양 그림자를 끈다.
+3. [sky.ts](../version0_pilot/src/systems/environment/sky.ts)는 카메라를 감싸는 구 안쪽에 하늘을 그린다. 태양 원반과 방향광이 같은 방향 벡터를 쓴다. [cityLights.ts](../version0_pilot/src/systems/environment/cityLights.ts)는 전구·창문·빛 번짐을 묶는다. [reflection.ts](../version0_pilot/src/systems/environment/reflection.ts)는 타워의 반사용 텍스처를 만든다.
 4. [stage.ts](../version0_pilot/src/experiments/05-environment/stage.ts)는 같은 렌더러로 12시, 18시, 22시를 그려 작은 비교 사진을 만들고 사용자가 선택한 시간으로 되돌린다. 시간만 움직일 때는 큰 화면만 갱신한다. 화면을 떠날 때는 예약한 작업, 크기 관찰, 텍스처와 장면 자원을 해제한다.
 
 시드 2026, 일반 건물 15동, 높이 1배, 그림자 1024로 내장 브라우저의 호수 전경을 확인했다. 전구에 불이 들어오는 개수와 밝기 비율은 서로 다른 값이다.
@@ -91,9 +91,9 @@ L09에서 저장한 시점이 있으면 해당 도시와 카메라를 선택할 
 
 | 위치 | 확인할 원리 |
 |---|---|
-| [streets.ts](../version0_pilot/src/experiments/04-city/streets.ts) | L11에서만 지면 묶음의 수면 상자와 물결 무늬 370개를 뺀다. 같은 자리에 두 면이 겹쳐 번갈아 보이는 현상을 피한다. |
+| [streets.ts](../version0_pilot/src/systems/city/streets.ts) | L11에서만 지면 묶음의 수면 상자와 물결 무늬 370개를 뺀다. 같은 자리에 두 면이 겹쳐 번갈아 보이는 현상을 피한다. |
 | [water.ts](../version0_pilot/src/experiments/05-environment/water.ts) | 폭 172m, 깊이 50m인 평면을 높이 −0.38m에 놓는다. Reflector가 수면을 기준으로 뒤집은 카메라로 도시를 512 × 330 텍스처에 그린다. 반사 옵션을 끄면 이 카메라의 렌더링도 생략한다. |
-| [sky.ts](../version0_pilot/src/experiments/05-environment/sky.ts) | 화면용 색을 선형으로 변환한 뒤 출력 대상에 맞게 기록한다. 반사 텍스처에서 읽은 빛을 물 색과 섞고 최종 화면에서 sRGB로 출력한다. |
+| [sky.ts](../version0_pilot/src/systems/environment/sky.ts) | 화면용 색을 선형으로 변환한 뒤 출력 대상에 맞게 기록한다. 반사 텍스처에서 읽은 빛을 물 색과 섞고 최종 화면에서 sRGB로 출력한다. |
 | [ambience.ts](../version0_pilot/src/experiments/05-environment/ambience.ts) | 8초짜리 합성음 두 개를 반복한다. 각 음원 뒤에 GainNode를 연결하고 거리와 전체 음량으로 볼륨을 바꾼다. |
 | [benchmark.ts](../version0_pilot/src/experiments/05-environment/benchmark.ts) | 연속한 화면 갱신 시각의 차이를 모은다. 조건별 준비 구간을 제외하고 평균과 95백분위를 구한다. |
 | [lastScore.ts](../version0_pilot/src/experiments/05-environment/lastScore.ts) | 같은 탭의 sessionStorage에서 최근 한 세트의 크기, 숫자, 이미지 형식을 검사한다. 저장 실패 시 현재 화면에서도 결과를 볼 수 있다. |

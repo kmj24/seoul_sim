@@ -1,8 +1,8 @@
 import { beforeAll, expect, it } from 'vitest'
 import { Vector3, Raycaster } from 'three'
-import { defaultSettings } from '../src/experiments/04-city/city'
-import { arrowsFor, land, routes } from '../src/experiments/04-city/district'
-import { Walk } from '../src/experiments/04-city/routes'
+import { defaultSettings } from '../src/systems/city/city'
+import { arrowsFor, land, routes } from '../src/systems/city/district'
+import { Walk } from '../src/systems/city/routes'
 import {
   initialOptions,
   applyPose,
@@ -10,9 +10,9 @@ import {
   preset,
   readShot,
   samePose,
-} from '../src/experiments/04-city/framing'
-import { streets } from '../src/experiments/04-city/streets'
-import { initPhysics, dt } from '../src/experiments/03-physics/physics'
+} from '../src/systems/city/framing'
+import { streets } from '../src/systems/city/streets'
+import { initPhysics, dt } from '../src/systems/physics/physics'
 beforeAll(initPhysics)
 it.each([1, 2])('높이 %i배의 전경은 저장 후 같은 구도로 돌아온다', (heightScale) => {
   const city = { ...defaultSettings, heightScale }

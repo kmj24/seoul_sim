@@ -1,5 +1,5 @@
 import { Box3, Matrix4 } from 'three'
-import { makeModel } from '../src/experiments/04-city/model'
+import { makeModel } from '../src/systems/city/model'
 
 import { describe, it, expect } from 'vitest'
 import {
@@ -7,7 +7,7 @@ import {
   generateCity,
   validateBuildings,
   verifyCity,
-} from '../src/experiments/04-city/city'
+} from '../src/systems/city/city'
 const base = generateCity(defaultSettings)
 describe('L07 도시 생성', () => {
   it('다른 시드를 거친 뒤에도 ID, 위치, 크기, 용도와 충돌 여부까지 동일하다', () => {

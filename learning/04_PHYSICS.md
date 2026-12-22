@@ -40,7 +40,7 @@
 ### FE에서 익숙한 흐름으로 코드 읽기
 
 1. [화면과 설정](../version0_pilot/src/experiments/03-physics/index.tsx)에서 WASM 초기화를 기다린다. 큰 모듈은 P3에서 불러온다. StrictMode가 다시 마운트해도 초기화 Promise는 공유한다. 대기하는 동안 다른 화면으로 옮기면 뒤늦게 장면이 생성되지 않는다.
-2. [물리 계산](../version0_pilot/src/experiments/03-physics/physics.ts)의 JumpWorld가 좌표와 속도를 소유한다. React는 읽기 전용 스냅샷을 받는다. 지면 상단은 Y=0, 캡슐 반지름은 0.36m, 가운데 직선부의 절반은 0.50m다. 전체 높이는 1.72m다. 중심에서 0.86m를 빼면 발 높이가 나온다.
+2. [물리 계산](../version0_pilot/src/systems/physics/physics.ts)의 JumpWorld가 좌표와 속도를 소유한다. React는 읽기 전용 스냅샷을 받는다. 지면 상단은 Y=0, 캡슐 반지름은 0.36m, 가운데 직선부의 절반은 0.50m다. 전체 높이는 1.72m다. 중심에서 0.86m를 빼면 발 높이가 나온다.
 3. 점프 입력은 다음 스텝에 한 번만 소비한다. Y축 초속을 한 번 지정하고, 아래로 향하는 중력과 충돌은 Rapier가 계산한다. 접지에는 바닥과의 접촉, 아래쪽 법선, 거의 0인 수직 속도가 모두 필요하다. 이륙 직후 한 스텝 동안 남아 있던 바닥 접촉을 걸러낸다. 최대 초속으로 한 스텝 동안 약 13.3cm 이동할 수 있어 바닥과의 충돌을 15cm 범위에서 미리 고려한다.
 4. [루프와 표시](../version0_pilot/src/experiments/03-physics/stage.ts)는 경과 시간을 모아 고정 크기의 스텝을 최대 8번 처리한다. 초과한 스텝은 버린 시간에 들어간다. Three.js는 이전과 현재 위치를 보간한다. UI에는 약 80ms 간격과 접지 변화 시점에 수치를 전달하므로 눈금의 점과 모델이 이동 중 조금 어긋날 수 있다.
 5. 일시정지나 탭 숨김에서 예약된 입력과 남은 시간을 지운다. 장면 종료 시 루프, 키보드, 크기 관찰, 메시와 재질, Rapier 월드까지 해제한다. 공유 렌더러는 다음 실험이 이어받는다.
@@ -75,7 +75,7 @@ L05에서는 초속을 한 번 주고 중력에 따라 움직이는 동적 강�
 - [courseStage.ts](../version0_pilot/src/experiments/03-physics/courseStage.ts)는 P2의 입력과 추적 함수를 재사용한다. 키와 화면 입력을 합치고 카메라의 수평 방향으로 회전한 뒤 대각선 속도를 맞춘다. 자동 걷기는 선택한 출발점에서 205스텝 동안 W를 누르는 동작이다. 수동 이동 키를 누르면 직접 제어할 수 있다.
 - [course.ts](../version0_pilot/src/experiments/03-physics/course.ts)의 move에서 이동 요청 → 충돌 보정 → 다음 좌표 지정 → 물리 스텝 → 캡슐 좌표 읽기 순으로 진행한다. 1/60초 단위로 최대 8번 계산한다. 접지는 컨트롤러가 판정한다. 1.2cm 여유를 두며, 완만한 내리막에서는 최대 12cm까지 땅에 밀착한다. 측면과 접촉하다 멈추면 이전 물체가 여전히 1.7cm 이내에 있는지 다시 확인한다.
 - 같은 파일의 constrainCamera는 캐릭터 내부의 높이 1.24m에서 시작해 목표 카메라 방향으로 광선 또는 구체를 보낸다. 캐릭터 자신과 감지용 센서를 거른다. 닿기 3.5cm 전에 멈추고 물체가 사라지면 감쇠하며 원래 거리로 돌아간다. 표시 거리가 78cm 이하일 때 화면을 덮는 캡슐은 잠시 숨긴다.
-- [courseView.ts](../version0_pilot/src/experiments/03-physics/courseView.ts)는 물리와 같은 상자 치수로 지면과 장애물을 그린다. [actor.ts](../version0_pilot/src/experiments/03-physics/actor.ts)는 두 실험이 공유하는 외형 생성 함수다. 모델은 직전과 현재 좌표 사이를 보간한다. 장면을 떠날 때 루프와 이벤트, 월드와 장면별 GPU 자원을 해제한다.
+- [courseView.ts](../version0_pilot/src/experiments/03-physics/courseView.ts)는 물리와 같은 상자 치수로 지면과 장애물을 그린다. [actor.ts](../version0_pilot/src/systems/physics/actor.ts)는 두 실험이 공유하는 외형 생성 함수다. 모델은 직전과 현재 좌표 사이를 보간한다. 장면을 떠날 때 루프와 이벤트, 월드와 장면별 GPU 자원을 해제한다.
 
 ### 측정 기록
 

@@ -1,9 +1,10 @@
 import R from '@dimforge/rapier3d-compat'
 import { Vector3, MathUtils } from 'three'
-import { center, dt, halfSegment, radius } from '../experiments/03-physics/physics'
-import type { Position } from '../experiments/02-character/follow'
-import type { Key } from '../experiments/02-character/movement'
+import { center, dt, halfSegment, radius } from './physics/physics'
+import type { Position } from './movement/follow'
+import type { Key } from './movement/movement'
 
+export const speeds = { walk: 1.6, run: 4 } as const
 export const skin = 0.012
 export const cameraRadius = 0.22
 const idle = { x: 0, y: 0, z: 0 }
@@ -48,6 +49,7 @@ export class Walker {
   private remainder = 0
   private previous = new Vector3()
   readonly foot = new Vector3()
+  onStep?: (distance: number, grounded: boolean) => void
   grounded = true
   recoveries = 0
   steps = 0
@@ -121,7 +123,7 @@ export class Walker {
     // 지면에서는 작은 하향 입력으로 발밑을 계속 검사한다. 오르막의 양의 Y 이동도 접지일 수 있다.
     c.computeColliderMovement(
       this.capsule,
-      { x: dir.x * 4 * dt, y: this.grounded && this.vy < 0 ? -0.018 : this.vy * dt, z: dir.z * 4 * dt },
+      { x: dir.x * speeds.run * dt, y: this.grounded && this.vy < 0 ? -0.018 : this.vy * dt, z: dir.z * speeds.run * dt },
       filter,
     )
     const delta = c.computedMovement()
@@ -175,6 +177,9 @@ export class Walker {
     for (let i = 0; i < Math.min(n, 8); i++) {
       const before = this.recoveries
       this.move(i < movingSteps ? dir : idle)
+      // 복귀 순간의 순간이동을 보폭에 포함하지 않는다.
+      this.onStep?.(before === this.recoveries
+        ? Math.hypot(this.foot.x - this.previous.x, this.foot.z - this.previous.z) : 0, this.grounded)
       if (this.recoveries !== before) break
     }
   }

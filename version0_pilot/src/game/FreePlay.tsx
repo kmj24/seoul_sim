@@ -2,26 +2,27 @@ import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } fro
 import type { WebGLRenderer } from 'three'
 import { Footprints, RotateCcw, Route as RouteIcon, Settings2 } from 'lucide-react'
 import { Header } from '../components/Header'
-import { initPhysics } from '../experiments/03-physics/physics'
-import { defaultSettings } from '../experiments/04-city/city'
-import { land, routes, type District } from '../experiments/04-city/district'
-import { startWalk, emptyReport } from '../experiments/04-city/walkStage'
-import { lighting } from '../experiments/05-environment/lighting'
-import { defaults as sunset } from '../experiments/05-environment/daylight'
-import { inventory, objective, quest } from '../experiments/07-rpg/quest'
-import { clearSave, loadGame, playDatabase, type Game } from '../experiments/07-rpg/save'
-import { useSave } from '../experiments/07-rpg/useSave'
-import { atLake, neutral, photoView, type Frame } from '../experiments/07-rpg/photo'
-import { residents, type Person } from '../experiments/07-rpg/people'
-import { neighborhood } from '../experiments/07-rpg/stage'
-import { MapView } from '../experiments/07-rpg/MapView'
+import { initPhysics } from '../systems/physics/physics'
+import { defaultSettings } from '../systems/city/city'
+import { land, routes, type District } from '../systems/city/district'
+import { startWalk, emptyReport } from '../systems/city/walkStage'
+import { lighting } from '../systems/environment/lighting'
+import { defaults as sunset } from '../systems/environment/daylight'
+import { inventory, objective, quest } from '../systems/rpg/quest'
+import { clearSave, loadGame, playDatabase, type Game } from '../systems/rpg/save'
+import { useSave } from '../systems/rpg/useSave'
+import { atLake, neutral, photoView, type Frame } from '../systems/rpg/photo'
+import { residents, type Person } from '../systems/rpg/people'
+import { neighborhood } from '../systems/rpg/stage'
+import { MapView } from '../systems/rpg/MapView'
+import { slots } from '../systems/animation/profile'
 import { loadAvatar } from './avatar'
 import { bothRoutes, decodeJourney, encodeJourney, inPlaza, routeName, track, type Journey, type Route } from './journey'
 import { resetExperiments } from './settings'
 import '../components/lab.css'
-import '../experiments/02-character/walk.css'
-import '../experiments/04-city/walkLab.css'
-import '../experiments/07-rpg/npc.css'
+import '../systems/movement/walk.css'
+import '../systems/city/walkLab.css'
+import '../systems/rpg/npc.css'
 import './play.css'
 
 // 자유 플레이는 실험 설정과 무관하게 기본 도시(시드 2026)와 별도 저장소를 쓴다.
@@ -29,6 +30,7 @@ export default function FreePlay({ renderer }: { renderer: WebGLRenderer }) {
   const [district] = useState(() => land(defaultSettings))
   const [game, setGame] = useState<Game>()
   const [generation, regenerate] = useState(0)
+  const [reset, setReset] = useState<'idle' | 'pending' | 'blocked' | 'failed'>('idle')
   const clearing = useRef(false)
   useEffect(() => {
     let active = true
@@ -36,7 +38,13 @@ export default function FreePlay({ renderer }: { renderer: WebGLRenderer }) {
     ;(async () => {
       if (clearing.current) {
         clearing.current = false
-        await clearSave(playDatabase).catch(error => console.error(error))
+        try {
+          await clearSave(playDatabase, () => { if (active) setReset('blocked') })
+          if (active) setReset('idle')
+        } catch {
+          if (active) setReset('failed')
+        }
+        if (!active) return
       }
       const result = await loadGame(district, playDatabase, ['journey'])
       if (!active) return result.close()
@@ -49,12 +57,22 @@ export default function FreePlay({ renderer }: { renderer: WebGLRenderer }) {
     }
   }, [district, generation])
   function restart() {
+    setReset('pending')
     clearing.current = true
     setGame(undefined)
     regenerate(g => g + 1)
   }
-  if (!game) return <main className="wrap">자유 플레이 기록을 불러오는 중…</main>
-  return <Play key={generation} renderer={renderer} district={district} game={game} restart={restart} />
+  if (!game) return <main className="wrap" role="status">
+    {reset === 'blocked' ? '삭제 대기 중입니다. 다른 탭의 자유 플레이를 닫으면 자동으로 계속합니다.'
+      : reset === 'pending' ? '자유 플레이 기록을 삭제하는 중…' : '자유 플레이 기록을 불러오는 중…'}
+  </main>
+  return <>
+    {reset === 'failed' && <div className="wrap reset-error" role="alert">
+      기록 삭제에 실패했습니다. 기존 진행을 확인한 뒤 설정에서 다시 시도해 주세요.
+      <button onClick={() => setReset('idle')}>닫기</button>
+    </div>}
+    <Play key={generation} renderer={renderer} district={district} game={game} restart={restart} />
+  </>
 }
 
 function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; district: District; game: Game; restart: () => void }) {
@@ -76,6 +94,7 @@ function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; 
   const [notice, notify] = useState('')
   const [ready, setReady] = useState(false)
   const [avatar, setAvatar] = useState('캐릭터를 불러오는 중…')
+  const [running, setRunning] = useState(false)
   const [fast, setFast] = useState(false)
   const [confirm, setConfirm] = useState(false)
   const [settingsNote, noteSettings] = useState('')
@@ -92,7 +111,7 @@ function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; 
         return undefined
       })
       if (abort.signal.aborted) return body?.dispose()
-      setAvatar(body ? '누리 · 대기·걷기·달리기·점프·착지' : '캐릭터를 읽지 못해 캡슐로 표시합니다.')
+      setAvatar(body ? '누리' : '캐릭터를 읽지 못해 캡슐로 표시합니다.')
       // 기본 노을(18시) 조명. 고정 구도용 카메라 자세는 첫 프레임에서 추적 카메라로 바뀐다.
       light = lighting(defaultSettings, false, district)
       light.update(sunset(defaultSettings))
@@ -113,7 +132,7 @@ function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; 
           interact: () => crowd.interact(),
           reset: () => crowd.reset(),
         }
-      }, { view: light.view, avatar: body })
+      }, { view: light.view, avatar: body, allowWalk: true })
       lab.current.resume(game.point.x, game.point.z)
       lab.current.options(false, true)
       lab.current.pause(!!modal.current?.open)
@@ -141,8 +160,9 @@ function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; 
     lab.current?.setView(shooting ? photoView(renderer, lens, inspect) : undefined)
   }, [shooting, lens, renderer])
   useLayoutEffect(() => {
+    lab.current?.run(running)
     lab.current?.options(fast, true)
-  }, [fast, ready])
+  }, [fast, running, ready])
 
   function toggleCamera() {
     adjust(neutral)
@@ -197,7 +217,7 @@ function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; 
             <span className="walk-tip">{frame?.panorama ? '호수 전경 카메라' : '현재 위치 · 호숫가에서 전경 카메라 활성화'}</span>
             <button className="npc-talk" onClick={capture}>촬영 · Space</button>
           </> : <>
-            <span className="walk-tip">{m.auto ? '자동 보행 중 · WASD로 직접 걷기' : 'WASD 이동 · 드래그 회전 · 휠 확대 · Space 점프'}</span>
+            <span className="walk-tip">{m.auto ? '자동 보행 중 · WASD로 직접 걷기' : 'WASD 이동 · Shift 달리기 · 드래그 회전 · Space 점프'}</span>
             <div className="walk-pad">
               {(['W', 'A', 'S', 'D'] as const).map(k => <button key={k} aria-pressed={m.keys.includes(k)}
                 onPointerDown={e => {
@@ -246,9 +266,11 @@ function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; 
                 {([0, 1] as const).map(r => <button key={r} disabled={!ready || !here || m.auto}
                   onClick={() => walk(r)}><Footprints />{routes[r].name}로 {here === 'lake' ? '돌아오기' : '가기'}</button>)}
               </div>
+              <label className="journey-fast"><input type="checkbox" checked={running} onChange={e => setRunning(e.target.checked)} />직접 이동 시 항상 달리기</label>
               <label className="journey-fast"><input type="checkbox" checked={fast} onChange={e => setFast(e.target.checked)} />자동 보행 4배속</label>
               <small>{here ? '광장이나 호숫가에서 길을 고르면 자동으로 걷습니다.' : '광장이나 호숫가에서 자동 보행을 고를 수 있습니다.'} 갈 때와 올 때 다른 길을 걸어 보세요.</small>
             </section>
+            <a href="#jamsil-walk" className="map-link">잠실 거리 걷기</a>
             <div className="route-map">
               <h2>광장 지도<small>↑ 북쪽 · −Z</small></h2>
               <MapView district={district} m={m} people={people} />
@@ -256,7 +278,7 @@ function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; 
             </div>
             <section className="play-settings" aria-label="설정">
               <h2><Settings2 />설정</h2>
-              <small>{avatar}</small>
+              <small>{avatar}{m.motion && ` · ${slots[m.motion]}`}</small>
               <button onClick={() => {
                 const removed = resetExperiments()
                 noteSettings(`실험 설정 ${removed.length}개를 지우고 도시를 기본값으로 돌렸습니다. 자유 플레이 진행은 그대로입니다.`)
@@ -280,7 +302,7 @@ function Play({ renderer, district, game, restart }: { renderer: WebGLRenderer; 
           : dialog?.guide ? state.rewarded ? '덕분에 멋진 노을 엽서가 완성됐어요. 고마워요!'
             : '노을이 질 때 호숫가에서 타워 상단과 수면이 함께 보이는 사진을 찍어 주실래요? 엽서 한 장과 경험치 100을 드릴게요.'
             : dialog?.line}</p>
-        {dialog === 'help' && <p>진행은 이 브라우저의 자유 플레이 저장소에만 남습니다. 실험 화면의 시험 저장과 섞이지 않습니다.</p>}
+        {dialog === 'help' && <p>WASD로 걷고 Shift를 누른 채 이동하면 달립니다. 휠로 확대합니다. 진행은 이 브라우저의 자유 플레이 저장소에만 남습니다. 실험 화면의 시험 저장과 섞이지 않습니다.</p>}
         {dialog && dialog !== 'help' && dialog.guide && !state.rewarded &&
           (!state.accepted ? <button onClick={() => {
             dispatch({ type: 'accept' })

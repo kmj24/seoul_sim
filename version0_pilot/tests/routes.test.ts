@@ -1,8 +1,8 @@
 import { it, expect, beforeAll } from 'vitest'
-import { initPhysics, dt } from '../src/experiments/03-physics/physics'
+import { initPhysics, dt } from '../src/systems/physics/physics'
 import { constrainCamera } from '../src/systems/Walker'
-import { Walk, land, lengthOf, measureRoutes } from '../src/experiments/04-city/routes'
-import { defaultSettings } from '../src/experiments/04-city/city'
+import { Walk, land, lengthOf, measureRoutes } from '../src/systems/city/routes'
+import { defaultSettings } from '../src/systems/city/city'
 import { Vector3 } from 'three'
 beforeAll(initPhysics)
 const idle = new Vector3()

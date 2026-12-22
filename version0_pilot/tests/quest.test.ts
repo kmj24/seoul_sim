@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
-import { initialQuest, inventory, quest } from '../src/experiments/07-rpg/quest'
-import { atLake } from '../src/experiments/07-rpg/photo'
-import { overlook, plaza } from '../src/experiments/04-city/district'
+import { initialQuest, inventory, quest } from '../src/systems/rpg/quest'
+import { atLake } from '../src/systems/rpg/photo'
+import { overlook, plaza } from '../src/systems/city/district'
 
 it.each([true, false])('선촬영 %s · 보고 연타에도 보상은 한 번만 지급된다', early => {
   const accept = { type: 'accept' } as const

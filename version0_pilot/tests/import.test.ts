@@ -7,11 +7,11 @@ import {
   decodeCharacter,
   discard,
   fingerprint,
-} from '../src/experiments/06-animation/character'
-import { bindActor, defaults, release } from '../src/experiments/06-animation/pivot'
-import { decode, encode, storageKey } from '../src/experiments/06-animation/profile'
+} from '../src/systems/animation/character'
+import { bindActor, defaults, release } from '../src/systems/animation/pivot'
+import { decode, encode, storageKey } from '../src/systems/animation/profile'
 import { start, type Report } from '../src/experiments/06-animation/stage'
-import { initPhysics } from '../src/experiments/03-physics/physics'
+import { initPhysics } from '../src/systems/physics/physics'
 import { FrameLoop } from '../src/engine/FrameLoop'
 import { skin } from '../src/systems/Walker'
 

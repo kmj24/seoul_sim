@@ -1,9 +1,9 @@
 import type { FogExp2, WebGLRenderer } from 'three'
 import { FrameLoop } from '../../engine/FrameLoop'
-import { currentSettings } from '../04-city/city'
-import { aspect, preset, presets, type Pose } from '../04-city/framing'
-import { defaults, daylight } from './daylight'
-import { lighting } from './lighting'
+import { currentSettings } from '../../systems/city/city'
+import { aspect, preset, presets, type Pose } from '../../systems/city/framing'
+import { defaults, daylight } from '../../systems/environment/daylight'
+import { lighting } from '../../systems/environment/lighting'
 import { makeWater } from './water'
 import { sampler, trials, type Result } from './benchmark'
 

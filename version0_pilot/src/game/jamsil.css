@@ -1,0 +1,14 @@
+.jamsil .lab-stage { min-height: 510px; }
+.jamsil .lab-panel { padding: 18px; gap: 14px; display: flex; flex-direction: column; }
+.jamsil .local-map { width: 100%; height: auto; border-radius: 12px; }
+.jamsil text { fill: #1c334f; font-size: 122px; font-weight: 700; stroke: white; stroke-width: 30px; paint-order: stroke; }
+.jamsil .spawn-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.jamsil .spawn-list button { padding: 10px 4px; border-radius: 10px; background: #edf3fc; color: #26466c; font-size: 13px; }
+.jamsil .spawn-list button:hover { color: white; background: var(--blue); }
+.jamsil small, .jamsil aside a { font-size: 13px; line-height: 1.5; color: #526886; }
+.jamsil label { font-size: 14px; }
+.jamsil .walk-readout { position: absolute; right: 16px; bottom: 16px; border-radius: 12px; padding: 10px 14px; background: #102851df; color: white; font-weight: 650; font-size: 14px; }
+@media (max-width: 760px) {
+  .jamsil .lab-stage { min-height: 390px; }
+  .jamsil .local-map { max-height: 280px; }
+}

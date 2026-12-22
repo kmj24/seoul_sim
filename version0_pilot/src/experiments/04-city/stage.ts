@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { citySize, type City, type Building } from './city'
-import { makeModel } from './model'
+import { citySize, type City, type Building } from '../../systems/city/city'
+import { makeModel } from '../../systems/city/model'
 
 export function startCity(
   renderer: T.WebGLRenderer,

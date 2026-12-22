@@ -1,4 +1,4 @@
-import { lake, lengthOf, plaza, routes } from '../04-city/district'
+import { lake, lengthOf, plaza, routes } from '../../systems/city/district'
 
 export const walkLength = lengthOf(1)
 export function listener(metres: number) {

@@ -27,4 +27,4 @@ V0는 같은 브라우저 프로필과 같은 출처에서 IndexedDB `seoul-sim.
 
 재진입 시 현재 도시의 경계, 수변 여유 거리, 건물과 소품 충돌을 검사한다. 위치만 잘못됐으면 광장으로 복귀한다. 진행 데이터의 버전이나 지급 ID가 잘못된 경우에는 원본을 덮어쓰지 않고 저장 실패를 표시한다. 저장이 막혀도 같은 탭 안에서 장면을 오갈 수 있다. 새로고침 시 미저장 변경은 사라질 수 있다.
 
-[저장 코드](../version0_pilot/src/experiments/07-rpg/save.ts) · [상태 전환 검사](../version0_pilot/tests/quest.test.ts) · [복원 검사](../version0_pilot/tests/save.test.ts) · [브라우저 시나리오](../version0_pilot/tests/phase7.spec.ts)
+[저장 코드](../version0_pilot/src/systems/rpg/save.ts) · [상태 전환 검사](../version0_pilot/tests/quest.test.ts) · [복원 검사](../version0_pilot/tests/save.test.ts) · [브라우저 시나리오](../version0_pilot/tests/phase7.spec.ts)

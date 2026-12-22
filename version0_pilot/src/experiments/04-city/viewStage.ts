@@ -1,8 +1,8 @@
 import type { WebGLRenderer } from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { land } from './district'
-import { streets } from './streets'
-import { type Shot, type Pose, type Options, applyPose, inspectFrame, aspect } from './framing'
+import { land } from '../../systems/city/district'
+import { streets } from '../../systems/city/streets'
+import { type Shot, type Pose, type Options, applyPose, inspectFrame, aspect } from '../../systems/city/framing'
 
 export type Reading = ReturnType<typeof inspectFrame> & {
   pose: Pose

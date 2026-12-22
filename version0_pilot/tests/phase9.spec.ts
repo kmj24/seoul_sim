@@ -99,3 +99,42 @@ test('메뉴의 실험과 자유 플레이를 순서와 무관하게 오가도 �
   await expect(button(page, '안내원 하늘 · E 대화')).toBeEnabled({ timeout: 30000 })
   await expect(page.locator('canvas')).toHaveCount(1)
 })
+
+test('저장과 삭제를 모두 거부해도 수락한 의뢰는 유지되고 실패를 알린다', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'indexedDB', {
+      get() { throw new DOMException('Unavailable', 'SecurityError') },
+    })
+  })
+  await page.goto('/#play')
+  await button(page, '안내원 하늘 · E 대화').click()
+  await button(page, '의뢰 수락').click()
+  await expect(page.getByText('의뢰 진행 중')).toBeVisible()
+  await button(page, '자유 플레이 새로 시작').click()
+  await button(page, '기록 삭제 후 새로 시작').click()
+  await expect(page.getByText(/기록 삭제에 실패했습니다/)).toBeVisible()
+  await expect(page.getByText('의뢰 진행 중')).toBeVisible()
+  await expect(button(page, '자유 플레이 새로 시작')).toBeEnabled()
+})
+
+test('자유 플레이에서 걷기와 달리기를 전환하고 잠실 보행으로 이동한다', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.goto('/#play')
+  await expect(page.getByText('누리 · 대기')).toBeVisible({ timeout: 30000 })
+  await page.keyboard.down('w')
+  await expect(page.getByText('누리 · 걷기')).toBeVisible()
+  await page.keyboard.down('Shift')
+  await expect(page.getByText('누리 · 달리기')).toBeVisible()
+  await page.keyboard.up('Shift')
+  await page.keyboard.up('w')
+  await page.getByRole('link', { name: '잠실 거리 걷기' }).click()
+  await button(page, '잠실대교 남단').click()
+  await expect(page.getByText('대기 · 0.0 m')).toBeVisible()
+  await page.keyboard.down('w')
+  await expect(page.getByText(/^걷기 ·/)).toBeVisible()
+  await page.keyboard.up('w')
+  await page.getByRole('link', { name: '관찰 지도로' }).click()
+  await expect(button(page, '수직 보기')).toBeVisible()
+  await expect(page.locator('canvas')).toHaveCount(1)
+})

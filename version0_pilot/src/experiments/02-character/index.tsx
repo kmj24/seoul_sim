@@ -14,10 +14,10 @@ import {
 } from 'lucide-react'
 import { Header } from '../../components/Header'
 import { emptyReading, settings, startField } from './field'
-import { compare } from './movement'
-import { compareTracking } from './follow'
+import { compare } from '../../systems/movement/movement'
+import { compareTracking } from '../../systems/movement/follow'
 import '../../components/lab.css'
-import './walk.css'
+import '../../systems/movement/walk.css'
 
 export default function Character({ renderer }: { renderer: WebGLRenderer }) {
   const host = useRef<HTMLDivElement>(null)

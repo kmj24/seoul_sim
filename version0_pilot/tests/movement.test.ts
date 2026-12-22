@@ -6,7 +6,7 @@ import {
   compare,
   displayPosition,
   type Key,
-} from '../src/experiments/02-character/movement'
+} from '../src/systems/movement/movement'
 import { startField, emptyReading } from '../src/experiments/02-character/field'
 import { FrameLoop } from '../src/engine/FrameLoop'
 import type { WebGLRenderer } from 'three'

@@ -1146,3 +1146,21 @@ code {
 }
 .phase-links .play-link { color: #b2551b; }
 .phase-links .play-link[aria-current] { color: #b2551b; }
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: white;
+  background: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.map-link:hover { background: #164ac2; }
+.route-summary .map-link { margin-left: auto; }
+@media (max-width: 680px) {
+  .map-link { padding: 8px 10px; font-size: 12px; }
+  .route-summary { flex-wrap: wrap; height: auto; }
+}

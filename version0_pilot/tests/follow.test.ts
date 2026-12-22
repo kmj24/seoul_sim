@@ -7,9 +7,9 @@ import {
   orbitDefaults,
   placeCamera,
   compareTracking,
-} from '../src/experiments/02-character/follow'
-import { advance, initialMotion, requestJump, step } from '../src/experiments/02-character/movement'
-import { bindOrbitInput } from '../src/experiments/02-character/orbitInput'
+} from '../src/systems/movement/follow'
+import { advance, initialMotion, requestJump, step } from '../src/systems/movement/movement'
+import { bindOrbitInput } from '../src/systems/movement/orbitInput'
 afterEach(() => vi.unstubAllGlobals())
 const origin = { x: 0, y: 0, z: 0 }
 

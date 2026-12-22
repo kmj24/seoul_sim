@@ -1,7 +1,7 @@
 import { it, expect } from 'vitest'
 import { Light, MeshStandardMaterial } from 'three'
-import { defaultSettings } from '../src/experiments/04-city/city'
-import { preset } from '../src/experiments/04-city/framing'
+import { defaultSettings } from '../src/systems/city/city'
+import { preset } from '../src/systems/city/framing'
 import {
   defaults,
   daylight,
@@ -9,8 +9,8 @@ import {
   resolutions,
   readComparison,
   timeText,
-} from '../src/experiments/05-environment/daylight'
-import { lighting } from '../src/experiments/05-environment/lighting'
+} from '../src/systems/environment/daylight'
+import { lighting } from '../src/systems/environment/lighting'
 
 it('정오·노을·밤 순으로 해가 낮아지고 전구가 밝아진다', () => {
   const [day, sunset, night] = periods.map((p) => daylight(p.hour))

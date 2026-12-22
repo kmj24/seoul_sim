@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { makeActor } from './actor'
+import { makeActor } from '../../systems/physics/actor'
 import { blocks, lanes, type CourseWorld } from './course'
-import { center } from './physics'
-import type { Position } from '../02-character/follow'
+import { center } from '../../systems/physics/physics'
+import type { Position } from '../../systems/movement/follow'
 
 export function makeView() {
   const scene = new T.Scene()

@@ -1,0 +1,161 @@
+import { IDBFactory, IDBObjectStore } from 'fake-indexeddb'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { course } from '../src/game/course'
+import { Lookout, overlook, towerYaw } from '../src/game/lookout'
+import { accept, cancel, newQuest, observed, stepQuest, viewIndex, type Quest } from '../src/game/quest'
+import { database, openSave, restore, restoreQuest } from '../src/game/save'
+import { spawn, trialSpawn } from '../src/world/site'
+
+beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()))
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+const view = accept(newQuest, overlook)
+const walk = observed(view)
+const done: Quest = { phase: 'complete' }
+const at = { x: overlook.x, z: overlook.z, yaw: towerYaw(overlook) }
+
+async function roundTrip(q: Quest) {
+  const writer = await openSave([])
+  await writer.save(at, q)
+  writer.close()
+  const reader = await openSave([])
+  expect(reader.available).toBe(true)
+  expect(reader.point).toEqual(at)
+  expect(reader.quest).toEqual(q)
+  reader.close()
+}
+
+it('기존 위치 전용 DB를 그대로 열고 같은 자리에서 수락·감상·취소한다', async () => {
+  await new Promise<void>((resolve, reject) => {
+    const req = indexedDB.open(database, 1)
+    req.onupgradeneeded = () => req.result.createObjectStore('player').put({ version: 1, ...at }, 'south')
+    req.onerror = () => reject(req.error)
+    req.onsuccess = () => {
+      req.result.close()
+      resolve()
+    }
+  })
+  const old = await openSave([])
+  expect(old.point).toEqual(at)
+  expect(old.quest).toEqual(newQuest)
+  old.close()
+  await roundTrip(view)
+  await roundTrip(walk)
+  const spot = new Lookout(true)
+  expect(spot.update(at, at.yaw, 0, true)).toBe('visited')
+  expect(spot.visited).toBe(true)
+  await roundTrip(cancel(walk))
+})
+
+it('각 표식을 저장하고 마지막 도장은 재접속과 출발점 복귀 후에도 유지한다', async () => {
+  let q = accept(newQuest, spawn)
+  for (const [
+    i,
+    {
+      point: [x, z],
+    },
+  ] of course.entries()) {
+    q = stepQuest(q, { x, z }, true)
+    if (i === viewIndex) q = observed(q)
+    const writer = await openSave([])
+    await writer.save({ x, z, yaw: 12 }, q)
+    writer.close()
+    const reader = await openSave([])
+    expect(reader.quest).toEqual(q)
+    expect(reader.point).toEqual({ x, z, yaw: 12 })
+    q = reader.quest
+    reader.close()
+  }
+  expect(q).toEqual(done)
+  const saved = await openSave([])
+  await saved.save(spawn, cancel(q))
+  saved.close()
+  const loaded = await openSave([])
+  expect(loaded.point).toEqual(spawn)
+  expect(loaded.quest).toEqual(done)
+  expect(accept(loaded.quest, spawn)).toBe(loaded.quest)
+  loaded.close()
+})
+
+it('코스 변경과 잘못된 진행 번호는 위치와 별개로 검사한다', async () => {
+  const put = vi.spyOn(IDBObjectStore.prototype, 'put')
+  await roundTrip(walk)
+  const saved = put.mock.calls[0][0]
+  const invalid = [
+    { id: 'other' },
+    { route: 'changed' },
+    { next: viewIndex },
+    { next: course.length },
+    { next: viewIndex + 1.5 },
+    { next: NaN },
+    { next: '5' },
+    { phase: 'other' },
+    { phase: 'view', next: -1 },
+    { phase: 'view', next: viewIndex + 1 },
+  ]
+  for (const patch of invalid) {
+    const record = { ...saved, quest: { ...saved.quest, ...patch } }
+    expect(restoreQuest(record)).toEqual(newQuest)
+    expect(restore(record, [])).toEqual(at)
+  }
+  expect(restoreQuest({ ...saved, version: 2 })).toEqual(newQuest)
+  expect(restoreQuest(saved, 'grade')).toEqual(newQuest)
+  expect(restoreQuest({ ...saved, x: NaN })).toEqual(walk)
+  expect(restoreQuest({ ...saved, quest: { ...saved.quest, phase: 'complete', route: 'old' } })).toEqual(done)
+})
+
+it('경사 시험은 평지의 진행을 읽거나 덮어쓰지 않는다', async () => {
+  await roundTrip(walk)
+  const trial = await openSave([], 'grade')
+  expect(trial.quest).toEqual(newQuest)
+  await trial.save(trialSpawn, done)
+  trial.close()
+  const grade = await openSave([], 'grade')
+  expect(grade.quest).toEqual(newQuest)
+  grade.close()
+  const flat = await openSave([])
+  expect(flat.quest).toEqual(walk)
+  flat.close()
+})
+
+it('빠른 수락과 취소는 마지막 상태로 남고 오래 열린 탭도 도장을 지우지 않는다', async () => {
+  const a = await openSave([])
+  const b = await openSave([])
+  await Promise.all([a.save(at, view), a.save(at, walk), a.save(at, newQuest)])
+  const c = await openSave([])
+  expect(c.quest).toEqual(newQuest)
+  c.close()
+  await a.save(at, done)
+  await b.save(spawn, view)
+  a.close()
+  b.close()
+  const last = await openSave([])
+  expect(last.quest).toEqual(done)
+  last.close()
+})
+
+it('쓰기 중단 시 최신 의뢰를 메모리에 남기고 재시도 성공 후 복원한다', async () => {
+  const save = await openSave([])
+  await save.save(at, view)
+  const original = IDBObjectStore.prototype.put
+  const put = vi.spyOn(IDBObjectStore.prototype, 'put')
+  put.mockImplementationOnce(function (this: IDBObjectStore, value, key) {
+    const request = original.call(this, value, key)
+    this.transaction.abort()
+    return request
+  })
+  await expect(save.save(at, walk)).rejects.toBeDefined()
+  save.close()
+  const retry = await openSave([])
+  expect(retry.available).toBe(false)
+  expect(retry.quest).toEqual(walk)
+  await retry.save(retry.point, retry.quest)
+  retry.close()
+  const next = await openSave([])
+  expect(next.available).toBe(true)
+  expect(next.quest).toEqual(walk)
+  next.close()
+})

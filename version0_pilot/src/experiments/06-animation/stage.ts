@@ -1,10 +1,10 @@
 import * as T from 'three'
 import { FrameLoop } from '../../engine/FrameLoop'
-import { dt } from '../03-physics/physics'
+import { dt } from '../../systems/physics/physics'
 import { course, compare, tick, duration, floorAt, type Track } from './path'
-import { discard, type Character } from './character'
+import { discard, type Character } from '../../systems/animation/character'
 import { studio } from './scene'
-import { defaults, type Options } from './pivot'
+import { defaults, type Options } from '../../systems/animation/pivot'
 
 export const views = [
   { title: '입체', angle: 147, pitch: 14 },

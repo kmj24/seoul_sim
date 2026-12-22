@@ -5,7 +5,7 @@ import { Header } from '../../components/Header'
 import { LoadTabs } from './LoadTabs'
 import { compared, zoneStage, type Snapshot, type Trip, type ZoneStage } from './zoneStage'
 import { trip, type Latency } from './zones'
-import { initPhysics } from '../03-physics/physics'
+import { initPhysics } from '../../systems/physics/physics'
 import '../../components/lab.css'
 import './load.css'
 

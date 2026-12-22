@@ -25,7 +25,7 @@ import {
   validateBuildings,
   type CitySettings,
   type City,
-} from './city'
+} from '../../systems/city/city'
 import { CityTabs } from './CityTabs'
 import { startCity } from './stage'
 import '../../components/lab.css'

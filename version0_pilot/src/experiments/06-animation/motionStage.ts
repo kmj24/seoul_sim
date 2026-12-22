@@ -1,11 +1,11 @@
 import type { WebGLRenderer } from 'three'
 import { FrameLoop } from '../../engine/FrameLoop'
-import { dt } from '../03-physics/physics'
+import { dt } from '../../systems/physics/physics'
 import { angles, stadium } from './track'
-import { Runner, standard, type Gait, type Sample, type Trial } from './motion'
-import type { Mapping } from './profile'
-import type { Options } from './pivot'
-import type { Character } from './character'
+import { Runner, standard, type Gait, type Sample, type Trial } from '../../systems/animation/motion'
+import type { Mapping } from '../../systems/animation/profile'
+import type { Options } from '../../systems/animation/pivot'
+import type { Character } from '../../systems/animation/character'
 
 export type Setup = { file: Character; nuri: boolean; options?: Options; mapping?: Mapping }
 export const config = { ...standard, bones: false, capsule: false, angle: angles[0] }

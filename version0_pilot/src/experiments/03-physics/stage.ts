@@ -1,7 +1,7 @@
-import { makeActor } from './actor'
+import { makeActor } from '../../systems/physics/actor'
 import * as T from 'three'
 import { FrameLoop } from '../../engine/FrameLoop'
-import { center, JumpWorld, prediction } from './physics'
+import { center, JumpWorld, prediction } from '../../systems/physics/physics'
 
 // 두 기준 중력은 같은 축척을 쓴다. 큰 초속에서만 필요한 만큼 시야를 넓힌다.
 export function scale(config: JumpWorld['config']) {

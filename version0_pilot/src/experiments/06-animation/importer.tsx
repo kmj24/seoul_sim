@@ -11,9 +11,9 @@ import {
   Square,
   X,
 } from 'lucide-react'
-import { decodeCharacter, discard, maxFile, maxConfig, type CharacterInfo } from './character'
-import { defaults, type Options } from './pivot'
-import { decode, encode, storageKey, slots, slotKeys, type Mapping } from './profile'
+import { decodeCharacter, discard, maxFile, maxConfig, type CharacterInfo } from '../../systems/animation/character'
+import { defaults, type Options } from '../../systems/animation/pivot'
+import { decode, encode, storageKey, slots, slotKeys, type Mapping } from '../../systems/animation/profile'
 import type { start } from './stage'
 import './importer.css'
 

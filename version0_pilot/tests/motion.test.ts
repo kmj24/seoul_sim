@@ -4,10 +4,10 @@ import { config, startMotion, type Status } from '../src/experiments/06-animatio
 import { afterEach, beforeAll, expect, it, vi } from 'vitest'
 import nuri from '../public/models/nuri-motion.glb?url&inline'
 import moa from '../public/models/moa.glb?url&inline'
-import { initPhysics } from '../src/experiments/03-physics/physics'
-import { Runner, standard, autoMap, type Trial } from '../src/experiments/06-animation/motion'
-import { decodeCharacter, discard } from '../src/experiments/06-animation/character'
-import { slotKeys } from '../src/experiments/06-animation/profile'
+import { initPhysics } from '../src/systems/physics/physics'
+import { Runner, standard, autoMap, type Trial } from '../src/systems/animation/motion'
+import { decodeCharacter, discard } from '../src/systems/animation/character'
+import { slotKeys } from '../src/systems/animation/profile'
 const load = (url = nuri) =>
   decodeCharacter(
     Uint8Array.from(atob(url.split(',')[1]), (c) => c.charCodeAt(0)).buffer,

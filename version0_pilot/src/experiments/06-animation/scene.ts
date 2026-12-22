@@ -1,8 +1,8 @@
 import * as T from 'three'
-import { extraScenes } from './character'
-import { center } from '../03-physics/physics'
+import { extraScenes } from '../../systems/animation/character'
+import { center } from '../../systems/physics/physics'
 import { blocks, floorAt, wall } from './path'
-import { bindActor, release, type Options } from './pivot'
+import { bindActor, release, type Options } from '../../systems/animation/pivot'
 import { outline, rigOverlay } from './helpers'
 
 export function studio(model: T.Group) {

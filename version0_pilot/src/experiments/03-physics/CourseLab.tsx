@@ -3,11 +3,11 @@ import type { WebGLRenderer } from 'three'
 import { Box, Pause, Play, RotateCcw, RotateCw, Route, X, MoveDown, Footprints } from 'lucide-react'
 import { Header } from '../../components/Header'
 import { PhysicsTabs } from './PhysicsTabs'
-import { initPhysics } from './physics'
+import { initPhysics } from '../../systems/physics/physics'
 import { lanes } from './course'
 import { startCourse, emptyReport, type CourseSettings } from './courseStage'
 import '../../components/lab.css'
-import '../02-character/walk.css'
+import '../../systems/movement/walk.css'
 import './course.css'
 
 export default function CourseLab({ renderer }: { renderer: WebGLRenderer }) {

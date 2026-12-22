@@ -1,8 +1,8 @@
-import { expect, it } from 'vitest'
-import { defaultSettings } from '../src/experiments/04-city/city'
-import { land } from '../src/experiments/04-city/routes'
-import { initialQuest, inventory } from '../src/experiments/07-rpg/quest'
-import { decode, encode, merge, spawn, validPoint } from '../src/experiments/07-rpg/save'
+import { afterEach, expect, it, vi } from 'vitest'
+import { defaultSettings } from '../src/systems/city/city'
+import { land } from '../src/systems/city/routes'
+import { initialQuest, inventory } from '../src/systems/rpg/quest'
+import { clearSave, loadGame, decode, encode, merge, spawn, validPoint } from '../src/systems/rpg/save'
 
 const district = land(defaultSettings)
 const photo = 'data:image/jpeg;base64,/9j/2Q=='
@@ -32,4 +32,34 @@ it('다른 탭에서 뒤늦게 기록해도 완료와 선촬영을 취소하지 
   expect(merge(done, initialQuest)).toEqual(done)
   expect(merge({ ...initialQuest, photo }, { ...initialQuest, accepted: true }))
     .toEqual({ accepted: true, photo, rewarded: false })
+})
+
+afterEach(() => vi.unstubAllGlobals())
+
+it('삭제가 차단되거나 실패해도 의뢰와 두 길 기록은 성공 통지까지 보존한다', async () => {
+  const name = 'reset-test'
+  const request = { error: new DOMException('Delete failed') } as IDBOpenDBRequest
+  const blocked = vi.fn()
+  const del = vi.fn(() => request)
+  vi.stubGlobal('indexedDB', { open() { throw Error('Offline') }, deleteDatabase: del })
+  const read = () => loadGame(district, name)
+  const game = await read()
+  const extras = { journey: { version: 1, out: 0, back: 1 } }
+  await expect(game.save(spawn, done, true, extras)).rejects.toThrow()
+  const pending = clearSave(name, blocked)
+  request.onblocked!.call(request, {} as IDBVersionChangeEvent)
+  expect(blocked).toHaveBeenCalledOnce()
+  expect(await read()).toMatchObject({ state: done, dirty: true, extras })
+  request.onerror!.call(request, new Event('error'))
+  await expect(pending).rejects.toBe(request.error)
+  expect(await read()).toMatchObject({ state: done, dirty: true, extras })
+  del.mockImplementationOnce(() => { throw Error('Denied') })
+  await expect(clearSave(name)).rejects.toThrow('Denied')
+  expect(await read()).toMatchObject({ state: done, dirty: true, extras })
+  const retry = clearSave(name, blocked)
+  request.onblocked!.call(request, {} as IDBVersionChangeEvent)
+  expect(await read()).toMatchObject({ state: done, dirty: true })
+  request.onsuccess!.call(request, new Event('success'))
+  await retry
+  expect(await read()).toMatchObject({ state: initialQuest, dirty: false, extras: {} })
 })

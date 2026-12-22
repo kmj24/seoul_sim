@@ -1,4 +1,4 @@
-import { defaultSettings, rememberCity } from '../experiments/04-city/city'
+import { defaultSettings, rememberCity } from '../systems/city/city'
 
 // 실험 장면이 브라우저에 남긴 설정은 모두 이 접두사를 쓴다. 자유 플레이 진행은 IndexedDB에 따로 있다.
 export const prefix = 'seoul-sim.pilot.'

@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { Reflector } from 'three/addons/objects/Reflector.js'
-import { lake } from '../04-city/district'
-import type { Daylight } from './daylight'
+import { lake } from '../../systems/city/district'
+import type { Daylight } from '../../systems/environment/daylight'
 
 // 반사 카메라는 평면에 고정한다. 작은 파도는 표면에서 반사 영상을 읽는 위치만 흔든다.
 const shader = {

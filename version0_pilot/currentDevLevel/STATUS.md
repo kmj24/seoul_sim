@@ -4,12 +4,14 @@
 
 | 항목 | 현재 값 |
 |---|---|
-| 최신 기록 | [S024](SESSION_LOG.md#s024) · [L20 재현과 이관 결정](phases/L20.md) · [누적 현황](PROGRESS.md) |
+| 최신 기록 | [S026](SESSION_LOG.md#s026) · 12월 21일 저장·이동 수정과 [잠실 보행 실험](http://127.0.0.1:4173/#jamsil-walk) · [누적 현황](PROGRESS.md) |
+| 파일럿 완료 | [S024](SESSION_LOG.md#s024) · [L20 재현과 이관 결정](phases/L20.md) |
 | 진척 | 20 / 20개 · 100% · P0~P9 및 추가 실험 L12.5 완료 |
-| 빌드 식별자 | 커밋 `3dbfe6e` · dist 해시 `034057ec51717751` |
+| L20 빌드 식별자 | 커밋 `3dbfe6e` · dist 해시 `034057ec51717751` |
 | 실행 | version0_pilot에서 npm ci → npm run build → npm run preview -- --host 127.0.0.1 --port 4173 --strictPort · [자유 플레이](http://127.0.0.1:4173/#play) |
-| 검증 | 깨끗한 설치에서 타입 검사, Vitest 22개 파일 174건, 빌드 통과. 정적 미리보기에서 Windows Chrome Playwright 28건 모두 통과. K1~K6 통과 |
-| 제약 | 파일럿 코드는 `experiments/` 사이의 상호 의존이 남아 있다. V1으로 옮길 때 [미해결 문제](../TRANSFER.md#미해결-문제와-다음-행동)부터 정리한다. |
+| L20 검증 | 깨끗한 설치에서 타입 검사, Vitest 22개 파일 174건, 빌드 통과. 정적 미리보기에서 Windows Chrome Playwright 28건 모두 통과. K1~K6 통과 |
+| S026 검증 | 타입 검사·Vitest 25개 파일 189건·빌드 통과. 내장 브라우저로 두 화면의 이동과 자유 플레이 위치 복원 확인. Playwright 30건은 목록 확인만 완료 |
+| 제약 | [잠실 보행](../MAP.md)은 평면 충돌과 잠실대교 경사로를 쓴다. 실측 고도·구역 로딩·의뢰 통합은 V1에서 진행한다. |
 
 ## V1 시작 순서
 

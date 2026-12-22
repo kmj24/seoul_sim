@@ -1,8 +1,8 @@
 import { MathUtils, type WebGLRenderer } from 'three'
 import { FrameLoop } from '../../engine/FrameLoop'
-import { bindOrbitInput } from '../02-character/orbitInput'
-import { follow, initialRig, orbitDefaults, wrap } from '../02-character/follow'
-import type { Key } from '../02-character/movement'
+import { bindOrbitInput } from '../../systems/movement/orbitInput'
+import { follow, initialRig, orbitDefaults, wrap } from '../../systems/movement/follow'
+import type { Key } from '../../systems/movement/movement'
 import { blocks, constrainCamera, CourseWorld, direction, lanes, skin } from './course'
 import { makeView } from './courseView'
 

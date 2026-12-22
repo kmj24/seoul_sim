@@ -1,5 +1,5 @@
 import { beforeAll, afterEach, expect, it } from 'vitest'
-import { dt, initPhysics, JumpWorld, prediction } from '../src/experiments/03-physics/physics'
+import { dt, initPhysics, JumpWorld, prediction } from '../src/systems/physics/physics'
 
 beforeAll(async () => {
   await Promise.all([initPhysics(), initPhysics()])

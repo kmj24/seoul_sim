@@ -12,9 +12,9 @@ import {
   X,
 } from 'lucide-react'
 import { Header } from '../../components/Header'
-import { aspect } from '../04-city/framing'
+import { aspect } from '../../systems/city/framing'
 import { EnvironmentTabs } from './EnvironmentTabs'
-import { periods, timeText } from './daylight'
+import { periods, timeText } from '../../systems/environment/daylight'
 import { ambience, listener, sourceCount, walkLength } from './ambience'
 import { initial, lakeStage, views, type Score } from './lakeStage'
 import { readScore, storeScore } from './lastScore'

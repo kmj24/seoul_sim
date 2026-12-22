@@ -1,9 +1,9 @@
 import * as T from 'three'
 import { FrameLoop } from '../../engine/FrameLoop'
-import { advance, displayPosition, initialMotion, requestJump, type Key } from './movement'
+import { advance, displayPosition, initialMotion, requestJump, type Key } from '../../systems/movement/movement'
 
-import { initialRig, orbitDefaults, follow, angleDelta, wrap, placeCamera } from './follow'
-import { bindOrbitInput, type PointerMode } from './orbitInput'
+import { initialRig, orbitDefaults, follow, angleDelta, wrap, placeCamera } from '../../systems/movement/follow'
+import { bindOrbitInput, type PointerMode } from '../../systems/movement/orbitInput'
 
 export function settings() {
   return { speed: 4, limit: 0, ...orbitDefaults }

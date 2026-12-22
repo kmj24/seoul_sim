@@ -21,6 +21,7 @@ const MotionLab = lazy(() => import('./experiments/06-animation/MotionLab'))
 const Neighborhood = lazy(() => import('./experiments/07-rpg'))
 const Benchmark = lazy(() => import('./experiments/08-optimization'))
 const ZoneLab = lazy(() => import('./experiments/08-optimization/ZoneLab'))
+const JamsilWalk = lazy(() => import('./game/JamsilWalk'))
 const FreePlay = lazy(() => import('./game/FreePlay'))
 const routes = [
   { hash: '#00-map', title: '잠실과 한강 일대', scene: MapLab },
@@ -39,6 +40,7 @@ const routes = [
   { hash: '#07-npc', title: 'NPC와 지도', scene: Neighborhood },
   { hash: '#08-load', title: '반복 건물 부하 시험', scene: Benchmark },
   { hash: '#08-zones', title: '구역 생명주기', scene: ZoneLab },
+  { hash: '#jamsil-walk', title: '잠실 거리 걷기', scene: JamsilWalk },
   { hash: '#play', title: '자유 플레이', scene: FreePlay },
 ]
 const currentPhase = () => routes.find((route) => route.hash === location.hash) ?? routes[0]

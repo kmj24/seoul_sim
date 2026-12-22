@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { routePoints } from '../src/experiments/04-city/routes'
+import { routePoints } from '../src/systems/city/routes'
 import { bothRoutes, decodeJourney, encodeJourney, initialJourney, track, type Journey } from '../src/game/journey'
 import { prefix, resetExperiments } from '../src/game/settings'
-import { currentSettings, defaultSettings, rememberCity } from '../src/experiments/04-city/city'
+import { currentSettings, defaultSettings, rememberCity } from '../src/systems/city/city'
 
 // 경로의 꼭짓점 사이를 0.5m 간격으로 걷는다.
 function walk(state: Journey, route: number, back: boolean) {

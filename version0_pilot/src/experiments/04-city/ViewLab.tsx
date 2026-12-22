@@ -15,8 +15,8 @@ import {
 } from 'lucide-react'
 import { Header } from '../../components/Header'
 import { CityTabs } from './CityTabs'
-import { currentSettings, rememberCity } from './city'
-import { routes } from './district'
+import { currentSettings, rememberCity } from '../../systems/city/city'
+import { routes } from '../../systems/city/district'
 import {
   preset,
   presets,
@@ -27,7 +27,7 @@ import {
   aspect,
   type Shot,
   type Options,
-} from './framing'
+} from '../../systems/city/framing'
 import { startView, type Reading } from './viewStage'
 import '../../components/lab.css'
 import './viewLab.css'

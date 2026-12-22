@@ -46,3 +46,10 @@
 - 결과 — V0 파일럿의 정규 작업 20개를 마쳤다. 파일럿 기록은 [S003~S024](../version0_pilot/currentDevLevel/SESSION_LOG.md)에 있다. [L20](../version0_pilot/currentDevLevel/phases/L20.md)에서 깨끗한 설치의 정적 빌드(`3dbfe6e`)로 K1~K6을 통과했다.
 - 결정 — [이관표](../version0_pilot/TRANSFER.md)에 직접 이관, 수정 후 이관, 새로 구현, 제외를 정했다. 실측 잠실 지도와 지형은 새로 구현한다.
 - 다음 — `version1/`을 독립 프로젝트로 만들고 이관표의 V1 첫 작업부터 시작한다.
+
+<a id="s003"></a>
+## S003 · 2026-12-21 KST · V1 독립 개발 시작
+
+- V0는 파일럿 기록과 실행 환경을 유지한다. 활성 개발 버전을 [V1](../version1/README.md)으로 전환했다. 5174 포트에서 실행하며 V0 코드와 저장소를 참조하지 않는다.
+- [이관표의 첫 작업](../version0_pilot/TRANSFER.md#v1-첫-작업)을 기준으로 M0 D01을 구성했다. V1만 별도로 복사한 환경에서 지도 재생성, 설치, 테스트와 빌드를 검증했다. [S001 검증과 한계](../version1/currentDevLevel/SESSION_LOG.md#s001)
+- 다음은 [V1 상태표](../version1/currentDevLevel/STATUS.md)에서 이어 간다. 실측 고도와 보행로 연결 검증을 D02로 제안했다.

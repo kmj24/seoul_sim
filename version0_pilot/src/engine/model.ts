@@ -2,7 +2,7 @@ import * as T from 'three'
 import { center as mapCenter, width as mapWidth, depth, map, type Pair, type Rings } from './geography'
 
 // 수평 1단위는 약 100m. 건물별로 draw call을 만들지 않고 삼각형을 한데 모은다.
-function bakeCity(night: boolean) {
+function bakeCity(night: boolean, walking = false) {
   const points: number[] = [],
     colors: number[] = []
   const cube = new T.BoxGeometry(),
@@ -113,13 +113,15 @@ function bakeCity(night: boolean) {
   }
   box(mapCenter.x, -0.26, mapCenter.z, mapWidth, 0.38, depth, 0x779ab0)
   box(mapCenter.x, -0.04, mapCenter.z, mapWidth, 0.08, depth, 0xe8e4cf)
-  for (const g of map.parks) surface(g, 0.007, 0x91d489)
-  for (const g of map.water) surface(g, 0.013, 0x39bbde)
+  // 관찰용 레이어의 수 m 높이 차를 보행 화면에서는 cm 단위로 줄인다.
+  const layer = walking ? 0.02 : 1
+  for (const g of map.parks) surface(g, 0.007 * layer, 0x91d489)
+  for (const g of map.water) surface(g, 0.013 * layer, 0x39bbde)
   for (const [x, z] of map.ripples)
-    strip(x, z, 0.05 + rand() * 0.15, 0.014, 0.017, 0, rand() > 0.5 ? 0x7fddf0 : 0xb5edf5)
+    strip(x, z, 0.05 + rand() * 0.15, 0.014, 0.017 * layer, 0, rand() > 0.5 ? 0x7fddf0 : 0xb5edf5)
   for (const [width, path] of map.roads) {
     const main = width >= 0.12
-    const y = 0.022 + width * 0.065
+    const y = (0.022 + width * 0.065) * layer
     for (let i = 1; i < path.length; i++) {
       const [x, z] = path[i - 1],
         [u, v] = path[i]
@@ -136,7 +138,7 @@ function bakeCity(night: boolean) {
       )
       if (main)
         for (let j = 0.04; j < d; j += 0.14)
-          strip(x + ((u - x) * j) / d, z + ((v - z) * j) / d, 0.009, 0.071, y + 0.004, a, ivory)
+          strip(x + ((u - x) * j) / d, z + ((v - z) * j) / d, 0.009, 0.071, y + 0.004 * layer, a, ivory)
     }
   }
   // 한강 위 잠실대교. 지도에서 가져온 교량 윤곽 위에 난간과 교각을 근사 배치한다.
@@ -157,16 +159,16 @@ function bakeCity(night: boolean) {
     for (let z = -30.9; z < -18; z += 0.152)
       for (let j = 1; j < 4; j++) box(-0.618 + sign * j * 0.048, 0.271, z, 0.006, 0.003, 0.072, ivory)
   }
-  box(-0.618, 0.275, -24.46, 0.017, 0.024, 12.94, 0xf1bc52)
+  box(-0.618, walking ? 0.256 : 0.275, -24.46, 0.017, 0.024, 12.94, 0xf1bc52)
   for (const z of [-30.93, -17.99]) {
     // 교량 끝에서 지상 도로까지 연속된 접속 경사면
     const d = z < -20 ? -1 : 1
     quad(
       [
-        [-0.838, 0.268, z],
-        [-0.398, 0.268, z],
-        [-0.398, 0.041, z + d * 1.12],
-        [-0.838, 0.041, z + d * 1.12],
+        [-0.838, 0.2685, z],
+        [-0.398, 0.2685, z],
+        [-0.398, 0.041 * layer, z + d * 1.12],
+        [-0.838, 0.041 * layer, z + d * 1.12],
       ],
       0x566985,
     )
@@ -226,16 +228,17 @@ function bakeCity(night: boolean) {
   for (const [h, rings, id] of map.buildings) {
     const tint = [0xe9e8de, 0xe0e9f2, 0xf5e9cf, 0xc5d8e1, 0xe1e5e9][id % 5]
     const high = Math.max(0.072, h) + 0.018
-    for (const ring of rings) walls(ring, 0.005, high, tint, high > 0.32)
+    for (const ring of rings) walls(ring, 0.005 * layer, high, tint, high > 0.32)
     surface(rings, high, high > 0.32 ? 0xf7f5ec : [0xabc3d6, 0xe9c5ad, 0xcedee3, 0xf7f4ed][id % 4])
   }
   for (const [x, z, pink] of map.trees) {
-    const r = 0.042 + rand() * 0.052
-    box(x, 0.069, z, 0.019, 0.121, 0.019, 0x795e4d)
+    const r = (0.042 + rand() * 0.052) * (walking ? 0.38 : 1)
+    const trunk = walking ? 0.004 : 0.019
+    box(x, walking ? 0.024 : 0.069, z, trunk, walking ? 0.048 : 0.121, trunk, 0x795e4d)
     shape(
       ball,
       x,
-      0.097 + r * 0.53,
+      (walking ? 0.038 : 0.097) + r * 0.53,
       z,
       r,
       r * 1.42,
@@ -245,7 +248,7 @@ function bakeCity(night: boolean) {
   }
   // 가상 타워의 유리 외벽, 세로 리브와 갈라진 상단
   const [tx, tz] = map.places[1]
-  shape(disk, tx, 0.13, tz, 0.66, 0.22, 0.66, ivory)
+  shape(disk, tx, walking ? 0.12 : 0.13, tz, 0.66, walking ? 0.24 : 0.22, 0.66, ivory)
   shape(disk, tx, 0.28, tz, 0.55, 0.16, 0.55, 0x97b6cd)
   const radius = (t: number) => 0.46 - 0.32 * Math.pow(t, 1.58)
   const skin = [0x73c9ed, 0x68b3e6, 0x458cd2, 0x396dba, 0x387abf, 0x629edd]
@@ -301,12 +304,14 @@ function bakeCity(night: boolean) {
 
 // 같은 앱의 A/B 재방문에는 CPU 배열만 재사용하고 GPU 버퍼는 장면마다 반환한다.
 const templates = new Map<boolean, T.BufferGeometry>()
-export function makeModel(night: boolean) {
+export function makeModel(night: boolean, walking = false) {
   const group = new T.Group()
-  if (!templates.has(night)) templates.set(night, bakeCity(night))
-  const geo = new T.BufferGeometry()
-  for (const [name, a] of Object.entries(templates.get(night)!.attributes)) {
-    geo.setAttribute(name, new T.BufferAttribute(a.array, a.itemSize))
+  if (!walking && !templates.has(night)) templates.set(night, bakeCity(night))
+  const geo = walking ? bakeCity(night, true) : new T.BufferGeometry()
+  if (!walking) {
+    for (const [name, a] of Object.entries(templates.get(night)!.attributes)) {
+      geo.setAttribute(name, new T.BufferAttribute(a.array, a.itemSize))
+    }
   }
   const city = new T.Mesh(
     geo,
@@ -321,7 +326,7 @@ export function makeModel(night: boolean) {
   const sun = new T.DirectionalLight(night ? 0xffb676 : 0xffefd8, night ? 0.97 : 2.21)
   sun.position.set(-4, 8, 5)
   group.add(sun, sky)
-  const vehicles = Array.from({ length: 14 }, (_, i) => {
+  const vehicles = Array.from({ length: walking ? 0 : 14 }, (_, i) => {
     const obj = new T.Mesh(
       new T.BoxGeometry(0.032, 0.035, i % 4 ? 0.073 : 0.142),
       new T.MeshBasicMaterial({

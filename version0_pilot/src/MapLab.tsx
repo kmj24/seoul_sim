@@ -186,6 +186,7 @@ export default function MapLab({ renderer }: { renderer: WebGLRenderer }) {
         <div className="route-summary">
           <MapPinned /> {widthKm.toFixed(2)} km × {depthKm.toFixed(2)} km <span /> 약{' '}
           {(widthKm * depthKm).toFixed(2)} km²
+          <a href="#jamsil-walk" className="map-link">잠실 거리 걷기</a>
         </div>
         <div className="dashboard">
           <section

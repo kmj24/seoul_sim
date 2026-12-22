@@ -26,3 +26,10 @@
 .play .play-confirm { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 .play .play-settings .danger { background: #b93a26; color: white; }
 .play .route-map h2 small { margin-left: auto; }
+
+.reset-error {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-block: 12px; padding: 12px 16px; border-radius: 12px;
+  color: #812f19; background: #fff0e7; font-size: 14px;
+}
+.reset-error button { flex-shrink: 0; color: inherit; background: transparent; font-weight: 700; }
