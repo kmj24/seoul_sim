@@ -1,11 +1,16 @@
 import * as T from 'three'
 import { dt } from '../physics/physics'
 import type { Character } from './character'
-import { slotKeys, type Mapping, type Motion } from './profile'
+import { slotKeys, type Footfall, type Mapping, type Motion } from './profile'
 
 export const standard = { rate: 1, fade: 0.2 }
 export type Tuning = typeof standard
 export const strides = { walk: 1.04, run: 1.9 }
+// 누리 클립에서 발바닥이 가장 낮아지는 첫 위상. 반대쪽 발은 반 주기 뒤에 닿는다.
+export const contacts = { walk: 0.25, run: 0.35 }
+export function touches(phase: number, advance: number, contact: number) {
+  return Math.floor((phase - contact) * 2) !== Math.floor((phase + advance - contact) * 2)
+}
 export function autoMap(character: Character) {
   const mapping: Mapping = {}
   for (const key of slotKeys) {
@@ -60,8 +65,12 @@ export class Animator {
   get clip() {
     return this.actions[this.state]?.getClip().name || '기준 자세'
   }
-  step(distance: number, grounded: boolean, { rate, fade }: Tuning) {
-    if (this.air && grounded) this.landing = 0.35
+  step(distance: number, grounded: boolean, { rate, fade }: Tuning): Footfall | null {
+    let footfall: Footfall | null = null
+    if (this.air && grounded) {
+      this.landing = 0.35
+      footfall = 'land'
+    }
     if (!grounded) this.landing = 0
     this.air = !grounded
     const speed = distance / dt
@@ -85,7 +94,11 @@ export class Animator {
     const alpha = fade > 0 ? Math.min(1, this.transition + dt / fade) : 1
     this.transition = alpha
     const blend = alpha * alpha * (3 - 2 * alpha)
-    if (next === 'walk' || next === 'run') this.phase = (this.phase + (distance * rate) / strides[next]) % 1
+    if (next === 'walk' || next === 'run') {
+      const advance = (distance * rate) / strides[next]
+      if (touches(this.phase, advance, contacts[next])) footfall = next
+      this.phase = (this.phase + advance) % 1
+    }
     for (const key of slotKeys) {
       const w = (this.weights[key] = T.MathUtils.lerp(this.from[key], Number(key === next), blend))
       const a = this.actions[key]
@@ -98,6 +111,7 @@ export class Animator {
       else a.time = Math.min(duration - 1e-7, a.time + (dt * rate * duration) / (key === 'jump' ? 0.9 : 0.35))
     }
     this.mixer.update(0)
+    return footfall
   }
   dispose() {
     this.mixer.stopAllAction()

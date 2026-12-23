@@ -1038,6 +1038,68 @@ nav .quest-entry kbd {
   flex: 1.2;
   background: #106555;
 }
+.show-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #9ccbb6;
+  border-radius: 12px;
+  background: #edf7ef;
+  color: #155c4d;
+  font-weight: 700;
+}
+.show-photo:hover {
+  background: #dcefe2;
+}
+.conversation:has(.shared-photo) {
+  width: min(760px, 92vw);
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+.shared-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: center;
+  margin-top: 14px;
+}
+.shared-photo figure {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 7px 7px 6px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 3px 14px #14404033;
+  rotate: -1.2deg;
+}
+.shared-photo img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 30dvh;
+}
+.shared-photo time {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  text-align: center;
+  color: #536875;
+}
+.shared-photo p {
+  margin-top: 0;
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  .shared-photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .shared-photo img {
+    max-height: 26dvh;
+  }
+}
 @media (max-height: 500px), (max-width: 520px) {
   .conversation {
     padding: 16px;
@@ -1064,6 +1126,23 @@ nav .quest-entry kbd {
   }
   .conversation::backdrop {
     background: linear-gradient(90deg, transparent 30%, #06222c88);
+  }
+  /* 왼쪽의 다온을 가리지 않도록 오른쪽 창 안에서 위아래로 쌓는다. */
+  .conversation:has(.shared-photo) {
+    width: 47vw;
+    max-height: 94dvh;
+  }
+  .shared-photo img {
+    max-height: 19dvh;
+  }
+  .shared-photo p {
+    margin-bottom: 0;
+    line-height: 1.4;
+  }
+  .shared-photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 10px;
   }
 }
 
@@ -1278,5 +1357,70 @@ nav .quest-entry kbd {
   }
   .album time {
     font-size: 11px;
+  }
+}
+
+/* 소리 설정 */
+.sound {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+  margin: 14px 0 4px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 14px;
+  background: #edf5ef;
+}
+dialog .sound button {
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #d5eadf;
+  color: #125a4c;
+}
+dialog .sound button:hover {
+  background: #c3e2d2;
+}
+.sound label span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.sound input {
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  accent-color: #106555;
+  cursor: pointer;
+}
+.sound p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+}
+@media (max-height: 480px) {
+  dialog:has(.sound) {
+    padding: 14px 24px 16px;
+  }
+  dialog:has(.sound) .eyebrow {
+    display: none;
+  }
+  dialog:has(.sound) h2 {
+    margin: 4px 0 10px;
+  }
+  dialog:has(.sound) > p {
+    margin: 7px 0;
+  }
+  .sound {
+    margin: 8px 0 4px;
+    padding-block: 6px;
+  }
+}
+/* 상단이 좁으면 일시정지 창의 음량 조절만 남긴다. */
+@media (max-width: 520px), (min-width: 901px) and (max-width: 1010px) {
+  nav .sound-toggle {
+    display: none;
   }
 }

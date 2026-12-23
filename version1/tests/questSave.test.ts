@@ -1,4 +1,4 @@
-import { IDBFactory, IDBObjectStore } from 'fake-indexeddb'
+import { IDBFactory, IDBObjectStore, IDBTransaction } from 'fake-indexeddb'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { course } from '../src/game/course'
 import { Lookout, overlook, towerYaw } from '../src/game/lookout'
@@ -158,4 +158,47 @@ it('쓰기 중단 시 최신 의뢰를 메모리에 남기고 재시도 성공 �
   expect(next.available).toBe(true)
   expect(next.quest).toEqual(walk)
   next.close()
+})
+
+it('저장을 요청한 그 자리에서 쓰기와 커밋까지 보내 직후의 새로고침에 끊기지 않는다', async () => {
+  const save = await openSave([])
+  const put = vi.spyOn(IDBObjectStore.prototype, 'put')
+  const commit = vi.spyOn(IDBTransaction.prototype, 'commit')
+  const get = vi.spyOn(IDBObjectStore.prototype, 'get')
+  const job = save.save(at, view)
+  // await 전에 확인한다. 읽기 응답을 기다리는 구현은 여기서 아직 쓰지 못한다.
+  expect(put).toHaveBeenCalledTimes(1)
+  expect(commit).toHaveBeenCalledTimes(1)
+  expect(get).not.toHaveBeenCalled()
+  await job
+  save.close()
+})
+
+it('도장 키가 없던 완료 기록을 옮겨, 이후 오래된 탭이 덮어써도 도장을 유지한다', async () => {
+  const stale = await openSave([])
+  await new Promise<void>((resolve, reject) => {
+    const req = indexedDB.open(database, 1)
+    req.onerror = () => reject(req.error)
+    req.onsuccess = () => {
+      const tx = req.result.transaction('player', 'readwrite')
+      const quest = { id: 'lake-tower', phase: 'complete' }
+      tx.objectStore('player').put({ version: 1, ...at, quest }, 'south')
+      tx.oncomplete = () => {
+        req.result.close()
+        resolve()
+      }
+    }
+  })
+  const moved = await openSave([])
+  expect(moved.quest).toEqual(done)
+  moved.close()
+  await stale.save(spawn, view)
+  stale.close()
+  const last = await openSave([])
+  expect(last.quest).toEqual(done)
+  expect(last.point).toEqual(spawn)
+  last.close()
+  const grade = await openSave([], 'grade')
+  expect(grade.quest).toEqual(newQuest)
+  grade.close()
 })

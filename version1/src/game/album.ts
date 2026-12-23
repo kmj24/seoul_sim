@@ -32,8 +32,14 @@ export function captureFrame(source: HTMLCanvasElement): Promise<Photo> {
   if (!ctx) throw Error('사진 캔버스를 준비할 수 없습니다.')
   ctx.drawImage(source, 0, 0, frame.width, frame.height)
   return new Promise((resolve, reject) => {
+    // Chrome은 프레임 사이의 여유 시간에 JPEG를 만든다. 전망에서는 렌더 루프가 멈춰 있어
+    // 그대로 두면 변환이 몇 초 늦어질 수 있으므로, 끝날 때까지만 빈 프레임을 요청한다.
+    let tick = requestAnimationFrame(function wake() {
+      tick = requestAnimationFrame(wake)
+    })
     frame.toBlob(
       (blob) => {
+        cancelAnimationFrame(tick)
         const photo = { blob, takenAt, width: frame.width, height: frame.height }
         if (isPhoto(photo)) resolve(photo)
         else reject(Error('사진 인코딩 실패'))
@@ -44,7 +50,7 @@ export function captureFrame(source: HTMLCanvasElement): Promise<Photo> {
   })
 }
 
-type Status =
+export type Status =
   | 'idle'
   | 'loading'
   | 'ready'

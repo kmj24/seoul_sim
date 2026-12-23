@@ -19,6 +19,7 @@ import { HostRange } from './host'
 import { createHost } from './hostView'
 import { WalkAlbum, captureFrame } from './album'
 import { openSave } from './save'
+import { WalkSound } from './sound'
 
 export const initial = {
   ...spawn,
@@ -84,6 +85,8 @@ export async function start(
     const lookoutMarker = mode === 'flat' ? createLookout(scene) : null
     const host = mode === 'flat' ? createHost(scene) : null
     const range = new HostRange()
+    const sound = new WalkSound()
+    clean.push(() => sound.dispose())
     let quest = save.quest
     let lookout = new Lookout(quest.phase === 'walk')
     const towerCamera = new T.PerspectiveCamera(40, 1, 0.06, 1700)
@@ -128,7 +131,8 @@ export async function start(
         lastReport = -Infinity
       }
       meters += d
-      avatar.step(d, g)
+      const footfall = avatar.step(d, g)
+      if (footfall) sound.step(footfall)
     }
 
     function flush() {
@@ -190,6 +194,7 @@ export async function start(
       renderer.render(scene, viewing ? towerCamera : (portrait ?? camera))
       if (now - lastReport >= 80) {
         lastReport = now
+        sound.move(foot)
         const { column, row } = locate(world.foot)
         const edge = Math.max(Math.abs(foot.x), Math.abs(foot.z)) > 48.5
         report({
@@ -243,6 +248,8 @@ export async function start(
         world.suspend()
         flush()
       } else loop.start()
+      // 전망에서는 걸음이 멈춰도 물소리를 계속 듣는다.
+      sound.play(!document.hidden && (!paused || sceneMode === 'view'))
     }
     function resize() {
       const w = canvas.clientWidth,
@@ -262,6 +269,9 @@ export async function start(
     window.addEventListener('blur', controls.clear, opts)
     window.addEventListener('pagehide', flush, opts)
     document.addEventListener('visibilitychange', visibility, opts)
+    // 이동 키와 화면 버튼을 포함한 모든 입력이 소리를 켤 수 있다.
+    for (const type of ['keydown', 'pointerup', 'click'])
+      window.addEventListener(type, sound.unlock, { ...opts, capture: true })
     const timer = window.setInterval(() => {
       if (loop.running) flush()
     }, 1200)
@@ -277,6 +287,7 @@ export async function start(
     visibility()
     return {
       controls,
+      sound,
       album:
         save.photos &&
         new WalkAlbum(save.photos, () => {

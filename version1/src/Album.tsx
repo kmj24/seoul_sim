@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Camera, Check, Download, Images, MapPin, RefreshCw, RotateCcw } from 'lucide-react'
-import type { WalkAlbum } from './game/album'
+import type { Photo, WalkAlbum } from './game/album'
+import { photoLines, photoTalk } from './game/host'
 
 function useAlbum(album: WalkAlbum) {
   const state = useSyncExternalStore(album.subscribe, album.snapshot)
@@ -9,6 +10,21 @@ function useAlbum(album: WalkAlbum) {
   }, [album])
   return state
 }
+
+// Blob 주소는 사진이 바뀌거나 창이 닫힐 때 반환한다.
+function usePhotoUrl(photo: Photo | null) {
+  const [url, setUrl] = useState('')
+  const [broken, setBroken] = useState(false)
+  useEffect(() => {
+    if (!photo) return
+    const src = URL.createObjectURL(photo.blob)
+    setUrl(src)
+    setBroken(false)
+    return () => URL.revokeObjectURL(src)
+  }, [photo])
+  return { url, broken, fail: () => setBroken(true) }
+}
+const photoAlt = '석촌호수 동호에서 바라본 롯데월드타워'
 
 const messages = {
   idle: '앨범을 열고 있어요.',
@@ -64,15 +80,7 @@ export function AlbumPanel({
   children,
 }: Props & { fromView: boolean; children: ReactNode }) {
   const { status, photo } = useAlbum(album)
-  const [url, setUrl] = useState('')
-  const [broken, setBroken] = useState(false)
-  useEffect(() => {
-    if (!photo) return
-    const src = URL.createObjectURL(photo.blob)
-    setUrl(src)
-    setBroken(false)
-    return () => URL.revokeObjectURL(src)
-  }, [photo])
+  const { url, broken, fail } = usePhotoUrl(photo)
 
   return (
     <>
@@ -82,9 +90,7 @@ export function AlbumPanel({
       </h2>
       {photo && !broken ? (
         <figure>
-          {url && (
-            <img src={url} alt="석촌호수 동호에서 바라본 롯데월드타워" onError={() => setBroken(true)} />
-          )}
+          {url && <img src={url} alt={photoAlt} onError={fail} />}
           <figcaption>
             <div>
               <strong>
@@ -146,5 +152,47 @@ export function AlbumPanel({
         {fromView ? '전망으로 돌아가기' : '산책 계속하기'}
       </button>
     </>
+  )
+}
+
+// 다온과 같은 사진을 본다. 세션의 앨범을 그대로 구독하므로 사진을 복사하거나 새로 저장하지 않는다.
+export function PhotoTalk({ album, back }: { album: WalkAlbum; back: () => void }) {
+  const { status, photo } = useAlbum(album)
+  const { url, broken, fail } = usePhotoUrl(photo)
+  const talk = photoTalk(status, !!photo, broken)
+  const visible = photo && url && !broken
+  return (
+    <div className={visible ? 'shared-photo' : ''}>
+      {visible && (
+        <figure>
+          <img src={url} alt={photoAlt} onError={fail} />
+          <figcaption>
+            <time dateTime={new Date(photo.takenAt).toISOString()}>
+              {new Date(photo.takenAt).toLocaleString('ko-KR')}
+            </time>
+          </figcaption>
+        </figure>
+      )}
+      <div>
+        <p id="host-line" role="status">
+          {photoLines[talk]}
+        </p>
+        <div className="reply">
+          <button className="reset" onClick={back}>
+            대화로 돌아가기
+          </button>
+          {talk === 'temporary' && (
+            <button className="continue" onClick={() => void album.retry()}>
+              <RefreshCw size={16} /> 저장 다시 시도
+            </button>
+          )}
+          {status === 'readError' && (
+            <button className="continue" onClick={() => void album.load()}>
+              <RefreshCw size={16} /> 다시 불러오기
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }

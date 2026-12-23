@@ -22,7 +22,7 @@ export async function loadAvatar(signal: AbortSignal): Promise<Avatar> {
   return {
     root: actor.root,
     step(distance, grounded) {
-      animator.step(distance, grounded, standard)
+      return animator.step(distance, grounded, standard)
     },
     clip: () => animator.state,
     dispose() {

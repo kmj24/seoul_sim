@@ -46,6 +46,25 @@ export function restoreQuest(value: unknown, mode: Terrain = 'flat'): Quest {
   return newQuest
 }
 
+// 도장은 위치 기록과 다른 키에 둔다. 오래 열린 탭이 위치를 덮어써도 도장은 남는다.
+const stampKey = 'south-stamp'
+const stamp = { version: 1, id: questId }
+function isStamp(value: unknown) {
+  const s = value as typeof stamp | undefined
+  return s?.version === 1 && s.id === questId
+}
+
+// 읽기 응답을 기다리지 않고 쓰기와 커밋을 한 번에 요청한다. 직후 새로고침해도 요청은 이미 전달돼 있다.
+function write(db: IDBDatabase, records: [key: string, value: unknown][]) {
+  return new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite')
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error)
+    for (const [key, value] of records) tx.objectStore(store).put(value, key)
+    tx.commit()
+  })
+}
+
 function connect() {
   return new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open(database, 1)
@@ -83,12 +102,7 @@ function photoStore(db: IDBDatabase | undefined): PhotoStore {
     },
     async write(photo) {
       if (!db || !isPhoto(photo)) throw Error('사진 저장 실패')
-      const tx = db.transaction(store, 'readwrite')
-      await new Promise<void>((resolve, reject) => {
-        tx.oncomplete = () => resolve()
-        tx.onabort = () => reject(tx.error)
-        tx.objectStore(store).put(photo, key)
-      })
+      await write(db, [[key, photo]])
     },
   }
 }
@@ -98,14 +112,20 @@ export async function openSave(solids: Solid[], mode: Terrain = 'flat') {
   const key = mode === 'grade' ? 'south-grade' : 'south'
   let db: IDBDatabase | undefined
   let record: unknown
+  let stamped = false
   try {
     db = await connect()
     const reader = db.transaction(store)
+    const mark = mode === 'flat' ? reader.objectStore(store).get(stampKey) : null
     record = await new Promise((resolve, reject) => {
       const request = reader.objectStore(store).get(key)
       reader.oncomplete = () => resolve(request.result)
       reader.onabort = () => reject(reader.error)
     })
+    stamped = isStamp(mark?.result)
+    // 도장 키가 생기기 전에 완료한 기록을 옮긴다. 실패하면 다음 접속에서 다시 시도한다.
+    if (!stamped && restoreQuest(record, mode).phase === 'complete')
+      await write(db, [[stampKey, stamp]]).catch(() => {})
   } catch {
     db?.close()
     db = undefined
@@ -114,7 +134,7 @@ export async function openSave(solids: Solid[], mode: Terrain = 'flat') {
   return {
     photos: mode === 'flat' ? photoStore(db) : null,
     point: restore(cached ?? record, solids, mode),
-    quest: restoreQuest(cached ?? record, mode),
+    quest: stamped ? ({ phase: 'complete' } as Quest) : restoreQuest(cached ?? record, mode),
     available: !!db && !cached,
     close: () => db?.close(),
     async save(point: Checkpoint, quest: Quest) {
@@ -122,23 +142,8 @@ export async function openSave(solids: Solid[], mode: Terrain = 'flat') {
       const snapshot = snapshotOf(point, quest, mode)
       pending.set(mode, snapshot)
       if (!db) throw Error('저장소 접근 실패')
-      const tx = db.transaction(store, 'readwrite')
-      await new Promise<void>((resolve, reject) => {
-        tx.oncomplete = () => resolve()
-        tx.onabort = () => reject(tx.error)
-        const records = tx.objectStore(store)
-        if (mode === 'grade' || quest.phase === 'complete') {
-          records.put(snapshot, key)
-          return
-        }
-        // 같은 쓰기 트랜잭션에서 먼저 읽어, 오래 열린 탭이 다른 탭의 도장을 지우지 않게 한다.
-        const prior = records.get(key)
-        prior.onsuccess = () => {
-          if (restoreQuest(prior.result).phase === 'complete')
-            snapshot.quest = { id: questId, phase: 'complete' }
-          records.put(snapshot, key)
-        }
-      })
+      const complete = mode === 'flat' && quest.phase === 'complete'
+      await write(db, complete ? [[key, snapshot], [stampKey, stamp]] : [[key, snapshot]])
       if (pending.get(mode) === snapshot) pending.delete(mode)
     },
   }

@@ -16,6 +16,9 @@ afterEach(() => {
 it('촬영 시점에 캔버스를 복사하고 긴 변만 최대 1920px로 제한한다', async () => {
   const drawImage = vi.fn()
   const toBlob = vi.fn((cb: BlobCallback) => cb(first.blob))
+  const cancel = vi.fn()
+  vi.stubGlobal('requestAnimationFrame', () => 7)
+  vi.stubGlobal('cancelAnimationFrame', cancel)
   vi.stubGlobal('document', { createElement: () => ({ getContext: () => ({ drawImage }), toBlob }) })
   const source = { width: 3840, height: 2160 } as HTMLCanvasElement
   const job = captureFrame(source)
@@ -28,6 +31,8 @@ it('촬영 시점에 캔버스를 복사하고 긴 변만 최대 1920px로 제�
   })
   toBlob.mockImplementationOnce((cb) => cb(null))
   await expect(captureFrame(source)).rejects.toThrow()
+  // 성공과 실패 모두 프레임 요청을 남기지 않는다.
+  expect(cancel.mock.calls).toEqual([[7], [7], [7]])
 })
 
 it('빈 앨범에서 두 장을 촬영하면 재접속 시 마지막 사진과 진행 중인 의뢰만 복원한다', async () => {

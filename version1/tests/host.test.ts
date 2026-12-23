@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { PerspectiveCamera, Scene, Vector3 } from 'three'
-import { dialogue, HostRange } from '../src/game/host'
+import { dialogue, HostRange, photoLines, photoTalk } from '../src/game/host'
 import { createHost } from '../src/game/hostView'
 import { accept, cancel, newQuest, observed } from '../src/game/quest'
 import { overlook } from '../src/game/lookout'
@@ -79,4 +79,15 @@ it('대화 구도는 작은 가로 화면에서 왼쪽으로 옮겨지고 보행
     expect(host(camera, spawn, 1, false, short)).toBeUndefined()
     expect(camera.position.toArray()).toEqual([1, 2, 3])
   }
+})
+
+it('사진 유무와 저장 상태로 다온의 반응을 구분한다', () => {
+  for (const s of ['idle', 'loading', 'capturing', 'saving'] as const) expect(photoTalk(s, false)).toBe('waiting')
+  for (const s of ['ready', 'captureError'] as const) expect(photoTalk(s, false)).toBe('empty')
+  // 재촬영에 실패해도 이전 사진은 남아 있다.
+  for (const s of ['ready', 'saving', 'saved', 'captureError'] as const) expect(photoTalk(s, true)).toBe('kept')
+  expect(photoTalk('temporary', true)).toBe('temporary')
+  expect(photoTalk('readError', false)).toBe('broken')
+  expect(photoTalk('saved', true, true)).toBe('broken')
+  expect(new Set(Object.values(photoLines)).size).toBe(5)
 })

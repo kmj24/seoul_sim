@@ -24,14 +24,15 @@ import {
   TriangleAlert,
   ChevronsUp,
 } from 'lucide-react'
-import { listen, route } from './engine/routes'
+import { listen, route, type Mode } from './engine/routes'
 import { initial, start, type Session } from './game/session'
 import { ground, slope, gradeStart, gradeEnd } from './world/terrain'
 import { course, guidance } from './game/course'
 import { active, questAvailable, viewIndex } from './game/quest'
 import { dialogue, hostName } from './game/host'
-import { AlbumPanel, PhotoControls } from './Album'
+import { AlbumPanel, PhotoControls, PhotoTalk } from './Album'
 import { QuestBook } from './QuestBook'
+import { SoundButton, SoundPanel } from './Sound'
 import { MapPanel } from './Map'
 import '@fontsource-variable/pretendard/dynamic-subset.css'
 import './style.css'
@@ -47,27 +48,36 @@ function MapCredit() {
   )
 }
 
-function navigate() {
-  location.hash = route(location.hash) === 'map' ? 'walk' : 'map'
-}
-
 function App() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const session = useRef<Session | null>(null)
   const [stats, report] = useState(initial)
   const [mode, setMode] = useState(() => route(location.hash))
+  const shown = useRef(mode)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState(false)
   const [full, setFull] = useState(false)
   const [run, setRun] = useState(false)
   const [panel, setPanel] = useState<
-    'help' | 'pause' | 'view' | 'quest' | 'talk' | 'album' | 'viewAlbum' | null
+    'help' | 'pause' | 'view' | 'quest' | 'talk' | 'photoTalk' | 'album' | 'viewAlbum' | null
   >(null)
   const [acknowledged, setAcknowledged] = useState(false)
   const journal = panel === 'quest'
   const questing = active(stats.quest)
   const finished = stats.quest.phase === 'complete'
   const showQuest = !trial && (questAvailable || finished)
+  // hashchange는 늦게 도착한다. 이미 반영한 화면이면 그 사이에 연 창을 닫지 않는다.
+  function show(value: Mode) {
+    if (value === shown.current) return
+    shown.current = value
+    setPanel(null)
+    setMode(value)
+  }
+  function go(value: Mode) {
+    location.hash = value
+    show(value)
+  }
+  const navigate = () => go(route(location.hash) === 'map' ? 'walk' : 'map')
   function openQuest() {
     if (finished) setAcknowledged(true)
     setPanel('quest')
@@ -81,7 +91,8 @@ function App() {
   const album = session.current?.album
   const albumOpen = panel === 'album' || panel === 'viewAlbum'
   const viewing = panel === 'view' || panel === 'viewAlbum'
-  const talking = panel === 'talk'
+  const sharing = panel === 'photoTalk'
+  const talking = panel === 'talk' || sharing
   const line = dialogue[stats.quest.phase]
   const aim =
     stats.prompt === 'left'
@@ -97,8 +108,9 @@ function App() {
   }
   const paused = map || !!panel
   const close = () => {
-    if (map) location.hash = 'walk'
-    setPanel(panel === 'viewAlbum' ? 'view' : null)
+    if (map) go('walk')
+    // 앨범과 사진 대화는 열었던 화면으로 한 단계만 돌아간다.
+    setPanel(panel === 'viewAlbum' ? 'view' : sharing ? 'talk' : null)
     canvas.current?.focus()
   }
 
@@ -137,14 +149,7 @@ function App() {
       renderer.dispose()
     }
   }, [])
-  useEffect(
-    () =>
-      listen(window, (value) => {
-        setPanel(null)
-        setMode(value)
-      }),
-    [],
-  )
+  useEffect(() => listen(window, show), [])
   useEffect(() => {
     if (!ready) return
     session.current?.pause(paused, viewing ? 'view' : talking ? 'talk' : null)
@@ -160,6 +165,10 @@ function App() {
       if (e.code === 'KeyL' && album) {
         if (albumOpen) close()
         else if (!paused || viewing) setPanel(viewing ? 'viewAlbum' : 'album')
+        return
+      }
+      if (e.code === 'KeyN' && !talking && !journal) {
+        session.current?.sound.toggle()
         return
       }
       if (albumOpen || viewing || talking) return
@@ -273,6 +282,7 @@ function App() {
               <button title="구역 지도 (M)" aria-label="구역 지도" onClick={navigate}>
                 <MapIcon />
               </button>
+              <SoundButton sound={session.current!.sound} done={() => canvas.current?.focus()} />
               <button title="조작법 (H)" aria-label="조작법" onClick={() => setPanel('help')}>
                 <CircleHelp />
               </button>
@@ -451,21 +461,32 @@ function App() {
                 <h2 id="dialog-title">
                   <Leaf size={19} /> {hostName} <small>동호 산책 안내원</small>
                 </h2>
-                <p id="host-line">
-                  {showQuest
-                    ? line.line
-                    : '오늘은 호숫가에서 자유롭게 산책해 보세요. 금색 원에서 타워를 감상할 수 있어요.'}
-                </p>
-                <div className="reply">
-                  <button className="reset" onClick={close}>
-                    대화 마치기
-                  </button>
-                  {showQuest && (
-                    <button className="continue" onClick={openQuest}>
-                      {finished ? <Medal size={17} /> : <ScrollText size={17} />} {line.action}
-                    </button>
-                  )}
-                </div>
+                {sharing && album ? (
+                  <PhotoTalk album={album} back={close} />
+                ) : (
+                  <>
+                    <p id="host-line">
+                      {showQuest
+                        ? line.line
+                        : '오늘은 호숫가에서 자유롭게 산책해 보세요. 금색 원에서 타워를 감상할 수 있어요.'}
+                    </p>
+                    {album && (
+                      <button className="show-photo" onClick={() => setPanel('photoTalk')}>
+                        <Images size={17} /> 전망 사진 보여주기
+                      </button>
+                    )}
+                    <div className="reply">
+                      <button className="reset" onClick={close}>
+                        대화 마치기
+                      </button>
+                      {showQuest && (
+                        <button className="continue" onClick={openQuest}>
+                          {finished ? <Medal size={17} /> : <ScrollText size={17} />} {line.action}
+                        </button>
+                      )}
+                    </div>
+                  </>
+                )}
               </>
             ) : journal ? (
               <QuestBook
@@ -557,8 +578,10 @@ function App() {
                           <dd>전망 사진 촬영 / 산책 앨범</dd>
                         </>
                       )}
-                      <dt>M / Esc</dt>
-                      <dd>지도 / 일시정지</dd>
+                      <dt>M / N</dt>
+                      <dd>지도 / 소리 켜기 · 끄기</dd>
+                      <dt>Esc</dt>
+                      <dd>일시정지 · 음량 조절</dd>
                     </dl>
                     <p>
                       출발점 왼쪽에 안내원 다온이 있어요. 금색 원에서는 타워를 바라보세요. 시선 맞추기 버튼도
@@ -573,6 +596,7 @@ function App() {
                       <span>이번 산책</span>
                       <b>{stats.meters.toFixed(1)} m</b>
                     </div>
+                    <SoundPanel sound={session.current!.sound} />
                     <p>
                       출발점으로 돌아가면 이번 산책 거리가 초기화됩니다.{' '}
                       {questing && '진행 중인 의뢰도 취소됩니다.'}

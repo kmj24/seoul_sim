@@ -1,5 +1,6 @@
 import { hostPoint } from '../world/site'
 import type { Point } from '../world/zones'
+import type { Status } from './album'
 import type { Quest } from './quest'
 
 export const hostName = '다온'
@@ -33,3 +34,18 @@ export const dialogue = {
     action: '도장 보기',
   },
 } satisfies Record<Quest['phase'], { line: string; action: string }>
+
+// 사진은 의뢰와 무관하다. 앨범 상태만 보고 반응을 고르며 다온이 따로 기억하지 않는다.
+export type PhotoTalk = 'waiting' | 'empty' | 'kept' | 'temporary' | 'broken'
+export function photoTalk(status: Status, hasPhoto: boolean, failed = false): PhotoTalk {
+  if (failed || (!hasPhoto && status === 'readError')) return 'broken'
+  if (hasPhoto) return status === 'temporary' ? 'temporary' : 'kept'
+  return ['idle', 'loading', 'capturing', 'saving'].includes(status) ? 'waiting' : 'empty'
+}
+export const photoLines: Record<PhotoTalk, string> = {
+  waiting: '어떤 풍경일까요? 앨범을 펼치는 동안 기다릴게요.',
+  empty: '아직 찍은 사진이 없네요. 호숫가의 금색 원에서 타워를 감상하며 한 장 찍고, 저한테도 보여 주세요!',
+  kept: '와, 호수 너머 타워가 이렇게 보이는군요! 매일 헤엄치면서 보는데도 사진으로 보니 새로워요.',
+  temporary: '정말 멋져요! 그런데 이 사진은 아직 앨범에 저장되지 않았어요. 새로고침하면 사라지니 다시 저장해 볼까요?',
+  broken: '앗, 사진이 열리지 않네요. 다시 열어 보거나 금색 원에서 새로 찍어 주세요.',
+}
