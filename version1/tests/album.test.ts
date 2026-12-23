@@ -2,7 +2,7 @@ import { IDBFactory, IDBObjectStore } from 'fake-indexeddb'
 import { it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { captureFrame, isPhoto, WalkAlbum, type Photo } from '../src/game/album'
 import { openSave } from '../src/game/save'
-import { accept, newQuest, observed } from '../src/game/quest'
+import { accept, emptyJournal, observed } from '../src/game/quest'
 import { spawn } from '../src/world/site'
 
 const first: Photo = { width: 1280, height: 720, takenAt: 1, blob: new Blob(['a'], { type: 'image/jpeg' }) }
@@ -37,7 +37,7 @@ it('촬영 시점에 캔버스를 복사하고 긴 변만 최대 1920px로 제�
 
 it('빈 앨범에서 두 장을 촬영하면 재접속 시 마지막 사진과 진행 중인 의뢰만 복원한다', async () => {
   const save = await openSave([])
-  const q = observed(accept(newQuest, spawn))
+  const q = observed(accept(emptyJournal, 'lake-tower', spawn), 'lake')
   const album = new WalkAlbum(
     save.photos!,
     vi.fn().mockResolvedValueOnce(first).mockResolvedValueOnce(latest),
@@ -52,7 +52,7 @@ it('빈 앨범에서 두 장을 촬영하면 재접속 시 마지막 사진과 �
   const photo = await next.photos!.read()
   expect(photo?.takenAt).toBe(2)
   expect(await photo?.blob.text()).toBe('b')
-  expect(next.quest).toEqual(q)
+  expect(next.journal).toEqual(q)
   next.close()
   const grade = await openSave([], 'grade')
   expect(grade.photos).toBeNull()
@@ -101,7 +101,7 @@ it('사진 트랜잭션이 중단돼도 이전 사진과 도장은 남고 새 �
   const save = await openSave([])
   const photos = save.photos!
   await photos.write(first)
-  await save.save(spawn, { phase: 'complete' })
+  await save.save(spawn, { done: ['lake-tower'], active: null })
   const capture = vi.fn(async () => latest)
   const album = new WalkAlbum(photos, capture)
   await album.load()
@@ -119,7 +119,7 @@ it('사진 트랜잭션이 중단돼도 이전 사진과 도장은 남고 새 �
   expect(album.snapshot()).toEqual({ status: 'temporary', photo: latest })
   expect((await photos.read())?.takenAt).toBe(1)
   const check = await openSave([])
-  expect(check.quest.phase).toBe('complete')
+  expect(check.journal.done).toEqual(['lake-tower'])
   expect(check.point).toEqual(spawn)
   check.close()
   await album.retry()

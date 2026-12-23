@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { course } from './course'
+import type { Track } from './course'
 
 // 코스는 평지 전용이다. 충돌 없는 표식은 세션이 끝날 때 장면과 함께 정리한다.
 export function createMarker(scene: T.Scene) {
@@ -15,8 +15,8 @@ export function createMarker(scene: T.Scene) {
   const cap = new T.Mesh(new T.OctahedronGeometry(0.23), white)
   group.add(ring, inner, pointer, cap)
   scene.add(group)
-  return (next: number, time: number) => {
-    const target = course[next]
+  return (track: Track, next: number, time: number) => {
+    const target = track.stops[next]
     group.visible = !!target
     if (!target) return
     const [x, z] = target.point

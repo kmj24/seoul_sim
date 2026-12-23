@@ -1,29 +1,40 @@
-import { beforeAll, afterAll, expect, it } from 'vitest'
+import { beforeAll, expect, it } from 'vitest'
 import { type BufferGeometry, PlaneGeometry, Shape, ShapeGeometry, Vector2 } from 'three'
 import { connections } from '../src/world/connections'
 import { drape } from '../src/world/drape'
 import { ground, gradeStart, gradeEnd } from '../src/world/terrain'
-import { blocks, loadSite, ParkWalker, roads, safe, trialSpawn, type Pair } from '../src/world/site'
+import { blocks, ParkWalker, roads, safe, trialSpawn, type Pair } from '../src/world/site'
+import { loadSouth } from './south'
 import { dt, initPhysics } from '../src/systems/physics/physics'
 import { restore } from '../src/game/save'
 import { skin, type Solid } from '../src/systems/Walker'
 import { pairs } from '../data/raw/elevation.json'
 let solids: Solid[]
-let site: Awaited<ReturnType<typeof loadSite>>
 beforeAll(async () => {
   await initPhysics()
-  site = await loadSite(new AbortController().signal)
-  solids = blocks(site.tiles, 'grade')
+  solids = blocks(await loadSouth(), 'grade')
 })
-afterAll(() => site.dispose())
 
 it('호안과 산책로 5쌍 중 4쌍이 같은 고도 표본을 참조한다', () => {
   expect(pairs).toHaveLength(5)
   expect(pairs.filter(({ shore: a, footway: b }) => a.row === b.row && a.col === b.col)).toHaveLength(4)
 })
 it('네 타일의 공유 경계와 긴 포장면이 경사 전환점을 지나며 같은 높이를 쓴다', () => {
-  const meshes: BufferGeometry[] = site.tiles.map(({ land }) =>
-    new ShapeGeometry(new Shape(land.map(([x, z]) => new Vector2(x, -z)))).rotateX(-Math.PI / 2),
+  const corners = [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+  ]
+  const meshes: BufferGeometry[] = [
+    [-50, -50],
+    [0, -50],
+    [-50, 0],
+    [0, 0],
+  ].map(([x, z]) =>
+    new ShapeGeometry(new Shape(corners.map(([u, v]) => new Vector2(x + u * 50, -(z + v * 50))))).rotateX(
+      -Math.PI / 2,
+    ),
   )
   meshes.push(new PlaneGeometry(4, 80).rotateX(-Math.PI / 2).rotateY(0.2))
   const seam = new Map<number, Set<number>>()

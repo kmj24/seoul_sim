@@ -4,6 +4,9 @@ import { Animator, autoMap, standard } from '../systems/animation/motion'
 import { bindActor, defaults } from '../systems/animation/pivot'
 import type { Avatar } from '../systems/animation/avatar'
 
+// 카메라가 너무 가까우면 누리가 화면을 가린다. 높이 올려다볼 때는 카메라가 바닥에 막혀 가까워지므로 더 일찍 숨긴다.
+export const showAvatar = (distance: number, pitch: number) => distance > (pitch < -25 ? 2.1 : 0.8)
+
 // 누리 모션 GLB를 보행 캡슐에 붙인다. 위치는 캡슐이 정하고 모델은 동작만 고른다.
 export async function loadAvatar(signal: AbortSignal): Promise<Avatar> {
   const response = await fetch(import.meta.env.BASE_URL + 'models/nuri-motion.glb', { signal })

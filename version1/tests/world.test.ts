@@ -1,32 +1,32 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { blocks, loadSite, ParkWalker, safe, shore, spawn } from '../src/world/site'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { blocks, ParkWalker, safe, shore, spawn } from '../src/world/site'
+import { loadSouth } from './south'
 import { initPhysics, dt } from '../src/systems/physics/physics'
 import { constrainCamera, type Solid } from '../src/systems/Walker'
 import { bounds, locate, plan, ZoneManager, type ZoneId } from '../src/world/zones'
 
 let solids: Solid[]
-let site: Awaited<ReturnType<typeof loadSite>>
+let site: Awaited<ReturnType<typeof loadSouth>>
 beforeAll(async () => {
   await initPhysics()
-  site = await loadSite(new AbortController().signal)
-  solids = blocks(site.tiles)
+  site = await loadSouth()
+  solids = blocks(site)
 })
-afterAll(() => site.dispose())
 
 describe('M0 · 동호 남측 지도', () => {
-  it('50m 격자 네 칸의 지면과 건물 네 동에 실측 평면 좌표를 사용한다', () => {
-    expect(site.tiles.length).toBe(4)
+  it('출발점 주변 50m 칸과 남측 건물에 실측 평면 좌표를 사용한다', () => {
+    expect(site.length).toBe(20)
     const ids = new Set<number>()
-    for (const tile of site.tiles) {
+    for (const tile of site) {
       const { x, z, size } = bounds(tile.id)
       expect(size).toBe(50)
-      for (const [u, v] of [...tile.land, ...tile.buildings.flatMap((b) => b.ring)]) {
+      for (const [u, v] of tile.buildings.flatMap((b) => b.ring)) {
         expect(Math.abs(u - x)).toBeLessThanOrEqual(25)
         expect(Math.abs(v - z)).toBeLessThanOrEqual(25)
       }
       tile.buildings.forEach((b) => ids.add(b.osm))
     }
-    expect([...ids].sort()).toEqual([730009515, 730009516, 801832682, 801832683])
+    for (const osm of [730009515, 730009516, 801832682, 801832683]) expect(ids).toContain(osm)
     expect(shore(-46.2)).toBeCloseTo(-27.1)
     expect(shore(26.7)).toBeCloseTo(-32.9)
     expect(safe(spawn, solids)).toBe(true)
@@ -38,11 +38,11 @@ describe('M0 · 동호 남측 지도', () => {
       release: () => {},
     })
     manager.update(plan(spawn))
-    expect(manager.loading).toBe(4)
+    expect(manager.loading).toBe(20)
     manager.dispose()
     await Promise.resolve()
     expect(manager.active().size).toBe(0)
-    expect(manager.counters.stale).toBe(4)
+    expect(manager.counters.stale).toBe(20)
   })
   it('실패한 요청은 재시도하고 다섯 번 왕복 후 모두 해제한다', async () => {
     let failure = true,
@@ -72,11 +72,6 @@ describe('M0 · 동호 남측 지도', () => {
     manager.dispose()
     expect(live).toBe(0)
   })
-  it('시작 전 취소한 로더는 즉시 종료한다', async () => {
-    const c = new AbortController()
-    c.abort()
-    await expect(loadSite(c.signal)).rejects.toMatchObject({ name: 'AbortError' })
-  })
 })
 
 describe('K2 · 구역 경계를 지나는 이동', () => {
@@ -87,7 +82,7 @@ describe('K2 · 구역 경계를 지나는 이동', () => {
         for (let i = 0; i < 10 * hz; i++) world.advance(1 / hz, { x: speed / 4, y: 0, z: 0 })
         expect(world.steps).toBe(600)
         expect(world.foot.x + 12).toBeCloseTo(speed * 10, 2)
-        expect(locate(world.foot).column).toBe(1)
+        expect(locate(world.foot).column).toBe(3)
         expect(world.recoveries).toBe(0)
       } finally {
         world.dispose()
@@ -125,14 +120,14 @@ describe('K3 · 보행 경계와 안전 위치', () => {
   it('외곽에서 멈추고 낙하하면 마지막 안전 좌표로 복귀한다', () => {
     class Fall extends ParkWalker {
       drop() {
-        this.put({ x: 60, y: -4, z: 0 }, false)
+        this.put({ x: 410, y: -4, z: 0 }, false)
       }
     }
-    const w = new Fall(solids, { x: 40, z: 8 })
+    const w = new Fall(solids, { x: 390, z: -300 })
     try {
       for (let i = 0; i < 200; i++) w.advance(dt, { x: 1, y: 0, z: 0 })
-      expect(w.foot.x).toBeGreaterThan(49)
-      expect(w.foot.x).toBeLessThan(50)
+      expect(w.foot.x).toBeGreaterThan(399)
+      expect(w.foot.x).toBeLessThan(400)
       const saved = w.checkpoint
       w.drop()
       w.advance(dt, { x: 0, y: 0, z: 0 })

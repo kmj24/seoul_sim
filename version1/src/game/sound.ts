@@ -1,22 +1,9 @@
-import { bank } from '../world/site'
+import { inWater, shoreDistance } from '../world/lake'
 import type { Footfall } from '../systems/animation/profile'
 import type { Point } from '../world/zones'
 
-// 호안선의 각 선분까지 거리를 재고 가장 가까운 값을 쓴다.
-export function bankDistance(p: Point) {
-  let best = Infinity
-  for (let i = 1; i < bank.length; i++) {
-    const [x, z] = bank[i - 1],
-      [a, b] = bank[i]
-    const dx = a - x,
-      dz = b - z
-    const t = Math.max(0, Math.min(1, ((p.x - x) * dx + (p.z - z) * dz) / (dx * dx + dz * dz)))
-    best = Math.min(best, Math.hypot(p.x - x - t * dx, p.z - z - t * dz))
-  }
-  return best
-}
-// 물가에서 1, 14m에서 0.5다. 멀어져도 갑자기 끊기지 않는다.
-export const waterLevel = (p: Point) => 1 / (1 + (bankDistance(p) / 14) ** 2)
+// 물가와 다리 위에서 1, 14m에서 0.5다. 멀어져도 갑자기 끊기지 않는다.
+export const waterLevel = (p: Point) => (inWater(p) ? 1 : 1 / (1 + (shoreDistance(p) / 14) ** 2))
 
 function noise(seed: number) {
   return () => {
@@ -87,7 +74,7 @@ export type SoundSettings = { volume: number; muted: boolean }
 export type SoundState = SoundSettings & { failed: boolean }
 type Store = Pick<Storage, 'getItem' | 'setItem'>
 export const soundKey = 'seoul-sim.v1.sound'
-const initial: SoundSettings = { volume: 0.5, muted: false }
+const initial: SoundSettings = { volume: 0.7, muted: false }
 
 export function readSettings(store?: Store): SoundSettings {
   try {
@@ -100,7 +87,7 @@ export function readSettings(store?: Store): SoundSettings {
   return initial
 }
 
-export const steps: Record<Footfall, number> = { walk: 0.3, run: 0.46, land: 0.65 }
+export const steps: Record<Footfall, number> = { walk: 0.38, run: 0.5, land: 0.65 }
 // 물소리와 착지음의 최댓값이 겹쳐도 1을 넘지 않는 증폭값. 넘으면 소리가 찢어진다.
 export const loudest = 1.4
 

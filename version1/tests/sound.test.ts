@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
-  bankDistance,
   loudest,
   readSettings,
   soundKey,
@@ -56,7 +55,7 @@ function mockContext() {
 }
 
 it('물소리는 호안선에 가까울수록 커지고 산책로 어디서나 연속해서 변한다', () => {
-  expect(bankDistance({ x: bank[2][0], z: bank[2][1] })).toBeCloseTo(0)
+  expect(waterLevel({ x: bank[2][0], z: bank[2][1] })).toBeCloseTo(1)
   let last = Infinity
   for (let z = shore(0) + 1; z < 49; z += 0.5) {
     const level = waterLevel({ x: 0, z })
@@ -83,6 +82,10 @@ it('물소리 반복 지점에 이음매가 없고 최대 음량에서도 합이
   expect(rms(water.subarray(0, edge)) / rms(water.subarray(-edge))).toBeGreaterThan(0.6)
   expect(peak(water)).toBeGreaterThan(0.05)
   expect(Math.abs(step[0]) + Math.abs(step[step.length - 1])).toBeLessThan(0.001)
+  // 한 바퀴 길의 평균 물소리(0.75배)보다 발소리가 크고 걷기, 달리기, 착지 순서로 커진다.
+  expect(steps.walk * rms(step)).toBeGreaterThan(0.75 * rms(water))
+  expect(steps.run).toBeGreaterThan(steps.walk)
+  expect(steps.land).toBeGreaterThan(steps.run)
   expect(loudest * (peak(water) + steps.land * peak(step))).toBeLessThan(1)
 })
 
@@ -114,7 +117,7 @@ it('입력 전에는 만들지 않고 걷는 동안만 재생하며 종료하면
   expect(create).toHaveBeenCalledOnce()
   expect(sound.sourceCount).toBe(1)
   expect(ctx.state).toBe('running')
-  expect(master()).toBeCloseTo(loudest / 4)
+  expect(master()).toBeCloseTo(loudest * 0.7 ** 2)
 
   ctx.currentTime = 1
   sound.step('walk')
@@ -155,7 +158,7 @@ it('음소거와 음량을 저장하고 멈춘 화면에서는 확인음만 들�
   sound.unlock()
   sound.toggle()
   expect(create).not.toHaveBeenCalled()
-  expect(readSettings(store)).toEqual({ volume: 0.5, muted: true })
+  expect(readSettings(store)).toEqual({ volume: 0.7, muted: true })
   sound.set({ volume: 0.8, muted: false })
   expect(sound.sourceCount).toBe(2)
   vi.advanceTimersByTime(700)
@@ -165,10 +168,10 @@ it('음소거와 음량을 저장하고 멈춘 화면에서는 확인음만 들�
   sound.set({ volume: 0 })
   expect(sound.silent).toBe(true)
   sound.toggle()
-  expect(readSettings(store)).toEqual({ volume: 0.5, muted: false })
+  expect(readSettings(store)).toEqual({ volume: 0.7, muted: false })
   sound.dispose()
   for (const bad of ['{', 'null', '{"volume":2,"muted":false}', '{"volume":0.3}'])
-    expect(readSettings(memory(bad))).toEqual({ volume: 0.5, muted: false })
+    expect(readSettings(memory(bad))).toEqual({ volume: 0.7, muted: false })
 })
 
 it('오디오와 저장소가 막혀도 산책은 계속되고 설정을 바꾸면 다시 시도한다', () => {

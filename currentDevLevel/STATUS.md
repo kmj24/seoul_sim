@@ -1,8 +1,8 @@
 # Seoul Sim · 활성 버전
 
-**2026-12-23 KST · [V1 M0 D10](../version1/currentDevLevel/phases/M0.md#d10) 구현 완료 · [D11 제안](../version1/currentDevLevel/STATUS.md)**
+**2026-12-23 KST · V1 24개 중 22개 완료 · [남은 작업표](../version1/currentDevLevel/ROADMAP.md) · [다음 D23 직접 확인](../version1/currentDevLevel/STATUS.md)**
 
-[석촌호수 산책](http://127.0.0.1:5174/#walk)에서 100m × 100m 구역을 걷는다. [실행 안내](../version1/README.md) · [S011 검증 결과](../version1/currentDevLevel/SESSION_LOG.md#s011)
+[석촌호수 산책](http://127.0.0.1:5174/#walk)에서 동호 한 바퀴와 타워 앞을 걷는다. [실행 안내](../version1/README.md) · [S024 검증 결과](../version1/currentDevLevel/SESSION_LOG.md#s024)
 
 ## V0 완료 기록
 
@@ -19,8 +19,8 @@
 | 버전 | 역할 | 진행 기준 |
 |---|---|---|
 | version0_pilot | 독립 실험과 300m 가상 도시 통합 | [20개 작업과 완료 기준](../version0_pilot/currentDevLevel/README.md) |
-| version1 | 실제 잠실 구역의 보행과 RPG 제작 | [M0 D10 구현 완료](../version1/currentDevLevel/STATUS.md) |
-| version2 | V1 플레이 검토 뒤 고도화 | 후속 계획 |
+| version1 | 실제 잠실 구역의 보행과 RPG 제작 | [M0, M1, M2 완료](../version1/currentDevLevel/STATUS.md) |
+| version2 | V1 플레이 검토 뒤 고도화, 공개 배포 | [V1에서 넘긴 항목](../version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것) |
 | version3 | 지역 확장과 온라인 기능 검토 | 후속 계획 |
 
-[버전 전환 기록](SESSION_LOG.md#s005) · [문서 읽는 순서](README.md)
+[버전 전환 기록](SESSION_LOG.md#s003) · [문서 읽는 순서](README.md)

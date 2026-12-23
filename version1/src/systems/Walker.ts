@@ -21,7 +21,10 @@ export type Solid = {
   hull?: [number, number][]
   ignoreCamera?: boolean
 }
-type Floor = { plane: true; y: number } | { heights: Float32Array; cells: number; size: number }
+type Floor =
+  | { plane: true; y: number }
+  | { heights: Float32Array; rows: number; columns: number; width: number; depth: number; x: number; z: number }
+export type Group = { colliders: R.Collider[]; blocks: Solid[] }
 export type GroundTest = (p: Position, index: number) => boolean
 export type Face = { point: Position; normal: Position; index: number }
 export function direction(keys: ReadonlySet<Key>, yaw: number) {
@@ -36,7 +39,8 @@ export class Walker {
   private controller = this.world.createCharacterController(skin)
   private body = this.world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased())
   private capsule = this.world.createCollider(R.ColliderDesc.capsule(halfSegment, radius), this.body)
-  private solids: R.Collider[] = []
+  private solids = new Map<number, R.Collider>()
+  private serial = 0
   private indices = new Map<number, number>()
   // 이동과 카메라 검사 대상은 독립적이다. 줄기에 부딪혀도 시점은 유지한다.
   private cameraExcluded = new Set<number>()
@@ -64,23 +68,33 @@ export class Walker {
     sensor?: R.ColliderDesc,
   ) {
     this.world.timestep = dt
-    blocks.forEach((block, i) => {
+    this.build(blocks)
+    if (sensor) this.world.createCollider(sensor.setSensor(true))
+    this.controller.setMaxSlopeClimbAngle(Math.PI / 6)
+    this.controller.setMinSlopeSlideAngle(Math.PI / 5)
+    this.controller.enableSnapToGround(0.12)
+    this.setStep(0.45)
+    this.place(start)
+  }
+  private build(blocks: (Solid | Floor)[]) {
+    const colliders: R.Collider[] = []
+    for (const block of blocks) {
       // 지면은 평면 또는 격자 하나로 등록한다.
       const description =
         'plane' in block
           ? new R.ColliderDesc(new R.HalfSpace({ x: 0, y: 1, z: 0 })).setTranslation(0, block.y, 0)
           : 'heights' in block
             ? R.ColliderDesc.heightfield(
-                block.cells,
-                block.cells,
+                block.rows,
+                block.columns,
                 block.heights,
-                { x: block.size, y: 1, z: block.size },
+                { x: block.width, y: 1, z: block.depth },
                 R.HeightFieldFlags.FIX_INTERNAL_EDGES,
-              )
+              ).setTranslation(block.x, 0, block.z)
             : block.hull
               ? R.ColliderDesc.convexHull(
                   new Float32Array(block.hull.flatMap(([x, z]) => [x, block.y, z, x, block.y + block.h, z])),
-                )!
+                )
               : R.ColliderDesc.cuboid(block.w / 2, block.h / 2, block.d / 2)
                   .setTranslation(block.x, block.y, block.z)
                   .setRotation({
@@ -89,17 +103,36 @@ export class Walker {
                     z: 0,
                     w: Math.cos((block.yaw ?? 0) / 2),
                   })
+      const i = this.serial++
+      // 구역 경계에 잘려 두께가 사라진 조각은 덩어리를 만들 수 없다. 이웃 칸이 나머지를 막는다.
+      if (!description) continue
       const collider = this.world.createCollider(description)
       if ('ignoreCamera' in block && block.ignoreCamera) this.cameraExcluded.add(collider.handle)
       this.indices.set(collider.handle, i)
-      this.solids.push(collider)
-    })
-    if (sensor) this.world.createCollider(sensor.setSensor(true))
-    this.controller.setMaxSlopeClimbAngle(Math.PI / 6)
-    this.controller.setMinSlopeSlideAngle(Math.PI / 5)
-    this.controller.enableSnapToGround(0.12)
-    this.setStep(0.45)
-    this.place(start)
+      this.solids.set(i, collider)
+      colliders.push(collider)
+    }
+    return colliders
+  }
+  // 걷는 중에 충돌체를 더하고 뺀다. 자리를 옮기지 않은 채 한 번 갱신해 바로 다음 이동부터 반영한다.
+  attach(blocks: Solid[]): Group {
+    const colliders = this.build(blocks)
+    if (colliders.length) this.world.step()
+    return { colliders, blocks }
+  }
+  detach({ colliders }: Group) {
+    for (const collider of colliders) {
+      const i = this.indices.get(collider.handle)!
+      if (this.face?.index === i) this.face = null
+      this.indices.delete(collider.handle)
+      this.cameraExcluded.delete(collider.handle)
+      this.solids.delete(i)
+      this.world.removeCollider(collider, false)
+    }
+    if (colliders.length) this.world.step()
+  }
+  get size() {
+    return this.solids.size
   }
   setStep(height: number) {
     if (height > 0) this.controller.enableAutostep(height, 0.35, false)
@@ -165,7 +198,7 @@ export class Walker {
     this.world.step()
     // 정지하면 컨트롤러는 아래 방향만 검사한다. 이전 측면이 아직 가까운지 재확인한다.
     if (prior && prior.normal.y < 0.5 && (!this.face || this.face.normal.y > 0.7)) {
-      const near = this.solids[prior.index].contactCollider(this.capsule, skin + 0.005)
+      const near = this.solids.get(prior.index)?.contactCollider(this.capsule, skin + 0.005)
       if (near && near.normal1.y < 0.5)
         this.face = { index: prior.index, point: near.point1, normal: near.normal1 }
     }

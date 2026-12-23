@@ -4,7 +4,7 @@
 
 ## V1 · 석촌호수 산책
 
-[바로 걷기](http://127.0.0.1:5174/#walk) · [구역 지도](http://127.0.0.1:5174/#map) · [현재 상태](version1/currentDevLevel/STATUS.md) · [첫 단계 학습 노트](version1/currentDevLevel/phases/M0.md)
+[바로 걷기](http://127.0.0.1:5174/#walk) · [구역 지도](http://127.0.0.1:5174/#map) · [현재 상태](version1/currentDevLevel/STATUS.md) · [남은 작업](version1/currentDevLevel/ROADMAP.md) · [첫 단계 학습 노트](version1/currentDevLevel/phases/M0.md)
 
 저장소 루트에서 아래 명령을 실행한다.
 
@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ~~~
 
-WASD로 걷고 Shift를 누르면 달린다. Space로 점프하고 드래그로 시선을 돌린다. M은 지도, N은 [소리](version1/currentDevLevel/phases/M0.md#d10) 끄기와 켜기, Esc는 일시정지와 음량 조절이다. 첫 보행 범위는 동호 남측 100m × 100m다. 위치와 시선은 V1 전용 브라우저 저장소에 남는다. 지도에서 [71.3m 호숫길 안내](version1/currentDevLevel/phases/M0.md#d03)를 켜거나 [6% 모의 경사](version1/currentDevLevel/phases/M0.md#d02)로 전환할 수 있다. 평지의 [금색 전망 지점](version1/currentDevLevel/phases/M0.md#d04)에서 타워를 바라보고 E나 화면 버튼을 누르면 전망을 감상할 수 있다. 감상 중 P로 촬영하고 L로 [산책 앨범](version1/currentDevLevel/phases/M0.md#d08)을 열면 최근 사진 한 장을 볼 수 있다. 출발점 왼쪽에서 E를 눌러 [수달 안내원 다온](version1/currentDevLevel/phases/M0.md#d07)과 대화하고 [찍은 사진을 보여 주거나](version1/currentDevLevel/phases/M0.md#d09) Q로 일지를 연다. [첫 선택 의뢰 ‘호수 너머의 탑’](version1/currentDevLevel/phases/M0.md#d05)을 수락하면 전망 감상과 호숫길 도착에 도전할 수 있다. 같은 브라우저와 주소로 접속하면 [의뢰 진행과 완료 도장](version1/currentDevLevel/phases/M0.md#d06)을 복원한다. 실측 지면은 후속 범위다.
+WASD로 걷고 Shift를 누르면 달린다. R을 누르면 계속 달린다. Space로 점프하고 드래그로 시선을 돌린다. M은 지도, N은 [소리](version1/currentDevLevel/phases/M0.md#d10) 끄기와 켜기, Esc는 일시정지와 음량 조절이다. 보행 범위는 [동호 한 바퀴와 롯데월드타워 앞](version1/currentDevLevel/phases/M1.md#d14) 550m × 500m다. 위치와 시선은 V1 전용 브라우저 저장소에 남는다. 지도에서 [71.3m 호숫길 안내](version1/currentDevLevel/phases/M0.md#d03)를 켜거나 [6% 모의 경사](version1/currentDevLevel/phases/M0.md#d02)로 전환할 수 있다. 평지의 [금색 전망 지점](version1/currentDevLevel/phases/M0.md#d04)에서 타워를 바라보고 E나 화면 버튼을 누르면 전망을 감상할 수 있다. 감상 중 P로 촬영하고 L로 [산책 앨범](version1/currentDevLevel/phases/M0.md#d08)을 열면 최근 사진 한 장을 볼 수 있다. 출발점 왼쪽에서 E를 눌러 [수달 안내원 다온](version1/currentDevLevel/phases/M0.md#d07)과 대화하고 [찍은 사진을 보여 주거나](version1/currentDevLevel/phases/M0.md#d09) Q로 일지를 연다. [첫 선택 의뢰 ‘호수 너머의 탑’](version1/currentDevLevel/phases/M0.md#d05)을 수락하면 전망 감상과 호숫길 도착에 도전할 수 있다. 타워 앞 안내원 마루의 의뢰와 동호 한 바퀴 의뢰까지 [모두 세 개](version1/currentDevLevel/phases/M2.md#d22)다. 같은 브라우저와 주소로 접속하면 [의뢰 진행과 완료 도장](version1/currentDevLevel/phases/M0.md#d06)을 복원한다. 실측 지면은 후속 범위다.
 
 ## V0 · 파일럿 실행
 

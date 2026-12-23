@@ -1,6 +1,7 @@
 import { beforeAll, expect, it } from 'vitest'
 import { course, advanceCourse, guidance } from '../src/game/course'
-import { blocks, loadSite, ParkWalker, spawn } from '../src/world/site'
+import { blocks, ParkWalker, spawn } from '../src/world/site'
+import { loadSouth } from './south'
 import { initPhysics, dt } from '../src/systems/physics/physics'
 import { speeds } from '../src/systems/Walker'
 
@@ -22,8 +23,8 @@ it('시선에 상대적인 화살표와 첫 지점까지의 거리를 구한다'
   expect(course.at(-1)?.remaining).toBe(0)
 })
 it.each([speeds.walk, speeds.run])('%sm/s로 표식만 따라가서 코스를 완주한다', async (speed) => {
-  const site = await loadSite(new AbortController().signal)
-  const w = new ParkWalker(blocks(site.tiles), spawn)
+  const site = await loadSouth()
+  const w = new ParkWalker(blocks(site), spawn)
   let next = 0,
     air = 0
   w.onStep = (_, g) => {
@@ -43,6 +44,5 @@ it.each([speeds.walk, speeds.run])('%sm/s로 표식만 따라가서 코스를 �
     expect(w.foot.x).toBeGreaterThan(38.7)
   } finally {
     w.dispose()
-    site.dispose()
   }
 })

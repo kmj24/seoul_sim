@@ -1,84 +1,71 @@
 import * as T from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { Batch, leaf, pole, random, round } from './batch'
 import { drape } from './drape'
+import { bridge, inWater, rings } from './lake'
+import { buildings, streets, trialSpawn, type Pair } from './site'
 import { ground, gradeStart, gradeEnd, type Terrain } from './terrain'
-import { trialSpawn, bank, benches, lamps, roads, shore, tower, trees, type Pair, type Tile } from './site'
-
-// 정적 소품을 재질별로 모아 한 번에 그린다. 정점 색상은 선형 공간에서 계산한다.
-class Batch {
-  constructor(private mode: Terrain = 'flat') {}
-  positions: number[] = []
-  colors: number[] = []
-  add(
-    shape: T.BufferGeometry,
-    color: number,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    yaw = 0,
-    tilt = 0,
-  ) {
-    y += ground(this.mode, z)
-    const v = new T.Vector3(),
-      c = new T.Color(color)
-    const q = new T.Quaternion().setFromEuler(new T.Euler(0, yaw, tilt, 'YXZ'))
-    const p = shape.getAttribute('position')
-    for (let i = 0; i < (shape.index?.count ?? p.count); i++) {
-      v.fromBufferAttribute(p, shape.index?.getX(i) ?? i)
-      v.set(v.x * w, v.y * h, v.z * d).applyQuaternion(q)
-      this.positions.push(v.x + x, v.y + y, v.z + z)
-      this.colors.push(c.r, c.g, c.b)
-    }
-  }
-  finish(scene: T.Scene, shadow: boolean, surface: Terrain = 'flat') {
-    const geo = new T.BufferGeometry()
-    geo.setAttribute('position', new T.Float32BufferAttribute(this.positions, 3))
-    geo.setAttribute('color', new T.Float32BufferAttribute(this.colors, 3))
-    geo.computeVertexNormals()
-    const obj = new T.Mesh(
-      drape(geo, surface),
-      new T.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: T.DoubleSide }),
-    )
-    obj.castShadow = shadow
-    obj.receiveShadow = true
-    scene.add(obj)
-    this.positions = []
-    this.colors = []
-    return obj
-  }
-}
+import { buildTower } from './towerView'
+import { bottom, left, right, top, type Point } from './zones'
 
 function polygon(ring: Pair[]) {
   return new T.Shape(ring.map(([x, z]) => new T.Vector2(x, -z)))
 }
 
-export function landscape(scene: T.Scene, tiles: Tile[], mode: Terrain) {
-  let seed = 20261221
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  const pick = (colors: number[]) => colors[Math.floor(rnd() * colors.length)]
-  const cube = new T.BoxGeometry()
-  const leaf = new T.DodecahedronGeometry(1, 0)
-  const round = new T.IcosahedronGeometry(1, 1)
-  const pole = new T.CylinderGeometry(0.38, 0.5, 1, 8)
-  const staticPark = new Batch(mode),
-    pavement = new Batch(),
-    backdrop = new Batch(),
-    details = new Batch(mode)
-  function box(
-    b: Batch,
-    c: number,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    yaw = 0,
-  ) {
-    b.add(cube, c, x, y, z, w, h, d, yaw)
+// 땅은 한 장으로 잇고 호수 자리만 비운다. 섬은 따로 채운다.
+// 구멍이 땅의 가장자리를 벗어나면 삼각형 분할이 구멍을 버리므로 호수보다 넓게 잡는다.
+export function terrain() {
+  const [lake, ...islands] = rings
+  const far = 420
+  const xs = [left, right, ...lake.map((p) => p[0])],
+    zs = [top, bottom, ...lake.map((p) => p[1])]
+  const x0 = Math.min(...xs) - far,
+    x1 = Math.max(...xs) + far,
+    z0 = Math.min(...zs) - far,
+    z1 = Math.max(...zs) + far
+  const land = polygon([
+    [x0, z0],
+    [x1, z0],
+    [x1, z1],
+    [x0, z1],
+  ])
+  land.holes.push(new T.Path(polygon(lake).getPoints()))
+  return new T.ShapeGeometry([land, ...islands.map(polygon)]).rotateX(-Math.PI / 2)
+}
+
+// 서쪽 수로의 나무 다리. 실제 모습의 자료가 없어 폭, 재질과 기둥은 추정했다.
+function buildBridge(batch: Batch) {
+  const { from, to, length, width } = bridge
+  const yaw = -Math.atan2(to[1] - from[1], to[0] - from[0])
+  const ux = (to[0] - from[0]) / length,
+    uz = (to[1] - from[1]) / length
+  // 다리를 따라 s, 옆으로 v만큼 떨어진 곳에 놓는다.
+  const put = (c: number, s: number, y: number, v: number, w: number, h: number, d: number) =>
+    batch.box(c, from[0] + ux * s - uz * v, y, from[1] + uz * s + ux * v, w, h, d, yaw)
+  put(0x6d4a35, length / 2, -0.12, 0, length, 0.2, width)
+  const planks = Math.round(length / 0.4)
+  for (let i = 0; i < planks; i++)
+    put([0xb98a62, 0xa97a54, 0xc3966d][i % 3], ((i + 0.5) * length) / planks, 0.025, 0, 0.36, 0.06, width - 0.1)
+  for (const side of [-1, 1]) {
+    put(0x8a5a3e, length / 2, -0.05, side * (width / 2 + 0.06), length, 0.36, 0.14)
+    for (const s of [0.2, 0.5, 0.8]) put(0x5d4334, s * length, -0.6, side * (width / 2 - 0.35), 0.34, 0.9, 0.34)
+    // 네 귀퉁이의 등은 난간 선 위에 있어 따로 막지 않아도 된다.
+    for (const s of [0.1, length - 0.1]) {
+      put(0x243f4b, s, 0.75, (side * width) / 2, 0.2, 1.5, 0.2)
+      put(0xfff4c9, s, 1.62, (side * width) / 2, 0.24, 0.26, 0.24)
+      put(0x243f4b, s, 1.8, (side * width) / 2, 0.34, 0.08, 0.34)
+    }
   }
+}
+
+// 걷는 위치와 관계없이 한 번만 만드는 하늘, 땅, 호수, 길, 건물과 먼 풍경.
+// 가까운 소품은 dressing.ts가 구역마다 만든다.
+export function landscape(scene: T.Scene, mode: Terrain) {
+  const { next, pick } = random(20261221)
+  const pavement = new Batch(),
+    backdrop = new Batch(),
+    ripples = new Batch(),
+    facade = new Batch(mode)
   const sky = new T.Mesh(
     new T.SphereGeometry(1200, 32, 16),
     new T.ShaderMaterial({
@@ -98,144 +85,132 @@ export function landscape(scene: T.Scene, tiles: Tile[], mode: Terrain) {
   scene.add(sky)
   scene.fog = new T.FogExp2(0xcde8f3, 0.0015)
   const sun = new T.DirectionalLight(0xffedd4, 2.05)
-  sun.position.set(-42, 76, -36)
   sun.castShadow = true
   sun.shadow.mapSize.set(2048, 2048)
   Object.assign(sun.shadow.camera, { left: -76, right: 76, top: 76, bottom: -76, near: 1, far: 220 })
   sun.shadow.normalBias = 0.025
   sun.shadow.bias = -0.00024
-  scene.add(sun, new T.HemisphereLight(0xfffaff, 0xd8d9d6, 1.74))
+  scene.add(sun, sun.target, new T.HemisphereLight(0xfffaff, 0xd8d9d6, 1.74))
   for (let i = 0; i < 23; i++) {
-    const x = rnd() * 1600 - 800,
-      y = 80 + rnd() * 235,
-      z = -560 - rnd() * 130
+    const x = next() * 1600 - 800,
+      y = 80 + next() * 235,
+      z = -560 - next() * 130
     for (let j = 0; j < 7; j++)
-      backdrop.add(round, 0xfffdf6, x + j * 20, y + rnd() * 10, z, 30 + rnd() * 25, 6 + rnd() * 17, 21)
+      backdrop.add(round, 0xfffdf6, x + j * 20, y + next() * 10, z, 30 + next() * 25, 6 + next() * 17, 21)
   }
 
-  // 바닥과 건물은 구역 관리자에서 받은 동일한 경계로 만든다.
-  for (const tile of tiles) {
-    const grassGeometry = new T.ShapeGeometry(polygon(tile.land)).rotateX(-Math.PI / 2)
-    const grass = new T.Mesh(drape(grassGeometry, mode), new T.MeshLambertMaterial({ color: 0x91c865 }))
-    grass.receiveShadow = true
-    scene.add(grass)
-    for (const { ring, height } of tile.buildings) {
-      const g = new T.ExtrudeGeometry(polygon(ring), { depth: height, bevelEnabled: false }).rotateX(
-        -Math.PI / 2,
-      )
-      const house = new T.Mesh(g, new T.MeshLambertMaterial({ color: 0xeadfca }))
-      house.position.y = ground(mode, ring[0][1])
-      house.receiveShadow = house.castShadow = true
-      scene.add(house)
-      ring.forEach(([x, z], i) => {
-        const [a, b] = ring[(i + 1) % ring.length],
-          dx = a - x,
-          dz = b - z
-        const len = Math.hypot(dx, dz),
-          yaw = -Math.atan2(dz, dx)
-        if (x === a && x === 0) return
-        for (let k = 1.7; k < len - 1; k += 3)
-          for (let y = 2; y < height - 1; y += 3.2)
-            box(
-              staticPark,
-              pick([0x61839a, 0x759eb3, 0xaac9cd]),
-              x + (k * dx) / len,
-              y,
-              z + (k * dz) / len,
-              1.85,
-              1.95,
-              0.15,
-              yaw,
-            )
-      })
-    }
-  }
-  // 구역 밖은 배경만 그린다. 네 모서리의 낮은 돌 경계가 플레이 범위를 표시한다.
-  const apron = new T.Mesh(
-    drape(new T.ShapeGeometry(polygon([...bank, [250, 200], [-200, 200]])).rotateX(-Math.PI / 2), mode),
-    new T.MeshLambertMaterial({ color: 0x88ba64 }),
+
+  const grass = new T.Mesh(
+    drape(terrain(), mode),
+    new T.MeshLambertMaterial({ color: 0x91c865 }),
   )
-  apron.position.y = -0.08
-  scene.add(apron)
-  for (const x of [-50, 50]) box(pavement, 0xeadaba, x, 0.055, (50 + shore(x)) / 2, 0.26, 0.16, 50 - shore(x))
-  box(pavement, 0xeadaba, 0, 0.055, 50, 100, 0.16, 0.26)
+  grass.receiveShadow = true
+  scene.add(grass)
 
-  // 호수의 납작한 파문과 맞은편 스카이라인
-  const lake = new T.Mesh(
-    new T.PlaneGeometry(1200, 320).rotateX(-Math.PI / 2),
+  // 건물 외벽은 한 덩어리로 그린다. 창은 벽 앞의 사각형 한 장이다.
+  const pane = new T.PlaneGeometry()
+  const shapes = buildings.map(({ ring, height }) => {
+    const base = ground(mode, ring[0][1])
+    const turn = Math.sign(ring.reduce((s, [x, z], i) => {
+      const [a, b] = ring[(i + 1) % ring.length]
+      return s + x * b - z * a
+    }, 0))
+    ring.forEach(([x, z], i) => {
+      const [a, b] = ring[(i + 1) % ring.length],
+        dx = a - x,
+        dz = b - z
+      const len = Math.hypot(dx, dz),
+        yaw = Math.atan2(dz * turn, -dx * turn)
+      const ox = (dz / len) * turn * 0.08,
+        oz = (-dx / len) * turn * 0.08
+      for (let k = 1.7; k < len - 1; k += 3) {
+        const u = x + (k * dx) / len + ox,
+          v = z + (k * dz) / len + oz
+        for (let y = 2; y < height - 1; y += 3.2)
+          facade.add(pane, pick([0x61839a, 0x759eb3, 0xaac9cd]), u, y + base - ground(mode, v), v, 1.85, 1.95, 1, yaw)
+      }
+    })
+    return new T.ExtrudeGeometry(polygon(ring), { depth: height, bevelEnabled: false })
+      .rotateX(-Math.PI / 2)
+      .translate(0, base, 0)
+  })
+  const houses = new T.Mesh(mergeGeometries(shapes), new T.MeshLambertMaterial({ color: 0xeadfca }))
+  houses.receiveShadow = houses.castShadow = true
+  scene.add(houses)
+  for (const shape of shapes) shape.dispose()
+  pane.dispose()
+
+  // 보행 범위의 끝에 낮은 돌 경계를 둔다. 물 위에는 두지 않는다.
+  for (let x = left; x < right; x += 10)
+    for (const z of [top, bottom])
+      if (!inWater({ x: x + 5, z })) pavement.box(0xeadaba, x + 5, 0.055, z, 10, 0.16, 0.26)
+  for (let z = top; z < bottom; z += 10)
+    for (const x of [left, right])
+      if (!inWater({ x, z: z + 5 })) pavement.box(0xeadaba, x, 0.055, z + 5, 0.26, 0.16, 10)
+
+  const lake = rings[0]
+  const xs = lake.map((p) => p[0]),
+    zs = lake.map((p) => p[1])
+  const west = Math.min(...xs),
+    north = Math.min(...zs)
+  const spanX = Math.max(...xs) - west,
+    spanZ = Math.max(...zs) - north
+  const surface = new T.Mesh(
+    new T.PlaneGeometry(spanX + 4, spanZ + 4).rotateX(-Math.PI / 2),
     new T.MeshBasicMaterial({ color: 0x59b9cf }),
   )
-  lake.position.set(0, -0.42, -147)
-  scene.add(lake)
-  const ripples = new Batch()
-  for (let i = 0; i < 2000; i++) {
-    const z = -25 - rnd() * 225,
-      x = rnd() * 520 - 260
-    box(
-      ripples,
-      pick([0x6dc8d5, 0x94dee0, 0xc7efec, 0x47adc4]),
-      x,
-      -0.39,
-      z,
-      0.35 + rnd() * 5,
-      0.01,
-      0.025 + rnd() * 0.18,
-    )
+  surface.position.set(west + spanX / 2, -0.42, north + spanZ / 2)
+  scene.add(surface)
+  for (let i = 0; i < 5200; i++) {
+    const x = west + next() * spanX,
+      z = north + next() * spanZ
+    const length = 0.35 + next() * 5
+    if (!inWater({ x: x - length / 2 - 0.5, z }) || !inWater({ x: x + length / 2 + 0.5, z })) continue
+    ripples.box(pick([0x6dc8d5, 0x94dee0, 0xc7efec, 0x47adc4]), x, -0.39, z, length, 0.01, 0.025 + next() * 0.18)
   }
   const water = ripples.finish(scene, false)
-  for (let row = 0; row < 3; row++)
-    for (let i = -15; i <= 15; i++) {
-      const x = i * 26 + (rnd() - 0.5) * 16,
-        z = -270 - row * 83 - rnd() * 25
-      if (Math.abs(x - tower[0]) < 27) continue
-      const w = 13 + rnd() * 15,
-        h = 16 + rnd() * 29 + row * 17
-      box(backdrop, pick([0xb6cbd3, 0xbfd7dd, 0xffebcc, 0xe4e5df]), x, h / 2, z, w, h, 18)
-      for (let j = 3; j < h - 2; j += 3.8) box(backdrop, 0x6793ac, x, j, z + 9, w - 2, 1.75, 0.15)
-      box(backdrop, 0xd8e2df, x, h + 1.1, z, w * 0.5, 2.2, 10)
-    }
-  for (let i = 0; i < 110; i++)
-    backdrop.add(leaf, pick([0x3c9574, 0x74b86c, 0x56a28a]), i * 7 - 385, 3, -249, 8, 5 + rnd() * 6, 6)
-  // 먼 랜드마크는 화면 구도에 맞춘 축소 외관이다. 지도상의 수평 중심은 유지한다.
-  const [tx, tz] = tower
-  const sections = 52
-  for (let j = 0; j < sections; j++) {
-    const t = j / sections,
-      r = 19 - 14 * Math.pow(t, 1.6)
-    for (let i = 0; i < 24; i++) {
-      const a = (i * Math.PI) / 12
-      if (j >= 48 && Math.abs(Math.cos(a + 0.4)) < 0.36) continue
-      const x = tx + r * Math.sin(a),
-        z = tz + r * Math.cos(a),
-        y = j * 3.05 + 1.5
-      box(
-        backdrop,
-        [0x69a5c8, 0x5996c2, 0x4083b2, 0x3978a3, 0x7cb5d3, 0xa1d2e1][Math.floor(i / 4)],
-        x,
-        y,
-        z,
-        r * 0.28,
-        3.12,
-        0.78,
-        a,
-      )
-      box(
-        backdrop,
-        0xe5f6fa,
-        x + 0.49 * Math.sin(a),
-        y,
-        z + 0.49 * Math.cos(a),
-        i % 4 === 0 ? 0.42 : 0.16,
-        3.18,
-        0.3,
-        a,
-      )
-      if (j % 4 === 0)
-        box(backdrop, 0xb8e1eb, x + 0.45 * Math.sin(a), y, z + 0.45 * Math.cos(a), r * 0.27, 0.24, 0.16, a)
-    }
-  }
 
-  // 산책로는 중심선과 폭에서 계산하며 보도 포장은 길이 방향으로 반복한다.
+  // 보행 범위 바깥을 둘러싸는 나무와 건물 배경. 서호 위에는 세우지 않는다.
+  const outside = (gap: number, step: number, put: (x: number, z: number, yaw: number) => void) => {
+    const x0 = left - gap,
+      x1 = right + gap,
+      z0 = top - gap,
+      z1 = bottom + gap
+    for (let x = x0; x <= x1; x += step) for (const z of [z0, z1]) put(x, z, 0)
+    for (let z = z0 + step; z < z1; z += step) for (const x of [x0, x1]) put(x, z, Math.PI / 2)
+  }
+  outside(9, 8, (a, b) => {
+    const x = a + (next() - 0.5) * 5,
+      z = b + (next() - 0.5) * 5
+    if (inWater({ x, z })) return
+    const y = ground(mode, z),
+      h = 4.5 + next() * 2.5
+    backdrop.add(pole, 0x704936, x, y + h * 0.32, z, 0.5, h * 0.66, 0.5)
+    for (let j = 0; j < 3; j++)
+      backdrop.add(
+        leaf,
+        pick([0x3c9574, 0x74b86c, 0x56a28a]),
+        x + (next() - 0.5) * 2.4,
+        y + h + next() - 0.6,
+        z + (next() - 0.5) * 2.4,
+        2 + next(),
+        1.6 + next(),
+        2 + next(),
+      )
+  })
+  for (let ring = 0; ring < 3; ring++)
+    outside(62 + ring * 83, 27, (a, b, yaw) => {
+      const x = a + (next() - 0.5) * 14,
+        z = b + (next() - 0.5) * 24
+      const w = 13 + next() * 13,
+        h = 16 + next() * 29 + ring * 17
+      if ([-22, 0, 22].some((d) => inWater({ x: x + d, z }) || inWater({ x, z: z + d }))) return
+      const y = ground(mode, z)
+      backdrop.box(pick([0xb6cbd3, 0xbfd7dd, 0xffebcc, 0xe4e5df]), x, y + h / 2, z, w, h, 18, yaw)
+      for (let j = 3; j < h - 2; j += 3.8) backdrop.box(0x6793ac, x, y + j, z, w - 2, 1.75, 18.3, yaw)
+      backdrop.box(0xd8e2df, x, y + h + 1.1, z, w * 0.5, 2.2, 10, yaw)
+    })
+  // 길은 중심선과 폭에서 계산하며 보도 포장은 길이 방향으로 반복한다.
   const pavingCanvas = document.createElement('canvas')
   pavingCanvas.width = pavingCanvas.height = 512
   const ctx = pavingCanvas.getContext('2d')!
@@ -243,7 +218,7 @@ export function landscape(scene: T.Scene, tiles: Tile[], mode: Terrain) {
   ctx.fillRect(0, 0, 512, 512)
   for (let j = 0; j < 16; j++)
     for (let i = -1; i < 8; i++) {
-      ctx.fillStyle = ['#e7c7a4', '#eed5b5', '#e4c3a1', '#f1d7b6', '#e9cba7'][Math.floor(rnd() * 5)]
+      ctx.fillStyle = ['#e7c7a4', '#eed5b5', '#e4c3a1', '#f1d7b6', '#e9cba7'][Math.floor(next() * 5)]
       ctx.fillRect(i * 64 + 32 * (j % 2), j * 32, 62, 30)
     }
   const paving = new T.CanvasTexture(pavingCanvas)
@@ -251,32 +226,29 @@ export function landscape(scene: T.Scene, tiles: Tile[], mode: Terrain) {
   paving.wrapS = paving.wrapT = T.RepeatWrapping
   paving.anisotropy = 4
   const mat = new T.MeshLambertMaterial({ map: paving, side: T.DoubleSide })
-  for (const { line, width } of roads)
+  const trails: T.BufferGeometry[] = []
+  for (const { id, line, width } of streets)
     for (let i = 1; i < line.length; i++) {
       const [x, z] = line[i - 1],
         [u, v] = line[i]
-      if (Math.min(x, u) > 85 || Math.max(x, u) < -85 || Math.min(z, v) > 78 || Math.max(z, v) < -58) continue
       const length = Math.hypot(u - x, v - z),
         a = -Math.atan2(v - z, u - x)
       const trail = width <= 3.1,
         w = trail ? width * 1.35 : width
-      const y = trail ? 0.035 + i * 0.002 : 0.018
+      // 겹치는 포장이 같은 높이에서 깜빡이지 않게 조금씩 띄운다.
+      const y = trail ? 0.035 + (i % 6) * 0.002 + (id % 5) * 0.0004 : 0.018 + (id % 7) * 0.0012
       const cx = (x + u) / 2,
         cz = (z + v) / 2
       if (trail) {
         const geo = new T.PlaneGeometry(length + 0.45, w).rotateX(-Math.PI / 2)
         const uv = geo.getAttribute('uv')
         for (let j = 0; j < uv.count; j++) uv.setXY(j, (uv.getX(j) * length) / 4, (uv.getY(j) * w) / 4)
-        geo.rotateY(a).translate(cx, y, cz)
-        const path = new T.Mesh(drape(geo, mode), mat)
-        path.receiveShadow = true
-        scene.add(path)
+        trails.push(geo.rotateY(a).translate(cx, y, cz))
       } else {
-        box(pavement, 0x758495, cx, y - 0.025, cz, length, 0.05, w, a)
+        pavement.box(0x758495, cx, y - 0.025, cz, length, 0.05, w, a)
         if (w > 7)
           for (let k = 0; k < length; k += 5)
-            box(
-              pavement,
+            pavement.box(
               0xfff6d3,
               x + ((u - x) * k) / length,
               y + 0.004,
@@ -288,8 +260,7 @@ export function landscape(scene: T.Scene, tiles: Tile[], mode: Terrain) {
             )
       }
       for (const side of [-1, 1])
-        box(
-          pavement,
+        pavement.box(
           0xd9ceb9,
           cx + (side * Math.sin(a) * w) / 2,
           0.018,
@@ -300,115 +271,27 @@ export function landscape(scene: T.Scene, tiles: Tile[], mode: Terrain) {
           a,
         )
     }
+  const paths = new T.Mesh(drape(mergeGeometries(trails), mode), mat)
+  paths.receiveShadow = true
+  scene.add(paths)
+  for (const geo of trails) geo.dispose()
+  buildBridge(pavement)
+  buildTower(scene, mode, facade, paving)
+  facade.finish(scene, false)
   if (mode === 'grade') {
-    for (let z = trialSpawn.z; z <= gradeEnd + 2; z += 2) {
-      for (const side of [-1, 1])
-        box(pavement, 0xffbb37, trialSpawn.x + side * 0.9, 0.078, z, 0.14, 0.02, 0.78)
-    }
-    for (const z of [gradeStart, gradeEnd]) box(pavement, 0xfff4be, trialSpawn.x, 0.078, z, 1.8, 0.02, 0.14)
+    for (let z = trialSpawn.z; z <= gradeEnd + 2; z += 2)
+      for (const side of [-1, 1]) pavement.box(0xffbb37, trialSpawn.x + side * 0.9, 0.078, z, 0.14, 0.02, 0.78)
+    for (const z of [gradeStart, gradeEnd]) pavement.box(0xfff4be, trialSpawn.x, 0.078, z, 1.8, 0.02, 0.14)
   }
   pavement.finish(scene, false, mode)
-  const iron = 0x243f4b
-  for (const [x, z] of benches) {
-    for (const side of [-1, 1]) {
-      box(staticPark, iron, x + side, 0.32, z, 0.085, 0.62, 0.52)
-      box(staticPark, iron, x + side, 0.63, z + 0.25, 0.07, 0.84, 0.07)
-    }
-    for (let k = 0; k < 4; k++)
-      box(staticPark, 0xad6544, x, 0.54, z - 0.26 + k * 0.15, 2.6, 0.09, 0.13, 0.084)
-    for (let k = 0; k < 3; k++)
-      box(staticPark, 0xbe744d, x, 0.74 + k * 0.15, z + 0.25, 2.6, 0.12, 0.08, 0.084)
-  }
-  for (const [x, z] of lamps) {
-    staticPark.add(pole, iron, x, 1.75, z, 0.13, 3.5, 0.13)
-    staticPark.add(pole, iron, x, 0.24, z, 0.33, 0.48, 0.33)
-    staticPark.add(pole, 0xfff4c9, x, 3.53, z, 0.48, 0.52, 0.48)
-    staticPark.add(pole, iron, x, 3.86, z, 0.66, 0.16, 0.66)
-    staticPark.add(pole, iron, x, 4, z, 0.1, 0.26, 0.1)
-  }
-  for (let i = -85; i < 85; i += 2.5) {
-    const y = shore(i) + 0.45,
-      end = shore(i + 2.5) + 0.45
-    box(staticPark, iron, i, 0.5, y, 0.09, 1, 0.09)
-    for (const h of [0.42, 0.96])
-      box(
-        staticPark,
-        h === 0.96 ? 0x83503a : iron,
-        i + 1.25,
-        h,
-        (y + end) / 2,
-        Math.hypot(2.5, end - y) + 0.04,
-        0.077,
-        0.08,
-        -Math.atan2(end - y, 2.5),
-      )
-  }
-
-  const planted = [...trees]
-  for (let i = -85; i < 85; i += 7) planted.push([i, 57 + rnd() * 6])
-  for (const x of [-58, 58]) for (let z = -23; z < 55; z += 7) planted.push([x, z])
-  planted.forEach(([x, z], i) => {
-    const pink = i % 4 === 1 || i % 7 === 2
-    const height = 4.5 + rnd() * 2
-    staticPark.add(pole, 0x704936, x, height * 0.32, z, 0.53, height * 0.66, 0.53)
-    for (let j = 0; j < 7; j++) {
-      const a = j * 2.4
-      const u = Math.sin(a),
-        v = Math.cos(a)
-      staticPark.add(
-        pole,
-        0x754936,
-        x + u * 0.55,
-        height * 0.56,
-        z + v * 0.55,
-        0.23,
-        2.35,
-        0.21,
-        a - Math.PI / 2,
-        -0.62,
-      )
-      for (let k = 0; k < 3; k++) {
-        const r = 1.05 + rnd() * 0.85
-        const c = pink
-          ? pick([0xf08ba7, 0xffc0cb, 0xff9fb2, 0xffd3d5])
-          : pick([0x61a744, 0x7bbb4d, 0x33875a, 0x9acd53, 0x5aa95d])
-        staticPark.add(
-          leaf,
-          c,
-          x + u * (k === 2 ? 0.4 : 1.65) + rnd() - 0.5,
-          height + (k === 2 ? 1 : 0) + rnd() - 0.6,
-          z + v * 1.56 + rnd() - 0.5,
-          r,
-          r * 0.79,
-          r,
-          a,
-        )
-      }
-    }
-    if (z < -3)
-      for (let j = 0; j < 50; j++) {
-        const u = x + (rnd() - 0.5) * 3,
-          v = z + (rnd() - 0.5) * 2
-        details.add(leaf, pick([0x428349, 0x6ba845, 0x96bd43]), u, 0.1, v, 0.22, 0.18 + rnd() * 0.2, 0.2)
-        details.add(leaf, pick([0xffc657, 0xfff6d6, 0xff83ab]), u, 0.35, v, 0.073, 0.05, 0.073)
-      }
-  })
-  for (let j = 0; j < 1900; j++) {
-    const x = rnd() * 102 - 51,
-      z = shore(x) + 1 + rnd() * 1.5
-    details.add(leaf, pick([0x86b846, 0x4a9958, 0x63b064]), x, 0.13, z, 0.28, 0.13 + rnd() * 0.38, 0.22)
-    if (j % 3 === 0) details.add(leaf, 0xffcf64, x, 0.45, z, 0.06, 0.06, 0.06)
-  }
-  for (let j = 0; j < 560; j++) {
-    const x = rnd() * 50 - 45,
-      z = -14 + rnd() * 20 - 10
-    details.add(leaf, pick([0xff92a8, 0xffd3cd, 0xffe8de]), x, 0.061, z, 0.038, 0.006, 0.023, rnd() * 6)
-  }
-  staticPark.finish(scene, true)
   backdrop.finish(scene, false)
-  details.finish(scene, false)
-  for (const g of [pole, leaf, cube, round]) g.dispose()
-  return (time: number) => {
+  return (time: number, { x, z }: Point) => {
     water.position.x = Math.sin(time * 0.63) * 0.48
+    // 하늘과 그림자는 걷는 사람을 따라간다. 그림자는 10m씩 옮겨 가장자리 떨림을 줄인다.
+    sky.position.set(x, 0, z)
+    const sx = Math.round(x / 10) * 10,
+      sz = Math.round(z / 10) * 10
+    sun.target.position.set(sx, 0, sz)
+    sun.position.set(sx - 42, 76, sz - 36)
   }
 }

@@ -10,7 +10,7 @@
 - [04 · 물리와 충돌체](04_PHYSICS.md) · [P3 실험](../version0_pilot/currentDevLevel/phases/P3.md)
 - [05 · 가상 월드와 재생성](05_WORLD.md) · [P4 실험](../version0_pilot/currentDevLevel/phases/P4.md)
 - [06 · 조명과 재질, 수면과 환경음](06_ENVIRONMENT.md) · [P5 실험](../version0_pilot/currentDevLevel/phases/P5.md)
-- [07 · 실측 좌표로 넘어가기](07_GIS.md) · [파일럿 지도와 축척](../version0_pilot/MAP.md) · V1 M2 예정 경로 `version1/currentDevLevel/phases/M2.md`
+- [07 · 실측 좌표로 넘어가기](07_GIS.md) · [파일럿 지도와 축척](../version0_pilot/MAP.md) · [V1 M1 지도 작업](../version1/currentDevLevel/ROADMAP.md#남은-작업)
 - [08 · 모델과 애니메이션](08_ANIMATION.md) · [L12 누리와 피벗](08_ANIMATION.md#l12) · [L12.5 외부 캐릭터 교체](08_ANIMATION.md#l125) · [L13 모션 전환](08_ANIMATION.md#l13) · [P6 실험](../version0_pilot/currentDevLevel/phases/P6.md)
 - [09 · 퀘스트와 저장의 경계](09_GAME_SYSTEM.md) · [P7 실험](../version0_pilot/currentDevLevel/phases/P7.md)
 - [10 · 렌더링 병목 찾기](10_OPTIMIZATION.md) · [P8 실험](../version0_pilot/currentDevLevel/phases/P8.md)

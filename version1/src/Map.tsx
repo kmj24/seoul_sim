@@ -1,21 +1,25 @@
-import { memo } from 'react'
-import { bank, hostPoint, roads, trees, trialSpawn, type Pair, type Tile } from './world/site'
+import { memo, useLayoutEffect, useRef, useState } from 'react'
+import { buildings, hostPoints, streets, tower, towerRing, trees, trialSpawn, type Pair } from './world/site'
+import { rings } from './world/lake'
+import { bottom, cell, left, right, top } from './world/zones'
 import { connections } from './world/connections'
 import { gradeEnd } from './world/terrain'
-import { overlook } from './game/lookout'
-import { course } from './game/course'
+import { spotIds, spots } from './game/lookout'
+import { course, detour, lap } from './game/course'
+import { hostIds, hosts } from './game/host'
+import { looking } from './game/quest'
+import { frame, place, whole, type View } from './game/place'
 import type { Stats } from './game/session'
 
 const path = (points: Pair[]) => 'M' + points.map((p) => p.join(',')).join('L')
-const Cartography = memo(function Cartography({ tiles, large }: { tiles: Tile[]; large: boolean }) {
+const Cartography = memo(function Cartography() {
   return (
     <>
-      <rect x="-140" y="-140" width="280" height="280" fill="#eee8d5" />
-      <path d="M-140,-140H140V-8L-140,57Z" fill="#a9d28f" />
-      <path d={path([...bank, [200, -140], [-140, -140]]) + 'Z'} fill="#55b8d7" />
-      {roads.map((r, i) => (
+      <rect x={left - 60} y={top - 60} width={right - left + 120} height={bottom - top + 120} fill="#d5dfbd" />
+      <path d={rings.map((r) => path(r) + 'Z').join('')} fill="#55b8d7" fillRule="evenodd" />
+      {streets.map((r) => (
         <path
-          key={i}
+          key={r.id}
           d={path(r.line)}
           fill="none"
           stroke={r.width > 4 ? '#fdf5df' : '#fff9de'}
@@ -25,116 +29,99 @@ const Cartography = memo(function Cartography({ tiles, large }: { tiles: Tile[];
       {trees.map(([x, z], i) => (
         <circle key={i} cx={x} cy={z} r={1.7} fill="#64a576" />
       ))}
-      {tiles.flatMap((t) =>
-        t.buildings.map((b) => (
-          <path key={t.id + b.osm} d={path(b.ring) + 'Z'} stroke="#aaa990" strokeWidth=".35" fill="#c7c6b7" />
-        )),
-      )}
-      {large && (
-        <>
-          <path
-            d="M-50 0H50 M0 -50V50"
-            stroke="#294750"
-            strokeOpacity=".5"
-            strokeWidth=".35"
-            strokeDasharray="1.3 1.3"
-          />
-          <text y="-39">석촌호수 동호</text>
-          <text x="12" y="-14">
-            호수 산책로
-          </text>
-          <text x="-16" y="20">
-            석촌호수로
-          </text>
-        </>
-      )}
+      {buildings.map((b) => (
+        <path key={b.osm} d={path(b.ring) + 'Z'} stroke="#aaa990" strokeWidth=".35" fill="#c7c6b7" />
+      ))}
+      <path d={path(towerRing) + 'Z'} fill="#7ba6bf" stroke="#2f5d78" strokeWidth="1" />
     </>
   )
 })
 
-export function MapPanel({
-  stats,
-  large = false,
-  tiles,
-  trial,
-}: {
-  trial?: boolean
-  stats: Stats
-  large?: boolean
-  tiles: Tile[]
-}) {
+const grid =
+  Array.from({ length: (right - left) / cell - 1 }, (_, i) => `M${left + (i + 1) * cell} ${top}V${bottom}`).join('') +
+  Array.from({ length: (bottom - top) / cell - 1 }, (_, i) => `M${left} ${top + (i + 1) * cell}H${right}`).join('')
+
+const ink = { south: '#087664', loop: '#7048b6', tower: '#b0452c' }
+// s는 표식의 배율이다. 미니맵은 1m를 1로 그리고 큰 지도는 화면 픽셀에 맞춘다.
+function Marks({ stats, trial, s, view }: { stats: Stats; trial?: boolean; s: number; view?: View }) {
   const { x, z, yaw } = stats
-  const seen = stats.visited && stats.quest.phase !== 'view'
-  const span = large ? 108 : 72
+  const { track, next } = stats
+  const points = track.stops.map((c) => c.point)
+  const goal = points.at(-1)
+  const target = points[next]
+  const color = ink[track.id]
+  const way = detour(next, stats, track)
+  const dashed = { strokeWidth: 1.1 * s, strokeDasharray: `${2 * s} ${s}` }
   return (
-    <svg
-      role="img"
-      aria-label="석촌호수 산책 구역과 내 위치"
-      viewBox={large ? '-54 -54 108 108' : `${x - span / 2} ${z - span / 2} ${span} ${span}`}
-    >
-      <Cartography tiles={tiles} large={large} />
-      <rect
-        x="-50"
-        y="-50"
-        width="100"
-        height="100"
-        fill="none"
-        stroke="#2a4751"
-        strokeWidth=".55"
-        strokeDasharray="1.4 1"
-      />
+    <>
       {trial && (
         <path
           d={'M' + trialSpawn.x + ' ' + trialSpawn.z + ' V' + gradeEnd}
           stroke="#d38416"
-          strokeWidth="1.4"
-          strokeDasharray="2 1"
+          strokeWidth={1.4 * s}
+          strokeDasharray={`${2 * s} ${s}`}
         />
       )}
-      {!trial && course.length > 0 && (large || stats.next >= 0) && (
+      {!trial && view && next < 0 && (
         <g fill="none" strokeLinejoin="round">
-          <path d={path(course.map((c) => c.point))} stroke="#fff" strokeWidth="1.85" />
-          <path
-            d={path(course.map((c) => c.point))}
-            stroke="#087664"
-            strokeWidth="1.1"
-            strokeDasharray={stats.next < 0 ? '2 1' : undefined}
-          />
-          {course[stats.next] && (
+          <path d={path(lap)} stroke={ink.loop} {...dashed} />
+          {course.length > 0 && (
+            <>
+              <path d={path(course.map((c) => c.point))} stroke="#fff" strokeWidth={1.85 * s} />
+              <path d={path(course.map((c) => c.point))} stroke={ink.south} {...dashed} />
+            </>
+          )}
+        </g>
+      )}
+      {!trial && goal && next >= 0 && (
+        <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+          {way && (
+            <path className="way" d={path(way.points)} stroke={color} strokeWidth={1.3 * s} strokeDasharray={`0 ${2.4 * s}`} />
+          )}
+          {/* 지나온 길은 흐리게, 남은 길은 진하게 그려 방향을 알린다. */}
+          <path d={path(points)} stroke="#fff" strokeWidth={1.85 * s} />
+          <path d={path(points)} stroke={color} strokeWidth={1.1 * s} opacity=".3" />
+          {target && (
+            <path className="left" d={path(points.slice(Math.max(0, next - 1)))} stroke={color} strokeWidth={1.1 * s} />
+          )}
+          {target && (
             <circle
-              cx={course[stats.next].point[0]}
-              cy={course[stats.next].point[1]}
-              r="2.1"
+              className="next"
+              cx={target[0]}
+              cy={target[1]}
+              r={2.1 * s}
               fill="#00cda4"
               stroke="#104646"
-              strokeWidth=".6"
+              strokeWidth={0.6 * s}
             />
           )}
           <circle
-            cx={course[course.length - 1].point[0]}
-            cy={course[course.length - 1].point[1]}
-            r="1.8"
+            cx={goal[0]}
+            cy={goal[1]}
+            r={1.8 * s}
             fill="#104646"
             stroke="white"
-            strokeWidth=".6"
+            strokeWidth={0.6 * s}
           />
         </g>
       )}
-      {large &&
-        connections.map(({ point: [u, v], street, s, t }) => (
+      {view === 'near' &&
+        connections.map(({ point: [u, v], street, s: a, t: b }) => (
           <circle
-            key={s.road + '-' + t.road}
+            key={a.road + '-' + b.road}
             cx={u}
             cy={v}
-            r="1.85"
+            r={1.85 * s}
             fill={street ? '#bf531d' : '#047765'}
             stroke="white"
-            strokeWidth=".65"
+            strokeWidth={0.65 * s}
           />
         ))}
-      {!trial && (
-        <g transform={'translate(' + overlook.x + ' ' + overlook.z + ')'}>
-          <title>{seen ? '롯데월드타워 감상 완료' : '롯데월드타워 전망 지점'}</title>
+      {!trial && spotIds.map((id) => {
+        const seen = stats.visited.includes(id) && !looking(stats.journal, id)
+        return (
+        <g key={id} transform={`translate(${spots[id].x} ${spots[id].z}) scale(${s})`}>
+          <title>{spots[id].name + (seen ? ' 감상 완료' : ' 전망 지점')}</title>
           <path
             d="M0 -3.7 3.2 0 0 3.7 -3.2 0Z"
             fill={seen ? '#116553' : '#ffc34f'}
@@ -147,26 +134,120 @@ export function MapPanel({
             <circle r=".9" fill="#694719" />
           )}
         </g>
-      )}
-      {!trial && (large || Math.hypot(x - hostPoint.x, z - hostPoint.z) > 7) && (
-        <g transform={`translate(${hostPoint.x} ${hostPoint.z})`}>
-          <title>산책 안내원 다온</title>
+        )
+      })}
+      {hostIds.map((id) => {
+        const at = hostPoints[id]
+        if (trial || (!view && Math.hypot(x - at.x, z - at.z) <= 7)) return null
+        return (
+        <g key={id} transform={`translate(${at.x} ${at.z}) scale(${s})`}>
+          <title>산책 안내원 {hosts[id].name}</title>
           <path d="M0 0 -4 -7" stroke="#144947" strokeWidth=".7" />
           <circle cx="-4" cy="-7" r="3.2" fill="#144947" stroke="#fff" strokeWidth=".5" />
           {[-1.4, 0, 1.4].map((offset) => (
             <circle key={offset} cx={offset - 4} cy="-7" r=".45" fill="#ffde82" />
           ))}
         </g>
-      )}
-      <g transform={`translate(${x} ${z}) rotate(${-yaw}) scale(${large ? 0.73 : 1})`}>
-        <circle r="7" fill="#007fff" opacity=".22" />
+        )
+      })}
+      <g className="me" transform={`translate(${x} ${z}) rotate(${-yaw}) scale(${s})`}>
+        <circle r={view ? 5.6 : 7} fill="#007fff" opacity=".22" />
         <path
-          d="M0 -5.2L4 4L0 2.6L-4 4Z"
+          d={view ? 'M0 -4.2L3.2 3.2L0 2.1L-3.2 3.2Z' : 'M0 -5.2L4 4L0 2.6L-4 4Z'}
           fill="#1267f1"
           stroke="white"
           strokeLinejoin="round"
           strokeWidth=".9"
         />
+      </g>
+    </>
+  )
+}
+
+export function MiniMap({ stats, trial }: { stats: Stats; trial?: boolean }) {
+  const span = 72
+  return (
+    <svg
+      role="img"
+      aria-label={`주변 지도, 현재 위치 ${place(stats)}`}
+      viewBox={`${stats.x - span / 2} ${stats.z - span / 2} ${span} ${span}`}
+    >
+      <Cartography />
+      <path
+        d={`M${left} ${top}H${right}V${bottom}H${left}Z`}
+        fill="none"
+        stroke="#2a4751"
+        strokeWidth=".55"
+        strokeDasharray="1.4 1"
+      />
+      <Marks stats={stats} trial={trial} s={1} />
+    </svg>
+  )
+}
+
+export function BigMap({ stats, trial, view }: { stats: Stats; trial?: boolean; view: View }) {
+  const svg = useRef<SVGSVGElement>(null)
+  const [pixels, setPixels] = useState(400)
+  // 화면이 작아도 글자와 표식의 크기는 유지한다.
+  useLayoutEffect(() => {
+    const measure = () => setPixels(svg.current?.clientWidth || 400)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(svg.current!)
+    return () => observer.disconnect()
+  }, [])
+  const { x, z, width, height } = frame(view, stats)
+  const u = width / pixels
+  const bar = view === 'whole' ? 100 : 20
+  const at = (px: number, py: number) => `translate(${x + px * u} ${z + py * u}) scale(${u})`
+  const tall = height / u
+  return (
+    <svg
+      ref={svg}
+      role="img"
+      aria-label={`${view === 'whole' ? '전체' : '주변'} 지도, 현재 위치 ${place(stats)}`}
+      viewBox={`${x} ${z} ${width} ${height}`}
+      style={{ aspectRatio: `${whole.width} / ${whole.height}` }}
+    >
+      <Cartography />
+      <path d={grid} fill="none" stroke="#294750" strokeOpacity=".16" strokeWidth={u} />
+      <path
+        d={`M${left} ${top}H${right}V${bottom}H${left}Z`}
+        fill="none"
+        stroke="#2a4751"
+        strokeWidth={1.4 * u}
+        strokeDasharray={`${5 * u} ${3 * u}`}
+      />
+      <g fontSize={12 * u} strokeWidth={3 * u}>
+        <text x={120} y={-140}>
+          석촌호수 동호
+        </text>
+        <text x={tower[0]} y={tower[1] + 32 + 14 * u}>
+          롯데월드타워
+        </text>
+      </g>
+      <Marks stats={stats} trial={trial} s={2.2 * u} view={view} />
+      <g transform={at(pixels - 24, 24)}>
+        <title>실제 북쪽</title>
+        <circle r="17" fill="#fffffff0" />
+        {/* 지도의 위쪽은 실제 북쪽에서 0.55라디안 돌아가 있다. */}
+        <path
+          transform={`rotate(${(0.55 * 180) / Math.PI})`}
+          d="M0 -13L4.6 6L0 3L-4.6 6Z"
+          fill="#c8442c"
+          stroke="#fff"
+          strokeWidth=".6"
+        />
+        <text fontSize="11" strokeWidth="3" y="29">
+          북
+        </text>
+      </g>
+      <g transform={at(12, tall - 12)} className="scale">
+        <path d={`M0 -5V0H${bar / u}V-5`} fill="none" stroke="#fff" strokeWidth="5" />
+        <path d={`M0 -5V0H${bar / u}V-5`} fill="none" stroke="#162f49" strokeWidth="2" />
+        <text fontSize="11" strokeWidth="3" x={bar / u / 2} y="-8">
+          {bar} m
+        </text>
       </g>
     </svg>
   )

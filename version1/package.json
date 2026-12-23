@@ -29,6 +29,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 4174 --strictPort",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test",
-    "world": "python3 tools/world/split.py"
+    "world": "python3 tools/world/split.py",
+    "world:east": "python3 tools/world/east.py"
   }
 }

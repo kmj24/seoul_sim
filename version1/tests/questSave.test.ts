@@ -2,8 +2,8 @@ import { IDBFactory, IDBObjectStore, IDBTransaction } from 'fake-indexeddb'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { course } from '../src/game/course'
 import { Lookout, overlook, towerYaw } from '../src/game/lookout'
-import { accept, cancel, newQuest, observed, stepQuest, viewIndex, type Quest } from '../src/game/quest'
-import { database, openSave, restore, restoreQuest } from '../src/game/save'
+import { accept as take, cancel, emptyJournal, observed, stepQuest, viewIndex, type Journal } from '../src/game/quest'
+import { database, openSave, restore, restoreJournal } from '../src/game/save'
 import { spawn, trialSpawn } from '../src/world/site'
 
 beforeEach(() => vi.stubGlobal('indexedDB', new IDBFactory()))
@@ -12,19 +12,20 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const view = accept(newQuest, overlook)
-const walk = observed(view)
-const done: Quest = { phase: 'complete' }
+const accept = (j: Journal, p: { x: number; z: number }) => take(j, 'lake-tower', p)
+const view = accept(emptyJournal, overlook)
+const walk = observed(view, 'lake')
+const done: Journal = { done: ['lake-tower'], active: null }
 const at = { x: overlook.x, z: overlook.z, yaw: towerYaw(overlook) }
 
-async function roundTrip(q: Quest) {
+async function roundTrip(q: Journal) {
   const writer = await openSave([])
   await writer.save(at, q)
   writer.close()
   const reader = await openSave([])
   expect(reader.available).toBe(true)
   expect(reader.point).toEqual(at)
-  expect(reader.quest).toEqual(q)
+  expect(reader.journal).toEqual(q)
   reader.close()
 }
 
@@ -40,7 +41,7 @@ it('기존 위치 전용 DB를 그대로 열고 같은 자리에서 수락·감�
   })
   const old = await openSave([])
   expect(old.point).toEqual(at)
-  expect(old.quest).toEqual(newQuest)
+  expect(old.journal).toEqual(emptyJournal)
   old.close()
   await roundTrip(view)
   await roundTrip(walk)
@@ -51,7 +52,7 @@ it('기존 위치 전용 DB를 그대로 열고 같은 자리에서 수락·감�
 })
 
 it('각 표식을 저장하고 마지막 도장은 재접속과 출발점 복귀 후에도 유지한다', async () => {
-  let q = accept(newQuest, spawn)
+  let q = accept(emptyJournal, spawn)
   for (const [
     i,
     {
@@ -59,14 +60,14 @@ it('각 표식을 저장하고 마지막 도장은 재접속과 출발점 복귀
     },
   ] of course.entries()) {
     q = stepQuest(q, { x, z }, true)
-    if (i === viewIndex) q = observed(q)
+    if (i === viewIndex) q = observed(q, 'lake')
     const writer = await openSave([])
     await writer.save({ x, z, yaw: 12 }, q)
     writer.close()
     const reader = await openSave([])
-    expect(reader.quest).toEqual(q)
+    expect(reader.journal).toEqual(q)
     expect(reader.point).toEqual({ x, z, yaw: 12 })
-    q = reader.quest
+    q = reader.journal
     reader.close()
   }
   expect(q).toEqual(done)
@@ -75,8 +76,8 @@ it('각 표식을 저장하고 마지막 도장은 재접속과 출발점 복귀
   saved.close()
   const loaded = await openSave([])
   expect(loaded.point).toEqual(spawn)
-  expect(loaded.quest).toEqual(done)
-  expect(accept(loaded.quest, spawn)).toBe(loaded.quest)
+  expect(loaded.journal).toEqual(done)
+  expect(accept(loaded.journal, spawn)).toBe(loaded.journal)
   loaded.close()
 })
 
@@ -98,42 +99,42 @@ it('코스 변경과 잘못된 진행 번호는 위치와 별개로 검사한다
   ]
   for (const patch of invalid) {
     const record = { ...saved, quest: { ...saved.quest, ...patch } }
-    expect(restoreQuest(record)).toEqual(newQuest)
+    expect(restoreJournal(record)).toEqual(emptyJournal)
     expect(restore(record, [])).toEqual(at)
   }
-  expect(restoreQuest({ ...saved, version: 2 })).toEqual(newQuest)
-  expect(restoreQuest(saved, 'grade')).toEqual(newQuest)
-  expect(restoreQuest({ ...saved, x: NaN })).toEqual(walk)
-  expect(restoreQuest({ ...saved, quest: { ...saved.quest, phase: 'complete', route: 'old' } })).toEqual(done)
+  expect(restoreJournal({ ...saved, version: 2 })).toEqual(emptyJournal)
+  expect(restoreJournal(saved, [], 'grade')).toEqual(emptyJournal)
+  expect(restoreJournal({ ...saved, x: NaN })).toEqual(walk)
+  expect(restoreJournal({ ...saved, quest: { ...saved.quest, phase: 'complete', route: 'old' } })).toEqual(done)
 })
 
 it('경사 시험은 평지의 진행을 읽거나 덮어쓰지 않는다', async () => {
   await roundTrip(walk)
   const trial = await openSave([], 'grade')
-  expect(trial.quest).toEqual(newQuest)
+  expect(trial.journal).toEqual(emptyJournal)
   await trial.save(trialSpawn, done)
   trial.close()
   const grade = await openSave([], 'grade')
-  expect(grade.quest).toEqual(newQuest)
+  expect(grade.journal).toEqual(emptyJournal)
   grade.close()
   const flat = await openSave([])
-  expect(flat.quest).toEqual(walk)
+  expect(flat.journal).toEqual(walk)
   flat.close()
 })
 
 it('빠른 수락과 취소는 마지막 상태로 남고 오래 열린 탭도 도장을 지우지 않는다', async () => {
   const a = await openSave([])
   const b = await openSave([])
-  await Promise.all([a.save(at, view), a.save(at, walk), a.save(at, newQuest)])
+  await Promise.all([a.save(at, view), a.save(at, walk), a.save(at, emptyJournal)])
   const c = await openSave([])
-  expect(c.quest).toEqual(newQuest)
+  expect(c.journal).toEqual(emptyJournal)
   c.close()
   await a.save(at, done)
   await b.save(spawn, view)
   a.close()
   b.close()
   const last = await openSave([])
-  expect(last.quest).toEqual(done)
+  expect(last.journal).toEqual(done)
   last.close()
 })
 
@@ -151,12 +152,12 @@ it('쓰기 중단 시 최신 의뢰를 메모리에 남기고 재시도 성공 �
   save.close()
   const retry = await openSave([])
   expect(retry.available).toBe(false)
-  expect(retry.quest).toEqual(walk)
-  await retry.save(retry.point, retry.quest)
+  expect(retry.journal).toEqual(walk)
+  await retry.save(retry.point, retry.journal)
   retry.close()
   const next = await openSave([])
   expect(next.available).toBe(true)
-  expect(next.quest).toEqual(walk)
+  expect(next.journal).toEqual(walk)
   next.close()
 })
 
@@ -190,15 +191,15 @@ it('도장 키가 없던 완료 기록을 옮겨, 이후 오래된 탭이 덮어
     }
   })
   const moved = await openSave([])
-  expect(moved.quest).toEqual(done)
+  expect(moved.journal).toEqual(done)
   moved.close()
   await stale.save(spawn, view)
   stale.close()
   const last = await openSave([])
-  expect(last.quest).toEqual(done)
+  expect(last.journal).toEqual(done)
   expect(last.point).toEqual(spawn)
   last.close()
   const grade = await openSave([], 'grade')
-  expect(grade.quest).toEqual(newQuest)
+  expect(grade.journal).toEqual(emptyJournal)
   grade.close()
 })

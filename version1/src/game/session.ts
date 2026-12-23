@@ -6,16 +6,18 @@ import { WalkControls } from '../systems/movement/controls'
 import { bindOrbitInput } from '../systems/movement/orbitInput'
 import { slots } from '../systems/animation/profile'
 import { landscape } from '../world/landscape'
-import { blocks, loadSite, ParkWalker, spawn, startPoint } from '../world/site'
+import { Area } from '../world/area'
+import { distantTrees, dress } from '../world/dressing'
+import { fixedSolids, outerGap, ParkWalker, spawn, startPoint, type HostId } from '../world/site'
 import { ground, type Terrain } from '../world/terrain'
 import { locate } from '../world/zones'
-import { loadAvatar } from './avatar'
-import { advanceCourse, course } from './course'
+import { loadAvatar, showAvatar } from './avatar'
+import { advanceCourse, makeLap, south, type Turn } from './course'
 import { createMarker } from './marker'
-import { Lookout, towerYaw, type Prompt } from './lookout'
+import { Lookout, spotIds, spots, towerYaw, type Prompt, type SpotId } from './lookout'
 import { createLookout, frameTower } from './lookoutView'
-import { accept, active, cancel, newQuest, observed, stepQuest, viewIndex, type Quest } from './quest'
-import { HostRange } from './host'
+import { accept, cancel, current, emptyJournal, looked, looking, observed, stepQuest } from './quest'
+import { hostIds, HostRange } from './host'
 import { createHost } from './hostView'
 import { WalkAlbum, captureFrame } from './album'
 import { openSave } from './save'
@@ -24,17 +26,25 @@ import { WalkSound } from './sound'
 export const initial = {
   ...spawn,
   prompt: 'away' as Prompt,
-  visited: false,
-  canTalk: false,
+  // 지금 서 있거나 마지막으로 들른 전망 지점
+  spot: 'lake' as SpotId,
+  visited: [] as SpotId[],
+  // 지금 말을 걸 수 있는 안내원
+  host: null as HostId | null,
+  track: south,
   next: -1,
-  quest: newQuest as Quest,
+  journal: emptyJournal,
   motion: '대기',
   meters: 0,
   edge: false,
+  held: false,
   saved: '불러오는 중',
-  tile: 1,
+  tile: '1-1',
 }
 export type Stats = typeof initial
+
+// 가장 높이 올려다볼 수 있는 각도
+const lookUp = -58
 
 // 장면이 공유한 자원은 한 번만 반환한다. 누리의 스킨과 믹서는 별도로 정리한다.
 function release(scene: T.Scene) {
@@ -65,34 +75,59 @@ export async function start(
     while (clean.length) clean.pop()!()
   }
   try {
-    const site = await loadSite(signal)
-    clean.push(site.dispose)
     await initPhysics()
     signal.throwIfAborted()
-    const solids = blocks(site.tiles, mode)
-    const save = await openSave(solids, mode)
+    const world = new ParkWalker(fixedSolids(mode), startPoint(mode), mode)
+    clean.push(() => world.dispose())
+    const scene = new T.Scene()
+    clean.push(() => release(scene))
+    const distant = distantTrees(scene, mode)
+    const area = new Area(world, (zone) => {
+      const undress = dress(scene, zone, mode)
+      const far = distant.get(zone)
+      if (far) far.visible = false
+      return () => {
+        undress()
+        if (far) far.visible = true
+      }
+    })
+    clean.push(() => area.dispose())
+    const save = await openSave(world.live, mode, (p) => area.load(p, signal))
     clean.push(save.close)
     signal.throwIfAborted()
+    world.start(save.point)
     const avatar = await loadAvatar(signal)
     clean.push(avatar.dispose)
     signal.throwIfAborted()
 
-    const world = new ParkWalker(solids, save.point, mode)
-    clean.push(() => world.dispose())
-    const scene = new T.Scene()
-    clean.push(() => release(scene))
     const marker = mode === 'flat' ? createMarker(scene) : null
-    const lookoutMarker = mode === 'flat' ? createLookout(scene) : null
-    const host = mode === 'flat' ? createHost(scene) : null
+    const hosts = mode === 'flat' ? hostIds.map((id) => ({ id, draw: createHost(scene, id) })) : []
     const range = new HostRange()
     const sound = new WalkSound()
     clean.push(() => sound.dispose())
-    let quest = save.quest
-    let lookout = new Lookout(quest.phase === 'walk')
+    let journal = save.journal
+    // 감상을 마치고 걷던 중이면 전망 안내를 다시 띄우지 않는다.
+    const lookouts = (mode === 'flat' ? spotIds : []).map((id) => ({
+      id,
+      state: new Lookout(looked(journal, id), spots[id]),
+      draw: createLookout(scene, spots[id]),
+    }))
+    let spot: SpotId = 'lake'
+    // 전망 지점은 서로 멀어 한 번에 한 곳만 가까이 있다.
+    function survey(): Prompt {
+      let prompt: Prompt = 'away'
+      for (const { id, state } of lookouts) {
+        const seen = state.update(world.foot, yaw, pitch, world.grounded, looking(journal, id))
+        if (seen !== 'away') [prompt, spot] = [seen, id]
+      }
+      return prompt
+    }
     const towerCamera = new T.PerspectiveCamera(40, 1, 0.06, 1700)
     let sceneMode: 'talk' | 'view' | null = null
-    let next = -1
-    const animate = landscape(scene, site.tiles, mode)
+    let partner: HostId | null = null
+    let track = south,
+      next = -1
+    const animate = landscape(scene, mode)
     scene.add(avatar.root)
     clean.push(() => scene.remove(avatar.root))
     const shadow = new T.Mesh(
@@ -113,20 +148,22 @@ export async function start(
       pitch = 5,
       zoom = 5.65,
       distance = zoom
+    // 시선 맞추기 전의 높이. 다시 걸으면 돌아가서 하늘만 보며 걷지 않게 한다.
+    let level: number | null = null
     let meters = 0,
       time = 0,
       lastReport = -Infinity,
       paused = false
     let status = save.available ? '자동 저장' : '임시 저장'
     let previous = save.point,
-      previousQuest = quest,
+      previousJournal = journal,
       revision = 0
     avatar.root.rotation.y = T.MathUtils.degToRad(yaw)
     world.onStep = (d, g) => {
-      next = advanceCourse(next, world.foot, g)
-      const progressed = stepQuest(quest, world.foot, g)
-      if (progressed !== quest) {
-        quest = progressed
+      next = advanceCourse(next, world.foot, g, track)
+      const progressed = stepQuest(journal, world.foot, g)
+      if (progressed !== journal) {
+        journal = progressed
         flush()
         lastReport = -Infinity
       }
@@ -139,13 +176,13 @@ export async function start(
       const point = { ...world.checkpoint, yaw }
       if (
         status !== '임시 저장' &&
-        previousQuest === quest &&
+        previousJournal === journal &&
         Math.hypot(point.x - previous.x, point.z - previous.z) < 0.01 &&
         Math.abs(point.yaw - previous.yaw) < 0.05
       )
         return
       previous = point
-      previousQuest = quest
+      previousJournal = journal
       const stamp = ++revision
       if (status !== '임시 저장') status = '저장 중'
       function settled(message: string) {
@@ -154,7 +191,7 @@ export async function start(
         lastReport = -Infinity
         if (paused && !document.hidden) draw(0, performance.now())
       }
-      save.save(point, quest).then(
+      save.save(point, journal).then(
         () => settled('저장 완료'),
         () => settled('임시 저장'),
       )
@@ -162,6 +199,7 @@ export async function start(
     function draw(seconds: number, now: number) {
       const dir = controls.vector(yaw)
       world.advance(seconds, dir)
+      area.follow(world.foot, seconds)
       time += seconds
       const foot = world.display()
       avatar.root.position.copy(foot)
@@ -170,45 +208,55 @@ export async function start(
       shadow.position.set(foot.x, ground(mode, foot.z) + 0.063, foot.z)
       shadow.rotation.x =
         -Math.PI / 2 - Math.atan((ground(mode, foot.z + 0.4) - ground(mode, foot.z - 0.4)) / 0.8)
+      if (level !== null && dir.lengthSq()) {
+        pitch += (level - pitch) * -Math.expm1(-7 * seconds)
+        if (Math.abs(level - pitch) < 0.5) level = null
+      }
       const cam = constrainCamera(world, foot, yaw, pitch, zoom, true, distance, seconds)
       distance = cam.distance
       camera.position.copy(cam.position)
       camera.position.y = Math.max(camera.position.y, ground(mode, camera.position.z) + 0.34)
       camera.lookAt(foot.x, Math.max(cam.origin.y, camera.position.y - distance * cam.dir.y), foot.z)
-      const prompt = lookoutMarker
-        ? lookout.update(world.foot, yaw, pitch, world.grounded, quest.phase === 'view')
-        : 'away'
+      const prompt = survey()
       const talking = sceneMode === 'talk'
       const viewing = sceneMode === 'view'
-      const canTalk = !!host && range.update(world.foot, world.grounded)
-      const portrait = host?.(camera, foot, time, talking, canvas.clientHeight <= 500 && camera.aspect > 1)
+      const near = hosts.length ? range.update(world.foot, world.grounded) : null
+      const short = canvas.clientHeight <= 500 && camera.aspect > 1
+      let portrait: T.PerspectiveCamera | undefined
+      for (const { id, draw } of hosts)
+        portrait = draw(camera, foot, time, talking && id === partner, short) ?? portrait
       const cinematic = viewing || talking
-      avatar.root.visible = !cinematic && distance > 0.8
+      avatar.root.visible = !cinematic && showAvatar(distance, pitch)
       shadow.visible = !cinematic && world.grounded
-      const target = active(quest) ? quest.next : next
-      const showGoldOnly = quest.phase === 'view' && (target === viewIndex || prompt !== 'away')
-      marker?.(cinematic || showGoldOnly ? -1 : target, time)
-      lookoutMarker?.(camera, time, prompt !== 'away', cinematic)
-      if (viewing) frameTower(towerCamera, camera.aspect)
-      animate(time)
+      // 의뢰 중에는 의뢰의 코스를 안내한다. 걷던 코스는 의뢰가 끝나면 이어진다.
+      const doing = current(journal)
+      const target = doing ? doing.next : next
+      const shown = doing ? doing.quest.track : track
+      const showGoldOnly = doing?.step.kind === 'look' && (target === doing.step.at || (prompt !== 'away' && spot === doing.step.spot))
+      marker?.(shown, cinematic || showGoldOnly ? -1 : target, time)
+      for (const { id, draw } of lookouts) draw(camera, time, prompt !== 'away' && id === spot, cinematic)
+      if (viewing) frameTower(towerCamera, camera.aspect, spot)
+      animate(time, viewing ? towerCamera.position : foot)
       renderer.render(scene, viewing ? towerCamera : (portrait ?? camera))
       if (now - lastReport >= 80) {
         lastReport = now
         sound.move(foot)
         const { column, row } = locate(world.foot)
-        const edge = Math.max(Math.abs(foot.x), Math.abs(foot.z)) > 48.5
         report({
           x: foot.x,
           z: foot.z,
           yaw,
           meters,
+          track: shown,
           next: target,
-          quest,
+          journal,
           prompt,
-          canTalk,
-          visited: lookout.visited,
-          edge,
-          tile: 1 + column + row * 2,
+          host: near,
+          spot,
+          visited: lookouts.filter(({ state }) => state.visited).map(({ id }) => id),
+          edge: outerGap(foot) < 1.5,
+          held: area.held(foot),
+          tile: `${column + 1}-${row + 1}`,
           motion: slots[avatar.clip()],
           saved: status,
         })
@@ -219,7 +267,9 @@ export async function start(
       rotate(dx, dy) {
         if (!loop.running) return
         yaw = (yaw - dx * 0.24) % 360
-        pitch = T.MathUtils.clamp(pitch + dy * 0.19, -26, 60)
+        pitch = T.MathUtils.clamp(pitch + dy * 0.19, lookUp, 60)
+        // 옆으로 돌리는 것만으로는 취소하지 않는다. 직접 시선을 내렸으면 그 높이를 따른다.
+        if (level !== null && pitch >= level) level = null
       },
       zoom(delta) {
         if (loop.running) zoom = T.MathUtils.clamp(zoom + delta * 0.004, 3.8, 10)
@@ -303,33 +353,36 @@ export async function start(
           renderer.render(scene, towerCamera)
           return captureFrame(canvas)
         }),
-      completedOnLoad: save.quest.phase === 'complete',
+      doneOnLoad: save.journal.done,
       dispose,
-      tiles: site.tiles,
       jump: () => {
         if (loop.running) world.jump()
       },
       aimTower() {
-        if (!lookoutMarker || !loop.running) return
-        const state = lookout.update(world.foot, yaw, pitch, world.grounded, quest.phase === 'view')
+        if (!loop.running) return
+        const state = survey()
         if (state !== 'left' && state !== 'right' && state !== 'up') return
         yaw = towerYaw(world.foot)
-        pitch = 0
+        level ??= pitch
+        pitch = spots[spot].aim
         lastReport = -Infinity
       },
-      interact(): 'talk' | 'view' | null {
+      // 말을 건 안내원을 돌려준다. 화면이 알고 있는 안내원은 한 박자 늦을 수 있다.
+      interact(): HostId | 'view' | null {
         if (!loop.running || document.hidden) return null
-        if (host && range.update(world.foot, world.grounded)) {
+        const near = hosts.length ? range.update(world.foot, world.grounded) : null
+        if (near) {
+          partner = near
           paused = true
           visibility()
-          return 'talk'
+          return near
         }
-        if (
-          !lookoutMarker ||
-          !lookout.observe(true, world.foot, yaw, pitch, world.grounded, quest.phase === 'view')
+        const seen = lookouts.find(({ id, state }) =>
+          state.observe(true, world.foot, yaw, pitch, world.grounded, looking(journal, id)),
         )
-          return null
-        quest = observed(quest)
+        if (!seen) return null
+        spot = seen.id
+        journal = observed(journal, spot)
         // React의 모달 반영을 기다리지 않고 입력과 이동을 즉시 멈춘다.
         paused = true
         visibility()
@@ -345,25 +398,31 @@ export async function start(
           draw(0, performance.now())
         }
       },
-      changeQuest(action: 'accept' | 'cancel') {
+      // 의뢰 id를 주면 수락하고 null이면 진행 중인 의뢰를 취소한다.
+      changeQuest(id: string | null) {
         if (!marker || !paused || sceneMode) return
-        quest = action === 'accept' ? accept(quest, world.foot) : cancel(quest)
+        journal = id ? accept(journal, id, world.foot) : cancel(journal)
         flush()
         lastReport = -Infinity
         draw(0, performance.now())
       },
-      toggleCourse() {
-        if (!marker || !course.length || active(quest)) return
-        next = next === -1 ? advanceCourse(0, world.foot, world.grounded) : -1
+      // 값이 없으면 안내를 끝낸다.
+      guide(pick: 'south' | Turn | null) {
+        if (!marker || journal.active) return
+        track = pick === null || pick === 'south' ? south : makeLap(world.foot, pick)
+        next = pick && track.stops.length ? advanceCourse(0, world.foot, world.grounded, track) : -1
         lastReport = -Infinity
         draw(0, performance.now())
       },
       reset() {
-        lookout = new Lookout()
-        quest = cancel(quest)
+        for (const l of lookouts) l.state = new Lookout(false, spots[l.id])
+        journal = cancel(journal)
+        track = south
         next = -1
         controls.clear()
         world.reset()
+        area.follow(world.foot, 0)
+        level = null
         pitch = 5
         yaw = startPoint(mode).yaw
         distance = zoom = 5.65

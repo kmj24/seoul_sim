@@ -1,6 +1,6 @@
 # Seoul Sim 개발 기록 안내
 
-[V0 파일럿](../version0_pilot/README.md)은 P9 L20까지 완료했다. [12월 21일 보완](../version0_pilot/currentDevLevel/SESSION_LOG.md#s026) 결과를 포함해 [이관표](../version0_pilot/TRANSFER.md)에 V1으로 가져갈 기능과 수정 사항을 정리했다. [V1 M0 D08](../version1/currentDevLevel/phases/M0.md#d08)까지 석촌호수 산책 구역, 모의 경사, 호숫길 코스 안내, 전망 감상, 첫 선택 의뢰, 진행·도장 저장, 안내원 다온의 대화와 전망 사진 앨범을 구현했다.
+[V0 파일럿](../version0_pilot/README.md)은 P9 L20까지 완료했다. [12월 21일 보완](../version0_pilot/currentDevLevel/SESSION_LOG.md#s026) 결과를 포함해 [이관표](../version0_pilot/TRANSFER.md)에 V1으로 가져갈 기능과 수정 사항을 정리했다. [V1 M0](../version1/currentDevLevel/phases/M0.md)에서 석촌호수 산책 구역, 모의 경사, 호숫길 코스 안내, 전망 감상, 첫 선택 의뢰, 진행·도장 저장, 안내원 다온의 대화, 전망 사진 앨범과 호숫가 소리를 구현했다. [V1 완료 기준과 남은 작업](../version1/currentDevLevel/ROADMAP.md)도 정했다.
 
 | 찾는 내용 | 먼저 읽을 문서 |
 |---|---|

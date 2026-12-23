@@ -24,7 +24,7 @@ function usePhotoUrl(photo: Photo | null) {
   }, [photo])
   return { url, broken, fail: () => setBroken(true) }
 }
-const photoAlt = '석촌호수 동호에서 바라본 롯데월드타워'
+const photoAlt = '산책하며 찍은 롯데월드타워'
 
 const messages = {
   idle: '앨범을 열고 있어요.',

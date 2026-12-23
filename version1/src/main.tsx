@@ -19,6 +19,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  RotateCw,
   Shrink,
   X,
   TriangleAlert,
@@ -27,13 +28,16 @@ import {
 import { listen, route, type Mode } from './engine/routes'
 import { initial, start, type Session } from './game/session'
 import { ground, slope, gradeStart, gradeEnd } from './world/terrain'
-import { course, guidance } from './game/course'
-import { active, questAvailable, viewIndex } from './game/quest'
-import { dialogue, hostName } from './game/host'
+import { course, detour, guidance, lapLength, progress, type Turn } from './game/course'
+import { spotIds, spots } from './game/lookout'
+import { available, current, featured, findQuest, looking, quests } from './game/quest'
+import { hostIds, hosts, talk, withHost } from './game/host'
+import type { HostId } from './world/site'
 import { AlbumPanel, PhotoControls, PhotoTalk } from './Album'
 import { QuestBook } from './QuestBook'
 import { SoundButton, SoundPanel } from './Sound'
-import { MapPanel } from './Map'
+import { BigMap, MiniMap } from './Map'
+import { place, type View } from './game/place'
 import '@fontsource-variable/pretendard/dynamic-subset.css'
 import './style.css'
 
@@ -61,11 +65,22 @@ function App() {
   const [panel, setPanel] = useState<
     'help' | 'pause' | 'view' | 'quest' | 'talk' | 'photoTalk' | 'album' | 'viewAlbum' | null
   >(null)
-  const [acknowledged, setAcknowledged] = useState(false)
+  // 완료 알림을 확인한 의뢰
+  const [seen, setSeen] = useState<readonly string[]>([])
+  const [partner, setPartner] = useState<HostId>('daon')
+  // 들려줄 이야기의 번호. 인사할 때는 -1이다.
+  const [story, setStory] = useState(-1)
+  const [picked, setPicked] = useState<string>()
   const journal = panel === 'quest'
-  const questing = active(stats.quest)
-  const finished = stats.quest.phase === 'complete'
-  const showQuest = !trial && (questAvailable || finished)
+  const { journal: record } = stats
+  const now = current(record)
+  const questing = !!now
+  const fresh = record.done.find((id) => !seen.includes(id))
+  const quest = trial ? undefined : ((fresh && findQuest(fresh)) || featured(record))
+  const showQuest = !!quest
+  const listed = quests.filter((q) => available(q) || record.done.includes(q.id))
+  const stamps = listed.filter((q) => record.done.includes(q.id)).length
+  const finished = stamps === listed.length
   // hashchange는 늦게 도착한다. 이미 반영한 화면이면 그 사이에 연 창을 닫지 않는다.
   function show(value: Mode) {
     if (value === shown.current) return
@@ -78,22 +93,28 @@ function App() {
     show(value)
   }
   const navigate = () => go(route(location.hash) === 'map' ? 'walk' : 'map')
-  function openQuest() {
-    if (finished) setAcknowledged(true)
+  // 대화에서 열면 그 안내원의 의뢰를 펼친다.
+  function openQuest(id?: string) {
+    setPicked(id)
     setPanel('quest')
   }
-  function changeQuest(action: 'accept' | 'cancel') {
-    session.current?.changeQuest(action)
+  function changeQuest(id: string | null) {
+    session.current?.changeQuest(id)
     close()
   }
   const map = mode === 'map'
+  // 경사 시험 구간은 짧아 주변 지도로 시작한다.
+  const [view, setView] = useState<View>(trial ? 'near' : 'whole')
   const modal = useRef<HTMLDialogElement>(null)
   const album = session.current?.album
   const albumOpen = panel === 'album' || panel === 'viewAlbum'
   const viewing = panel === 'view' || panel === 'viewAlbum'
   const sharing = panel === 'photoTalk'
   const talking = panel === 'talk' || sharing
-  const line = dialogue[stats.quest.phase]
+  const host = hosts[partner]
+  const said = talk(partner, record)
+  const book = (picked && findQuest(picked)) || quest
+  const spot = spots[stats.spot]
   const aim =
     stats.prompt === 'left'
       ? '왼쪽'
@@ -104,11 +125,16 @@ function App() {
           : null
   const interact = () => {
     const action = session.current?.interact()
-    if (action) setPanel(action)
+    if (!action || action === 'view') return action && setPanel(action)
+    setPartner(action)
+    setStory(-1)
+    setPanel('talk')
   }
   const paused = map || !!panel
   const close = () => {
     if (map) go('walk')
+    // 도장을 확인하고 닫으면 완료 알림을 끝낸다.
+    if (journal) setSeen(record.done)
     // 앨범과 사진 대화는 열었던 화면으로 한 단계만 돌아간다.
     setPanel(panel === 'viewAlbum' ? 'view' : sharing ? 'talk' : null)
     canvas.current?.focus()
@@ -133,7 +159,7 @@ function App() {
       .then((game) => {
         if (abort.signal.aborted) return game.dispose()
         session.current = game
-        setAcknowledged(game.completedOnLoad)
+        setSeen(game.doneOnLoad)
         setReady(true)
       })
       .catch((reason) => {
@@ -179,6 +205,8 @@ function App() {
       }
       if (journal) return
       if (e.code === 'KeyE' && !paused) interact()
+      // 한 바퀴를 도는 동안 Shift를 계속 누르지 않아도 된다.
+      if (e.code === 'KeyR' && !paused) toggleRun()
       if (e.code === 'KeyM') navigate()
       if (e.code === 'KeyH' && !map) setPanel((v) => (v === 'help' ? null : 'help'))
       if (e.code === 'Escape' && !paused && !document.fullscreenElement) {
@@ -195,7 +223,7 @@ function App() {
       window.removeEventListener('keydown', key)
       document.removeEventListener('fullscreenchange', changed)
     }
-  }, [ready, map, paused, viewing, talking, journal, finished, albumOpen, album])
+  }, [ready, map, paused, viewing, talking, journal, record.done, albumOpen, album, run])
   function toggleRun() {
     if (session.current) {
       session.current.controls.runToggle = !run
@@ -204,22 +232,24 @@ function App() {
     }
   }
   function reset() {
-    setAcknowledged(finished)
+    setSeen(record.done)
     session.current?.reset()
     close()
   }
   const heading = (((-stats.yaw - (0.55 * 180) / Math.PI) % 360) + 360) % 360
   const bearing = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'][Math.round(heading / 45) % 8]
-  const guide = guidance(stats.next, stats)
+  const guide = guidance(stats.next, stats, stats.track)
   const guiding = stats.next >= 0
-  const notice = finished && !acknowledged
-  const toTower = stats.quest.phase === 'view'
-  const reachedView = toTower && stats.prompt !== 'away'
+  const notice = !!fresh && !journal
+  const toTower = now?.step.kind === 'look'
+  const viewed = spotIds.filter((id) => stats.visited.includes(id) && !looking(record, id)).length
+  const reachedView = toTower && stats.prompt !== 'away' && stats.spot === now.step.spot
   const remaining = guide
-    ? Math.max(0, guide.meters - (toTower && stats.next > 0 ? course[viewIndex].remaining : 0))
+    ? Math.max(0, guide.meters - (now && stats.next > 0 ? stats.track.stops[now.step.at].remaining : 0))
     : 0
-  function toggleCourse() {
-    session.current?.toggleCourse()
+  const { title, stops } = stats.track
+  function follow(pick: 'south' | Turn | null) {
+    session.current?.guide(pick)
     close()
   }
   const temp = stats.saved === '임시 저장'
@@ -251,7 +281,7 @@ function App() {
                 <MapPin size={15} strokeWidth={2.7} /> SEOUL SIM <i /> JAMSIL
               </span>
               <h1>
-                석촌호수 <small>{trial ? '경사 시험' : '동호 남측'}</small>
+                석촌호수 <small>{trial ? '경사 시험' : place(stats)}</small>
               </h1>
             </div>
             <div className="compass" aria-label={`방향 ${bearing} ${Math.round(heading) % 360}도`}>
@@ -267,10 +297,10 @@ function App() {
                   className="quest-entry"
                   aria-label="의뢰 일지"
                   title="의뢰 일지 (Q)"
-                  onClick={openQuest}
+                  onClick={() => openQuest()}
                 >
                   {finished ? <Medal /> : <ScrollText />}
-                  <span>{finished ? '의뢰 완료' : '의뢰'}</span>
+                  <span>{finished ? '의뢰 완료' : `의뢰 ${stamps}/${listed.length}`}</span>
                   <kbd>Q</kbd>
                 </button>
               )}
@@ -304,7 +334,7 @@ function App() {
             </nav>
           </header>
           <button className="minimap" aria-label="지도 크게 보기" onClick={navigate}>
-            <MapPanel trial={trial} stats={stats} tiles={session.current!.tiles} />
+            <MiniMap trial={trial} stats={stats} />
             <span>M</span>
           </button>
           {trial && (
@@ -313,18 +343,18 @@ function App() {
             </div>
           )}
           {notice && (
-            <button className="guide quest-notice" onClick={openQuest}>
+            <button className="guide quest-notice" onClick={() => openQuest()}>
               <Medal />
               <span>
-                의뢰 완료<b>동호 산책 도장 보기</b>
+                의뢰 완료<b>{quest?.stamp} 보기</b>
               </span>
             </button>
           )}
           {guiding && !notice && (
             <button
               className={questing ? 'guide quest-guide' : 'guide'}
-              onClick={questing ? openQuest : guide ? navigate : toggleCourse}
-              aria-label={questing ? '의뢰 진행 상황' : guide ? '호숫길 코스 지도' : '완주 안내 닫기'}
+              onClick={questing ? () => openQuest() : guide ? navigate : () => follow(null)}
+              aria-label={questing ? '의뢰 진행 상황' : guide ? `${title} 코스 지도` : '완주 안내 닫기'}
             >
               {guide ? (
                 <>
@@ -334,10 +364,10 @@ function App() {
                     <ArrowUp style={{ transform: `rotate(` + guide.angle + 'deg)' }} />
                   )}
                   <span>
-                    {questing ? (toTower ? '1/2 · 타워 감상' : '2/2 · 호숫길 도착') : guide.name}
+                    {now ? `${now.goal + 1}/${now.quest.goals.length} · ${now.step.short}` : guide.name}
                     <b>
                       {reachedView
-                        ? '금색 원에서 타워 보기'
+                        ? `금색 원에서 ${spot.target} 보기`
                         : (stats.next === 0 ? '출발점까지 ' : '남은 거리 ') + remaining.toFixed(1) + ' m'}
                     </b>
                   </span>
@@ -346,19 +376,19 @@ function App() {
                 <>
                   <Check />
                   <span>
-                    호숫길 완주<b>{course[0].remaining.toFixed(1)} m · 안내 닫기</b>
+                    {title} 완주<b>{stops[0].remaining.toFixed(1)} m · 안내 닫기</b>
                   </span>
                 </>
               )}
               <span className="track">
-                <i style={{ width: (Math.max(0, stats.next - 1) / (course.length - 1)) * 100 + '%' }} />
+                <i style={{ width: progress(stats.next, stats.track) * 100 + '%' }} />
               </span>
             </button>
           )}
-          {!paused && stats.canTalk && (
+          {!paused && stats.host && (
             <div className="lookout host-prompt">
               <button onClick={interact}>
-                <kbd>E</kbd> {hostName}과 대화하기 <MessageCircleMore size={19} />
+                <kbd>E</kbd> {withHost(stats.host)} 대화하기 <MessageCircleMore size={19} />
               </button>
             </div>
           )}
@@ -368,12 +398,12 @@ function App() {
                 <button onClick={() => session.current?.aimTower()}>
                   <Binoculars size={21} />
                   <span>
-                    타워는 {aim}에 있어요<b>시선 맞추기</b>
+                    {spot.target}는 {aim}에 있어요<b>시선 맞추기</b>
                   </span>
                 </button>
               ) : (
                 <button onClick={interact}>
-                  <kbd>E</kbd>롯데월드타워 감상하기
+                  <kbd>E</kbd>{spot.call}
                 </button>
               )}
             </div>
@@ -396,6 +426,9 @@ function App() {
             </span>
             <span>
               <kbd>Shift</kbd> 달리기
+            </span>
+            <span className={run ? 'on' : ''}>
+              <kbd>R</kbd> 계속 달리기
             </span>
             <span>
               <kbd>Space</kbd> 점프
@@ -427,7 +460,9 @@ function App() {
               <ChevronsUp />
             </button>
           </div>
-          {stats.edge && <div className="edge">산책 구역의 끝입니다</div>}
+          {(stats.edge || stats.held) && (
+            <div className="edge">{stats.edge ? '산책 구역의 끝입니다' : '앞쪽 구역을 불러오고 있습니다'}</div>
+          )}
           {!viewing && <MapCredit />}
           <dialog
             className={
@@ -439,7 +474,9 @@ function App() {
                     ? 'postcard'
                     : talking
                       ? 'conversation'
-                      : ''
+                      : map
+                        ? 'atlas'
+                        : ''
             }
             aria-describedby={talking ? 'host-line' : undefined}
             ref={modal}
@@ -459,18 +496,21 @@ function App() {
             ) : talking ? (
               <>
                 <h2 id="dialog-title">
-                  <Leaf size={19} /> {hostName} <small>동호 산책 안내원</small>
+                  <Leaf size={19} /> {host.name} <small>{host.role}</small>
                 </h2>
                 {sharing && album ? (
                   <PhotoTalk album={album} back={close} />
                 ) : (
                   <>
-                    <p id="host-line">
-                      {showQuest
-                        ? line.line
-                        : '오늘은 호숫가에서 자유롭게 산책해 보세요. 금색 원에서 타워를 감상할 수 있어요.'}
+                    <p id="host-line" role="status">
+                      {host.stories[story] ?? said.line}
                     </p>
-                    {album && (
+                    {host.stories.length > 0 && (
+                      <button className="show-photo" onClick={() => setStory((n) => (n + 1) % host.stories.length)}>
+                        <MessageCircleMore size={17} /> {story < 0 ? '타워 이야기 듣기' : '다른 이야기 듣기'}
+                      </button>
+                    )}
+                    {host.photos && album && (
                       <button className="show-photo" onClick={() => setPanel('photoTalk')}>
                         <Images size={17} /> 전망 사진 보여주기
                       </button>
@@ -479,18 +519,21 @@ function App() {
                       <button className="reset" onClick={close}>
                         대화 마치기
                       </button>
-                      {showQuest && (
-                        <button className="continue" onClick={openQuest}>
-                          {finished ? <Medal size={17} /> : <ScrollText size={17} />} {line.action}
+                      {said.quest && (
+                        <button className="continue" onClick={() => openQuest(said.quest?.id)}>
+                          {said.done ? <Medal size={17} /> : <ScrollText size={17} />} {said.action}
                         </button>
                       )}
                     </div>
                   </>
                 )}
               </>
-            ) : journal ? (
+            ) : journal && book ? (
               <QuestBook
-                quest={stats.quest}
+                quests={listed}
+                quest={book}
+                pick={setPicked}
+                journal={record}
                 visited={stats.visited}
                 saved={stats.saved}
                 change={changeQuest}
@@ -501,69 +544,122 @@ function App() {
                 <MapCredit />
                 <div className="stamp">
                   <Sparkles size={16} />{' '}
-                  {stats.quest.phase === 'walk'
-                    ? '전망 감상 완료 · 이제 도착점까지 걸어보세요'
+                  {now?.step.kind === 'walk'
+                    ? `전망 감상 완료 · 다음 목표는 ${now.step.title}`
                     : '전망 감상 완료'}
                 </div>
                 <h2 id="dialog-title">롯데월드타워</h2>
-                <p>석촌호수 동호 · 남측 산책로</p>
+                <p>{spot.name}</p>
                 {album && <PhotoControls album={album} open={() => setPanel('viewAlbum')} close={close} />}
+              </>
+            ) : map ? (
+              <>
+                <div className="head">
+                  <div className="eyebrow">SEOUL SIM / 01</div>
+                  <h2 id="dialog-title">동호와 타워 앞 지도</h2>
+                </div>
+                <div className="bigmap">
+                  <BigMap trial={trial} stats={stats} view={view} />
+                </div>
+                <div className="info">
+                  <div className="zoom" role="group" aria-label="지도 범위">
+                    <button aria-pressed={view === 'whole'} onClick={() => setView('whole')}>
+                      전체
+                    </button>
+                    <button aria-pressed={view === 'near'} onClick={() => setView('near')}>
+                      내 주변
+                    </button>
+                  </div>
+                  <div className="row">
+                    <b>{place(stats)}</b>
+                    <span>구역 {stats.tile}</span>
+                  </div>
+                  <div className="legend">
+                    <span className="me-key">내 위치</span>
+                    {!trial && (!guiding || stats.track.id === 'south') && (
+                      <span className="course-key">호숫길 코스</span>
+                    )}
+                    {!trial && (!guiding || stats.track.id === 'loop') && (
+                      <span className="lap-key">동호 한 바퀴</span>
+                    )}
+                    {guiding && stats.track.id === 'tower' && <span className="tower-key">타워길</span>}
+                    {!trial && <span className="host-key">안내원 {hostIds.map((id) => hosts[id].name).join(', ')}</span>}
+                    {!trial && viewed < spotIds.length && <span className="viewpoint">전망 지점</span>}
+                    {viewed > 0 && <span className="seen">감상 완료</span>}
+                    {view === 'near' && <span className="foot-key">산책로 합류</span>}
+                    {view === 'near' && <span className="street-key">자전거도로와 차도 접점</span>}
+                  </div>
+                  <p>
+                    {trial
+                      ? `노란 점선을 따라 걸으면 ${gradeEnd - gradeStart}m 동안 지면이 ${ground('grade', gradeEnd).toFixed(2)}m 높아집니다. 시험용으로 설정한 경사입니다.`
+                      : guiding
+                        ? detour(stats.next, stats, stats.track)
+                          ? '동그란 점선은 다음 표식까지 찾아가는 길입니다.'
+                          : '진한 선은 남은 길, 흐린 선은 지나온 길입니다.'
+                        : view === 'near'
+                          ? '접점은 남측 코스 주변만 표시합니다. 횡단보도 여부는 미확인입니다.'
+                          : '한 바퀴는 지금 있는 곳 근처에서, 호숫길은 동호 남측에서 출발합니다.'}
+                  </p>
+                  {questing && (
+                    <button className="course" onClick={() => openQuest()}>
+                      <ScrollText size={17} />
+                      의뢰 진행 상황
+                    </button>
+                  )}
+                  {!trial && !questing && guiding && (
+                    <button className="course" onClick={() => follow(null)}>
+                      <MapPin size={17} />
+                      {title} 안내 종료
+                    </button>
+                  )}
+                  {!trial && !questing && !guiding && (
+                    <>
+                      {course.length > 0 && (
+                        <button className="course" onClick={() => follow('south')}>
+                          <MapPin size={17} />
+                          호숫길 안내 시작 · {course[0].remaining.toFixed(1)} m
+                        </button>
+                      )}
+                      <div className="laps" role="group" aria-labelledby="laps">
+                        <span id="laps">
+                          동호 한 바퀴 <b>{(lapLength / 1000).toFixed(1)} km</b>
+                        </span>
+                        <button onClick={() => follow('clockwise')}>
+                          <RotateCw size={15} />
+                          시계 방향
+                        </button>
+                        <button onClick={() => follow('counter')}>
+                          <RotateCcw size={15} />
+                          반시계 방향
+                        </button>
+                      </div>
+                    </>
+                  )}
+                  <a className="switch" href={trial ? './#walk' : '?terrain=grade#walk'}>
+                    {trial ? '평지 산책으로 돌아가기' : `모의 경사 ${slope * 100}% 시험하기`}
+                  </a>
+                  <button className="continue" onClick={close}>
+                    <Play size={16} fill="currentColor" />
+                    산책 계속하기
+                  </button>
+                  <MapCredit />
+                </div>
               </>
             ) : (
               <>
                 <div className="eyebrow">SEOUL SIM / 01</div>
                 <h2 id="dialog-title">
-                  {map ? '동호 남측 지도' : panel === 'help' ? '산책 조작법' : '산책 일시정지'}
+                  {panel === 'help' ? '산책 조작법' : '산책 일시정지'}
                 </h2>
-                {map ? (
-                  <>
-                    <div className="bigmap">
-                      <MapPanel trial={trial} tiles={session.current!.tiles} stats={stats} large />
-                    </div>
-                    <div className="row">
-                      <b>구역 0{stats.tile} / 04</b>
-                      <span>한 칸 50 × 50 m</span>
-                    </div>
-                    <div className="legend">
-                      <span>산책로 합류</span>
-                      <span>자전거도로와 차도 접점</span>
-                      {!trial && <span className="host-key">안내원 {hostName}</span>}
-                      {!trial && (
-                        <span className={stats.visited && !toTower ? 'seen' : 'viewpoint'}>
-                          {stats.visited && !toTower ? '감상 완료' : '전망 지점'}
-                        </span>
-                      )}
-                    </div>
-                    <p>
-                      {trial
-                        ? `노란 점선을 따라 걸으면 ${gradeEnd - gradeStart}m 동안 지면이 ${ground('grade', gradeEnd).toFixed(2)}m 높아집니다. 시험용으로 설정한 경사입니다.`
-                        : '민트색 표식을 따라 걷거나, ◆에서 호수 쪽 타워를 바라보세요. 차도 접점의 횡단보도 여부는 미확인입니다.'}
-                    </p>
-                    {questing && (
-                      <button className="course" onClick={openQuest}>
-                        <ScrollText size={17} />
-                        의뢰 진행 상황
-                      </button>
-                    )}
-                    {!trial && !questing && course.length > 0 && (
-                      <button className="course" onClick={toggleCourse}>
-                        <MapPin size={17} />
-                        {guiding
-                          ? '호숫길 안내 종료'
-                          : '호숫길 안내 시작 · ' + course[0].remaining.toFixed(1) + ' m'}
-                      </button>
-                    )}
-                    <a className="switch" href={trial ? './#walk' : '?terrain=grade#walk'}>
-                      {trial ? '평지 산책으로 돌아가기' : `모의 경사 ${slope * 100}% 시험하기`}
-                    </a>
-                  </>
-                ) : panel === 'help' ? (
+                {panel === 'help' ? (
                   <>
                     <dl>
                       <dt>W A S D</dt>
                       <dd>걷기 · 1.6 m/s</dd>
                       <dt>Shift + 이동</dt>
                       <dd>달리기 · 4 m/s</dd>
+                      <dt>R</dt>
+                      <dd>계속 달리기 켜기 · 끄기</dd>
                       <dt>Space</dt>
                       <dd>점프</dd>
                       <dt>드래그 / 휠</dt>
@@ -584,8 +680,8 @@ function App() {
                       <dd>일시정지 · 음량 조절</dd>
                     </dl>
                     <p>
-                      출발점 왼쪽에 안내원 다온이 있어요. 금색 원에서는 타워를 바라보세요. 시선 맞추기 버튼도
-                      쓸 수 있습니다. 호숫길 안내를 켜면 화살표가 다음 표식을 가리킵니다. 새로고침하거나
+                      출발점 왼쪽에는 안내원 다온이, 타워 앞에는 마루가 있어요. 금색 원에서는 타워를 바라보세요. 시선 맞추기 버튼도
+                      쓸 수 있습니다. 지도에서 호숫길이나 동호 한 바퀴 안내를 켜면 화살표가 다음 표식을 가리킵니다. 새로고침하거나
                       출발점으로 돌아가면 안내가 끝납니다.
                     </p>
                     <p>터치 화면에서는 방향 버튼과 달리기, 점프를 이용하세요. 시선은 화면을 끌어 바꿉니다.</p>
@@ -600,7 +696,7 @@ function App() {
                     <p>
                       출발점으로 돌아가면 이번 산책 거리가 초기화됩니다.{' '}
                       {questing && '진행 중인 의뢰도 취소됩니다.'}
-                      {finished && '이미 받은 동호 산책 도장은 유지됩니다.'}
+                      {record.done.length > 0 && '이미 받은 도장은 유지됩니다.'}
                     </p>
                     <p>
                       {temp

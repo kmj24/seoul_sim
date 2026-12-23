@@ -1,8 +1,9 @@
-export const cell = 50
-export const columns = 2,
-  rows = 2
-export const left = (-columns * cell) / 2,
-  top = (-rows * cell) / 2
+import { cell, columns, left, rows, top } from './east/context.json'
+
+// 동호와 타워 앞. X −150~400m, Z −450~50m를 50m 칸으로 나눈다.
+export { cell, columns, left, rows, top }
+export const right = left + columns * cell,
+  bottom = top + rows * cell
 export type Level = 'near' | 'far'
 export type ZoneId = `${number},${number}`
 export type Point = { x: number; z: number }
@@ -67,6 +68,9 @@ export class ZoneManager<D, P> {
 
   get loading() {
     return this.pending.size
+  }
+  waiting(zone: ZoneId) {
+    return this.pending.has(zone)
   }
   levels() {
     const result = { near: 0, far: 0 }
