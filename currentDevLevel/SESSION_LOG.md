@@ -53,3 +53,8 @@
 - V0는 파일럿 기록과 실행 환경을 유지한다. 활성 개발 버전을 [V1](../version1/README.md)으로 전환했다. 5174 포트에서 실행하며 V0 코드와 저장소를 참조하지 않는다.
 - [이관표의 첫 작업](../version0_pilot/TRANSFER.md#v1-첫-작업)을 기준으로 M0 D01을 구성했다. V1만 별도로 복사한 환경에서 지도 재생성, 설치, 테스트와 빌드를 검증했다. [S001 검증과 한계](../version1/currentDevLevel/SESSION_LOG.md#s001)
 - 다음은 [V1 상태표](../version1/currentDevLevel/STATUS.md)에서 이어 간다. 실측 고도와 보행로 연결 검증을 D02로 제안했다.
+
+<a id="s004"></a>
+## S004 · 2026-12-27 KST · V1 로컬 플레이 완료
+
+D23 사용자 직접 확인과 [D24 최종 검증](../version1/currentDevLevel/phases/M3.md#d24)을 마쳤다. V1 정규 작업 24개와 C1~C6을 완료했다. [V2 이관표](../version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것)에 다음 검토 항목을 정리했다. 공개 배포는 아직 진행하지 않았다.

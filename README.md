@@ -1,10 +1,10 @@
 # Seoul Sim
 
-서울 잠실을 배경으로 한 웹 3D 오픈월드 RPG 프로젝트다. 현재 개발 버전은 [V1](version1/README.md)이다.
+서울 잠실을 배경으로 한 웹 3D 오픈월드 RPG 프로젝트다. [V1](version1/README.md)은 Windows Chrome 로컬 플레이 범위에서 24개 작업을 마쳤다. [D24 최종 검증](version1/currentDevLevel/phases/M3.md#d24)에서 C1~C6을 모두 통과했다.
 
 ## V1 · 석촌호수 산책
 
-[바로 걷기](http://127.0.0.1:5174/#walk) · [구역 지도](http://127.0.0.1:5174/#map) · [현재 상태](version1/currentDevLevel/STATUS.md) · [남은 작업](version1/currentDevLevel/ROADMAP.md) · [첫 단계 학습 노트](version1/currentDevLevel/phases/M0.md)
+[바로 걷기](http://127.0.0.1:5174/#walk) · [구역 지도](http://127.0.0.1:5174/#map) · [현재 상태](version1/currentDevLevel/STATUS.md) · [V2 이관표](version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것) · [첫 단계 학습 노트](version1/currentDevLevel/phases/M0.md)
 
 저장소 루트에서 아래 명령을 실행한다.
 

@@ -1,6 +1,6 @@
 # V1 누적 개발 기록
 
-[재개 위치](STATUS.md) · [완료 기준과 남은 작업](ROADMAP.md) · [세션 기록](SESSION_LOG.md) · [실행과 조작](../README.md)
+[재개 위치](STATUS.md) · [완료 기준과 V2 이관](ROADMAP.md) · [세션 기록](SESSION_LOG.md) · [실행과 조작](../README.md)
 
 M은 단계, D는 작업 순서, S는 이 버전에서 누적하는 세션 번호다. 실제 작업 날짜는 세션 이력에 따로 기록한다. D01부터 이 폴더를 기준으로 작업한다.
 
@@ -28,9 +28,9 @@ M은 단계, D는 작업 순서, S는 이 버전에서 누적하는 세션 번�
 | M2 | D20 두 번째 안내원 | 완료 | [실험](phases/M2.md#d20) · [S021](SESSION_LOG.md#s021) |
 | M2 | D21 두 번째 의뢰 | 완료 | [실험](phases/M2.md#d21) · [S022](SESSION_LOG.md#s022) |
 | M2 | D22 세 번째 의뢰 | 완료 | [실험](phases/M2.md#d22) · [S023](SESSION_LOG.md#s023) |
-| M3 | D23 처음부터 끝까지 플레이 점검 | 수정 완료, 직접 확인 남음 | [실험](phases/M3.md#d23) · [S024](SESSION_LOG.md#s024) |
-| M3 | D24 깨끗한 설치와 V1 완료 판정 | 다음 작업 | [착수 순서](STATUS.md) |
+| M3 | D23 처음부터 끝까지 플레이 점검 | 직접 확인 완료 | [실험](phases/M3.md#d23) · [S024](SESSION_LOG.md#s024) |
+| M3 | D24 깨끗한 설치와 V1 완료 판정 | 완료 | [C1~C6](phases/M3.md#d24) · [S025](SESSION_LOG.md#s025) |
 
-D23~D24는 [남은 작업표](ROADMAP.md)에 있다.
+V1은 24개 작업을 완료했다. [V2 이관표](ROADMAP.md#v2로-넘긴-것)를 참고한다.
 
 새 세션은 STATUS와 직전 S 기록을 읽고 시작한다. 종료할 때 검증한 환경, 명령, 결과와 미실행 항목을 SESSION_LOG에 추가하고 이 표와 STATUS를 갱신한다. V0 정규 작업 20개는 V1 진척률에 더하지 않는다.

@@ -1,6 +1,6 @@
 # Seoul Sim V1 · 석촌호수 산책
 
-[보행](http://127.0.0.1:5174/#walk) · [구역 지도](http://127.0.0.1:5174/#map) · [현재 상태](currentDevLevel/STATUS.md) · [첫 단계 실험](currentDevLevel/phases/M0.md)
+[보행](http://127.0.0.1:5174/#walk) · [구역 지도](http://127.0.0.1:5174/#map) · [V1 완료 판정](currentDevLevel/phases/M3.md#d24) · [V2 이관표](currentDevLevel/ROADMAP.md#v2로-넘긴-것) · [첫 단계 실험](currentDevLevel/phases/M0.md)
 
 석촌호수 동호와 롯데월드타워 앞을 누리와 함께 걷는 웹 3D 프로젝트다. 범위는 550m × 500m이고 동호를 한 바퀴 돌 수 있다. 호안, 길, 건물 35동의 외곽선은 지도에서 가져왔다. [주변 구역만 불러오고 떠난 구역은 반환한다](currentDevLevel/phases/M1.md#d14). 의뢰는 세 개이고 [어느 순서로 해도 된다](currentDevLevel/phases/M2.md#d22). 타워는 [실제 높이 555m](currentDevLevel/phases/M1.md#d18)로 만들었다.
 
