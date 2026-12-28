@@ -1,6 +1,6 @@
 # Seoul Sim · 활성 버전
 
-**2026-12-28 KST · V2 M1 D08 완료 · 8/16** · [산책 시작](http://127.0.0.1:5175/#walk) · [D02 로딩 기준선](../version2/currentDevLevel/D02.md) · [D03 로컬 시험](../version2/currentDevLevel/D03.md) · [D04 저장 계약](../version2/currentDevLevel/D04.md) · [D05 파일 이전](../version2/currentDevLevel/D05.md) · [D06 저장 실패 복구](../version2/currentDevLevel/D06.md) · [D07 로딩 실험](../version2/currentDevLevel/D07.md) · [D08 채택 판정](../version2/currentDevLevel/D08.md) · [다음 D09 데스크톱 브라우저](../version2/currentDevLevel/STATUS.md)
+**2026-12-28 KST · V2 M2 D09 완료 · 9/16** · [산책 시작](http://127.0.0.1:5175/#walk) · [D02 로딩 기준선](../version2/currentDevLevel/D02.md) · [D03 로컬 시험](../version2/currentDevLevel/D03.md) · [D04 저장 계약](../version2/currentDevLevel/D04.md) · [D05 파일 이전](../version2/currentDevLevel/D05.md) · [D06 저장 실패 복구](../version2/currentDevLevel/D06.md) · [D07 로딩 실험](../version2/currentDevLevel/D07.md) · [D08 채택 판정](../version2/currentDevLevel/D08.md) · [D09 데스크톱 브라우저](../version2/currentDevLevel/D09.md) · [다음 D10 휴대폰](../version2/currentDevLevel/STATUS.md)
 
 ## V1 완료 기록
 

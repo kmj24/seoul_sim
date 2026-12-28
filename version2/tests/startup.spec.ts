@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test, type Page, type Route } from './browser'
 
 const start = '/#walk'
 const wasm = '**/rapier_wasm3d_bg-*.wasm'
@@ -84,7 +84,8 @@ test('서버가 모델 압축을 이미 풀어서 보내도 읽는다', async ({
   await walk(page)
 })
 
-test('새로고침하면 물리 엔진과 모델을 다시 내려받지 않는다', async ({ page }) => {
+test('새로고침하면 물리 엔진과 모델을 다시 내려받지 않는다', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', '전송량을 직접 재는 도구가 Chrome에만 있다')
   const cdp = await page.context().newCDPSession(page)
   const names = new Map<string, string>()
   let bytes: number[] = []

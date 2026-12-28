@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './browser'
 
 test('같은 출처에서 V2의 보행과 음량 변경이 V1 기록을 덮어쓰지 않는다', async ({ page }) => {
   await page.goto('/icon.svg')

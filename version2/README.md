@@ -38,6 +38,7 @@ npm run dev
 | `npm run build` | 타입 검사와 프로덕션 빌드 |
 | `npm run preview` | [정적 산책 화면](http://127.0.0.1:4175/#walk) |
 | `npm run test:e2e` | 빌드 후 설치된 Chrome으로 실제 화면과 저장 분리 확인. 4178 포트 필요 |
+| `npm run test:browsers` | 같은 검사를 Chrome, Firefox, WebKit에서 실행. [시험용 브라우저 준비](currentDevLevel/D09.md#재현) 필요 |
 
 ## 지도와 에셋
 

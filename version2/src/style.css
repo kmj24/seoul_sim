@@ -317,6 +317,10 @@ dialog {
   background: #fcfdf9;
   box-shadow: 0 24px 70px #00182846;
 }
+/* Safari 계열은 창 자체에 초점 테두리를 그린다. */
+dialog:focus {
+  outline: none;
+}
 dialog::backdrop {
   background: #09213565;
   backdrop-filter: blur(6px);

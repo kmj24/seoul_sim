@@ -89,22 +89,36 @@ class Revision {
       const tx = db.transaction([store, guards], 'readwrite')
       const revisions = tx.objectStore(guards)
       let failure: unknown
-      tx.oncomplete = () => {
-        this.queued.delete(token)
-        this.current = token
-        resolve()
+      let conflict = false
+      // 취소된 트랜잭션에 원인을 남기지 않는 브라우저가 있어 처음 실패한 요청의 오류를 기억한다.
+      const watch = (request: IDBRequest) => {
+        request.addEventListener('error', () => {
+          failure ??= request.error
+        })
+        return request
       }
-      tx.onabort = () => {
+      const settle = (saved: boolean) => {
         this.queued.delete(token)
-        reject(tx.error?.name === 'ConstraintError' ? new SaveConflict() : failure ?? tx.error ?? Error('저장 중단'))
+        if (saved) this.current = token
+        if (conflict) reject(new SaveConflict())
+        else if (failure || !saved) reject(failure ?? tx.error ?? Error('저장 중단'))
+        else resolve()
       }
+      // WebKit의 개인정보 보호 창은 사진을 쓰지 못해도 완료로 끝낸다. 실패를 함께 확인한다.
+      tx.oncomplete = () => settle(!conflict)
+      tx.onabort = () => settle(false)
       try {
+        for (const [key, value] of records) watch(tx.objectStore(store).put(value, key))
+        // 충돌 검사는 반드시 마지막에 요청한다. Firefox는 commit() 뒤에 실패한 요청 다음으로
+        // 다른 요청이 성공하면 취소하지 않고 저장해, 오래된 탭이 새 기록을 덮어쓴다.
         if (this.current !== undefined) revisions.delete(this.current)
         // 같은 세션이 앞서 보낸 미완료 쓰기는 성공·실패 어느 쪽이든 이어받는다.
         for (const previous of this.queued) revisions.delete(previous)
-        revisions.add({ slot: this.slot }, token)
+        const claim = watch(revisions.add({ slot: this.slot }, token))
+        claim.addEventListener('error', () => {
+          conflict = claim.error?.name === 'ConstraintError'
+        })
         this.queued.add(token)
-        for (const [key, value] of records) tx.objectStore(store).put(value, key)
         tx.commit()
       } catch (error) {
         failure = error

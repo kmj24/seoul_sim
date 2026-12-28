@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './browser'
 import old from './old-saves.json' with { type: 'json' }
 
 test('보행과 지도를 오가도 렌더러를 재사용하고 위치를 복원한다', async ({ page }) => {
@@ -365,6 +365,26 @@ async function patch(page: Page, key: string, value: object) {
   )
 }
 
+test('개인정보 보호 창에서 사진을 저장하지 못하면 멈추지 않고 알린다', async ({ browser, browserName, baseURL }) => {
+  test.skip(browserName !== 'webkit', 'WebKit의 개인정보 보호 창만 사진을 저장하지 못한다')
+  const context = await browser.newContext({ baseURL })
+  const page = await context.newPage()
+  await page.goto('/#map')
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible({ timeout: 30000 })
+  await seed(page, { version: 1, x: -5.83, z: -23.37, yaw: -85 })
+  await page.reload()
+  await dialog.getByRole('button', { name: '닫기' }).click({ timeout: 30000 })
+  await page.getByRole('button', { name: /시선 맞추기/ }).click()
+  await page.keyboard.press('e')
+  await dialog.getByRole('button', { name: /사진 촬영/ }).click()
+  await expect(dialog.getByRole('status')).toContainText('저장 실패')
+  await page.keyboard.press('l')
+  await expect(dialog.getByRole('img', { name: /산책하며 찍은/ })).toBeVisible()
+  await expect(dialog.getByRole('link', { name: '사진 다운로드' })).toBeVisible()
+  await context.close()
+})
+
 test('다온에게 저장한 사진을 보여주고 대화로 돌아와도 의뢰가 바뀌지 않는다', async ({ page }) => {
   await page.goto('/#walk')
   const talk = page.getByRole('button', { name: /다온과 대화하기/ })
@@ -519,6 +539,7 @@ test('완주한 뒤 다시 찍은 사진을 보여줘도 도장은 하나이고 
 })
 
 test('첫 입력 뒤에만 소리를 켜고 멈춘 화면에서는 정지하며 음소거를 복원한다', async ({ page }) => {
+  test.skip(await page.evaluate(() => !('AudioContext' in window)), 'Windows용 WebKit에는 소리 기능이 없다')
   await page.addInitScript(() => {
     const w = window as unknown as { audio: AudioContext[]; taps: number; peak: () => number }
     w.audio = []
@@ -610,6 +631,7 @@ test('첫 입력 뒤에만 소리를 켜고 멈춘 화면에서는 정지하며 
 })
 
 test('다온과 대화할 때는 조용하고 타워를 감상할 때는 물소리가 이어진다', async ({ page }) => {
+  test.skip(await page.evaluate(() => !('AudioContext' in window)), 'Windows용 WebKit에는 소리 기능이 없다')
   await page.addInitScript(() => {
     const Native = AudioContext
     window.AudioContext = class extends Native {

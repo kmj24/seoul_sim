@@ -1,7 +1,7 @@
 # Seoul Sim V2 개발 계획
 
-**2026-12-28 KST · M1 D08 완료 · 구현 8/16**  
-[D02 실측](D02.md) · [D03 로컬 시험](D03.md) · [D04 저장 계약](D04.md) · [D05 파일 이전](D05.md) · [D06 복구](D06.md) · [D07 로딩 실험](D07.md) · [D08 채택 판정](D08.md) · [다음 작업 D09](STATUS.md) · [V1 이관표](../../version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것) · [V1 최종 검증](../../version1/currentDevLevel/phases/M3.md#d24)
+**2026-12-28 KST · M2 D09 완료(Safari 미검증) · 구현 9/16**  
+[D02 실측](D02.md) · [D03 로컬 시험](D03.md) · [D04 저장 계약](D04.md) · [D05 파일 이전](D05.md) · [D06 복구](D06.md) · [D07 로딩 실험](D07.md) · [D08 채택 판정](D08.md) · [D09 데스크톱 브라우저](D09.md) · [다음 작업 D10](STATUS.md) · [V1 이관표](../../version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것) · [V1 최종 검증](../../version1/currentDevLevel/phases/M3.md#d24)
 
 ## 이번 버전에서 만들 경험
 

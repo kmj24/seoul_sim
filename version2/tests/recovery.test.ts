@@ -82,6 +82,22 @@ it('같은 탭이 두 번 저장한 사이에 열린 탭도 최신 위치와 사
   restored.close()
 })
 
+it('충돌 검사를 마지막에 요청해 앞선 쓰기까지 함께 취소되게 한다', async () => {
+  const save = await openSave([])
+  const calls: string[] = []
+  for (const name of ['put', 'delete', 'add'] as const) {
+    const original = IDBObjectStore.prototype[name]
+    vi.spyOn(IDBObjectStore.prototype, name).mockImplementation(function (this: IDBObjectStore, ...args: unknown[]) {
+      calls.push(name)
+      return (original as (...args: unknown[]) => never).apply(this, args)
+    } as never)
+  }
+  await save.save(spawn, emptyJournal)
+  await save.save(next, done)
+  expect(calls).toEqual(['put', 'add', 'put', 'put', 'delete', 'add'])
+  save.close()
+})
+
 it('DB 1 연결을 종료하고 기존 기록을 보존하며 구버전 재연결을 거절한다', async () => {
   const old = indexedDB.open(database, 1)
   old.onupgradeneeded = () => old.result.createObjectStore('player').put({version:1,...next}, 'south')

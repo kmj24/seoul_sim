@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useRef, useState } from 'react'
+import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { WebGLRenderer, PCFShadowMap } from 'three'
 import {
@@ -185,7 +185,8 @@ function App() {
       canvas.current?.focus({ preventScroll: true })
     }
   }, [ready, paused, panel])
-  useEffect(() => {
+  // 화면이 보이는 순간부터 단축키가 듣도록 그리기 전에 연결한다.
+  useLayoutEffect(() => {
     function key(e: KeyboardEvent) {
       if (!ready || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.code === 'KeyL' && album) {
