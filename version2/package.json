@@ -31,8 +31,6 @@
     "test:e2e": "npm run build && playwright test",
     "test:private": "npm run typecheck && node tools/private-preview.mjs",
     "measure:load": "npm run build && node tools/measure-load.mjs",
-    "measure:wasm": "node tools/d07.mjs",
-    "test:wasm": "node tools/d07.mjs --build-only && node tools/check-wasm.mjs",
     "world": "python3 tools/world/split.py",
     "world:east": "python3 tools/world/east.py"
   }

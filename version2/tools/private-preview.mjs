@@ -9,6 +9,7 @@ import { extname, join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { build } from 'vite'
 import { chromium, expect, request } from '@playwright/test'
+import { args } from './measure-load.mjs'
 
 // 로컬 시험 전용. 인증서와 암호는 실행 중에만 사용한다.
 function certificate() {
@@ -27,7 +28,7 @@ const mime = {
   '.woff2': 'font/woff2',
 }
 const sub = '/seoul-sim/'
-const model = 'models/nuri-motion.glb'
+const model = 'models/nuri-motion.glb.gz'
 
 async function bundle() {
   const dir = await mkdtemp(join(tmpdir(), 'seoul-d03-'))
@@ -40,7 +41,7 @@ async function bundle() {
       const name = path.slice(dir.length + 1).replaceAll('\\', '/')
       const bytes = await readFile(path)
       const type = mime[extname(name)] || 'application/octet-stream'
-      const gzip = type.startsWith('text/') ? gzipSync(bytes) : null
+      const gzip = type.startsWith('text/') || type === 'application/wasm' ? gzipSync(bytes) : null
       const etag = 'W/"' + createHash('sha256').update(bytes).digest('hex') + '"'
       files.set(name, { bytes, gzip, etag, type })
     }
@@ -100,11 +101,13 @@ async function inspect(browser, origin, credentials, base, hash) {
       paths.add(u.pathname.slice(base.length))
     })
     await page.addInitScript(() => {
-      const instantiate = WebAssembly.instantiate
-      WebAssembly.instantiate = async (...args) => {
-        const result = await instantiate(...args)
-        window.wasmReady = true
-        return result
+      for (const name of ['instantiate', 'instantiateStreaming']) {
+        const original = WebAssembly[name]
+        WebAssembly[name] = async (...args) => {
+          const result = await original(...args)
+          window.wasmReady = name
+          return result
+        }
       }
     })
     for (const reload of [false, true]) {
@@ -120,7 +123,7 @@ async function inspect(browser, origin, credentials, base, hash) {
         await expect(page.locator('.status strong')).toContainText('걷기')
         await page.keyboard.up('w')
       }
-      assert(await page.evaluate(() => window.wasmReady && window.isSecureContext))
+      assert.equal(await page.evaluate(() => window.isSecureContext && window.wasmReady), 'instantiateStreaming')
       const icon = await page.evaluate(async () => {
         const res = await fetch(document.querySelector('link[rel=icon]').href)
         return [new URL(res.url).pathname, res.headers.get('content-type'), (await res.text()).includes('<svg')]
@@ -130,6 +133,7 @@ async function inspect(browser, origin, credentials, base, hash) {
     }
     const tiles = [...paths].filter(p => p.startsWith('assets/tile-'))
     assert(tiles.length && paths.has(model) && [...paths].some(p => p.startsWith('assets/rapier-')))
+    assert([...paths].some(p => p.endsWith('.wasm')))
     console.log(base + '#' + hash, 'direct + reload OK; tiles', tiles.length, 'GLB, SVG, Rapier WASM OK')
   } finally { await ctx.close() }
 }
@@ -160,7 +164,7 @@ try {
     assert.equal((await client.get(origin + base + 'missing.js')).status(), 404)
     console.log(base, files.size + 1, 'guest requests blocked; gzip, ETag, missing file OK')
   }
-  browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
+  browser = await chromium.launch({ channel: 'chrome', args })
   console.log('Chrome', browser.version())
   for (const base of ['/', sub])
     for (const hash of ['walk', 'map']) await inspect(browser, origin, credentials, base, hash)

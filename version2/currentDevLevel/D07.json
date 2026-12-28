@@ -1,0 +1,6177 @@
+{
+ "note": "요청별 목록은 각 측정의 첫 빈 캐시 회차에만 남겼다. again은 같은 조건의 재측정이다.",
+ "local": {
+  "control": {
+   "info": {
+    "started": "2026-12-28T07:12:49.231Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, unthrottled",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "0d9997ad7c6f4f43e3b5d5a7c5626233048e46539cf6394c4a0980bd2b0e73fb"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 3208567,
+     "fcpMs": 224,
+     "firstSceneMs": 791.5,
+     "inputMs": 812.5,
+     "movedMs": 845.4,
+     "responseMs": 47.2
+    },
+    "revisit": {
+     "bytes": 6340,
+     "fcpMs": 132,
+     "firstSceneMs": 719,
+     "inputMs": 726.8,
+     "movedMs": 758.6,
+     "responseMs": 31.8
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 1301,
+     "inputMs": 1310.6,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 1483.2,
+     "to": {
+      "x": -28.950109127044676,
+      "z": -14.534703538894654
+     },
+     "fcpMs": 548,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 172.6,
+     "bytes": 3208567,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-DGZh74Qq.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123749
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-fydst1je.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1645856
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 949101
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 743.7,
+     "inputMs": 752.8,
+     "from": {
+      "x": -28.950098037719727,
+      "z": -14.53475570678711
+     },
+     "movedMs": 801,
+     "to": {
+      "x": -28.94455337524414,
+      "z": -14.560839653015137
+     },
+     "fcpMs": 144,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 48.2,
+     "bytes": 6340
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 781.2,
+     "inputMs": 798.2,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 845.4,
+     "to": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "fcpMs": 224,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 47.2,
+     "bytes": 3208567
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 687.3,
+     "inputMs": 717.9,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 750.7,
+     "to": {
+      "x": -28.977788082122803,
+      "z": -14.404492479324341
+     },
+     "fcpMs": 132,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.8,
+     "bytes": 6519
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 791.5,
+     "inputMs": 812.5,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 844.7,
+     "to": {
+      "x": -28.999966732025147,
+      "z": -14.300156694412232
+     },
+     "fcpMs": 228,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.2,
+     "bytes": 3181947
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 719,
+     "inputMs": 726.8,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 758.6,
+     "to": {
+      "x": -28.972309955596923,
+      "z": -14.430263418197631
+     },
+     "fcpMs": 128,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.8,
+     "bytes": 32960
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 795.5,
+     "inputMs": 826.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 857,
+     "to": {
+      "x": -28.994488605499267,
+      "z": -14.325927633285522
+     },
+     "fcpMs": 220,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.9,
+     "bytes": 3181947
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 717.6,
+     "inputMs": 726.8,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 757.4,
+     "to": {
+      "x": -28.972332134246827,
+      "z": -14.43015908241272
+     },
+     "fcpMs": 136,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.6,
+     "bytes": 6340
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 781.2,
+     "inputMs": 790.5,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 840,
+     "to": {
+      "x": -28.994466426849364,
+      "z": -14.326031969070435
+     },
+     "fcpMs": 224,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 49.5,
+     "bytes": 3208567
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 736.7,
+     "inputMs": 756.5,
+     "from": {
+      "x": -28.97227668762207,
+      "z": -14.430419921875
+     },
+     "movedMs": 788.1,
+     "to": {
+      "x": -28.966743114471434,
+      "z": -14.456451700210572
+     },
+     "fcpMs": 124,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.6,
+     "bytes": 6340
+    }
+   ]
+  },
+  "wasm": {
+   "info": {
+    "started": "2026-12-28T07:13:04.465Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, unthrottled",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "bdb20851ad390625bd057276318ce8a914995fddd7f63dbfc51f6b6190b74ff5"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 2752425,
+     "fcpMs": 128,
+     "firstSceneMs": 717.8,
+     "inputMs": 729.8,
+     "movedMs": 759.1,
+     "responseMs": 30.7
+    },
+    "revisit": {
+     "bytes": 6631,
+     "fcpMs": 120,
+     "firstSceneMs": 696.2,
+     "inputMs": 705.8,
+     "movedMs": 749.8,
+     "responseMs": 31.3
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 954.8,
+     "inputMs": 963.4,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 1206.1,
+     "to": {
+      "x": -28.955664878845216,
+      "z": -14.50856742477417
+     },
+     "fcpMs": 404,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 242.7,
+     "bytes": 2752425,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-B5d2Gl7N.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123751
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-BJgAnjj7.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 39319
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/rapier_wasm3d_bg-C6GCbKVJ.wasm",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1177013
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 949101
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 706.5,
+     "inputMs": 715.3,
+     "from": {
+      "x": -28.955642700195312,
+      "z": -14.508671760559082
+     },
+     "movedMs": 745.2,
+     "to": {
+      "x": -28.950109127044676,
+      "z": -14.534703538894654
+     },
+     "fcpMs": 124,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 29.9,
+     "bytes": 6631
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 696.2,
+     "inputMs": 707.6,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 737.7,
+     "to": {
+      "x": -28.999966732025147,
+      "z": -14.300156694412232
+     },
+     "fcpMs": 128,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.1,
+     "bytes": 2752425
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 684.6,
+     "inputMs": 695.2,
+     "from": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "movedMs": 726.5,
+     "to": {
+      "x": -28.977810260772706,
+      "z": -14.404388143539428
+     },
+     "fcpMs": 124,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.3,
+     "bytes": 6631
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 723.5,
+     "inputMs": 733.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 780.4,
+     "to": {
+      "x": -28.994488605499267,
+      "z": -14.325927633285522
+     },
+     "fcpMs": 124,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 47.1,
+     "bytes": 2752425
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 696.2,
+     "inputMs": 705.3,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 752.9,
+     "to": {
+      "x": -28.977799171447753,
+      "z": -14.404440311431884
+     },
+     "fcpMs": 112,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 47.6,
+     "bytes": 6631
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 717.8,
+     "inputMs": 729.8,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 759.1,
+     "to": {
+      "x": -28.994477516174317,
+      "z": -14.32597980117798
+     },
+     "fcpMs": 108,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 29.3,
+     "bytes": 2752425
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 715.6,
+     "inputMs": 723.7,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 754.4,
+     "to": {
+      "x": -28.972298866271974,
+      "z": -14.430315586090089
+     },
+     "fcpMs": 104,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.7,
+     "bytes": 33251
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 703,
+     "inputMs": 722.8,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 753.5,
+     "to": {
+      "x": -28.98893285369873,
+      "z": -14.352063747406007
+     },
+     "fcpMs": 128,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.7,
+     "bytes": 2752425
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 685.1,
+     "inputMs": 705.8,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 749.8,
+     "to": {
+      "x": -28.966765293121338,
+      "z": -14.456347364425659
+     },
+     "fcpMs": 120,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 44,
+     "bytes": 33251
+    }
+   ]
+  },
+  "model": {
+   "info": {
+    "started": "2026-12-28T07:13:18.910Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, unthrottled",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "e2c3fdd1327a6171bf494157bd087a363cf136c86c3903c99dc40b1ff8d01fbe"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 2426940,
+     "fcpMs": 224,
+     "firstSceneMs": 832.7,
+     "inputMs": 841.3,
+     "movedMs": 884.5,
+     "responseMs": 48
+    },
+    "revisit": {
+     "bytes": 6519,
+     "fcpMs": 132,
+     "firstSceneMs": 723.2,
+     "inputMs": 735.5,
+     "movedMs": 784,
+     "responseMs": 34.1
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 1267.2,
+     "inputMs": 1277.9,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 1344,
+     "to": {
+      "x": -28.99451078414917,
+      "z": -14.32582329750061
+     },
+     "fcpMs": 532,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 66.1,
+     "bytes": 2453560,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-KQc1r9po.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123836
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-fydst1je.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1645856
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb.gz",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 194007
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 723.2,
+     "inputMs": 763.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 795.3,
+     "to": {
+      "x": -28.994466426849364,
+      "z": -14.326031969070435
+     },
+     "fcpMs": 140,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32,
+     "bytes": 6519
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 840.3,
+     "inputMs": 850.4,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 884.5,
+     "to": {
+      "x": -28.994466426849364,
+      "z": -14.326031969070435
+     },
+     "fcpMs": 224,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 34.1,
+     "bytes": 2426940
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 707.2,
+     "inputMs": 732.9,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 765.1,
+     "to": {
+      "x": -28.972298866271974,
+      "z": -14.430315586090089
+     },
+     "fcpMs": 128,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.2,
+     "bytes": 32960
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 799.3,
+     "inputMs": 809.9,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 869.8,
+     "to": {
+      "x": -28.98893285369873,
+      "z": -14.352063747406007
+     },
+     "fcpMs": 216,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 59.9,
+     "bytes": 2426940
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 751.6,
+     "inputMs": 760.9,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 811.4,
+     "to": {
+      "x": -28.977832439422606,
+      "z": -14.404283807754517
+     },
+     "fcpMs": 136,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 50.5,
+     "bytes": 6340
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 832.7,
+     "inputMs": 841.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 889.3,
+     "to": {
+      "x": -28.988921764373778,
+      "z": -14.352115915298462
+     },
+     "fcpMs": 224,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 48,
+     "bytes": 2426940
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 702,
+     "inputMs": 735.3,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 769.4,
+     "to": {
+      "x": -28.97227668762207,
+      "z": -14.430419921875
+     },
+     "fcpMs": 132,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 34.1,
+     "bytes": 32960
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 829.9,
+     "inputMs": 839.4,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 872.2,
+     "to": {
+      "x": -28.994488605499267,
+      "z": -14.325927633285522
+     },
+     "fcpMs": 220,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.8,
+     "bytes": 2426940
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 725.7,
+     "inputMs": 735.5,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 784,
+     "to": {
+      "x": -28.97228777694702,
+      "z": -14.430367753982544
+     },
+     "fcpMs": 124,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 48.5,
+     "bytes": 6340
+    }
+   ]
+  },
+  "both": {
+   "info": {
+    "started": "2026-12-28T07:13:34.365Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, unthrottled",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "a403734ca2fade8ea6c95a1d69b17474225c181f96cf342a8f64ea0d28ce3c17"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 1997418,
+     "fcpMs": 124,
+     "firstSceneMs": 715.2,
+     "inputMs": 730.5,
+     "movedMs": 766.5,
+     "responseMs": 46.4
+    },
+    "revisit": {
+     "bytes": 6631,
+     "fcpMs": 116,
+     "firstSceneMs": 696.5,
+     "inputMs": 717,
+     "movedMs": 748.9,
+     "responseMs": 31.7
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 980.8,
+     "inputMs": 989.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 1055.5,
+     "to": {
+      "x": -28.99442206954956,
+      "z": -14.32624064064026
+     },
+     "fcpMs": 412,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 66.4,
+     "bytes": 2024038,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-ByoCCKnD.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123838
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-BJgAnjj7.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 39319
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/rapier_wasm3d_bg-C6GCbKVJ.wasm",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1177013
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb.gz",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 194007
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 700.6,
+     "inputMs": 718.1,
+     "from": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "movedMs": 748.9,
+     "to": {
+      "x": -28.983377101898192,
+      "z": -14.37819986152649
+     },
+     "fcpMs": 120,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.8,
+     "bytes": 6631
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 715.2,
+     "inputMs": 736.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 766.5,
+     "to": {
+      "x": -28.988921764373778,
+      "z": -14.352115915298462
+     },
+     "fcpMs": 124,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.2,
+     "bytes": 1997418
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 681.4,
+     "inputMs": 701.3,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 733,
+     "to": {
+      "x": -28.966754203796388,
+      "z": -14.456399532318116
+     },
+     "fcpMs": 116,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.7,
+     "bytes": 33251
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 714.9,
+     "inputMs": 725.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 756.3,
+     "to": {
+      "x": -28.994477516174317,
+      "z": -14.32597980117798
+     },
+     "fcpMs": 116,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31,
+     "bytes": 1997418
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 687.8,
+     "inputMs": 698.4,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 730,
+     "to": {
+      "x": -28.97785461807251,
+      "z": -14.404179471969604
+     },
+     "fcpMs": 112,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.6,
+     "bytes": 6631
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 717.5,
+     "inputMs": 730.5,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 779,
+     "to": {
+      "x": -28.994488605499267,
+      "z": -14.325927633285522
+     },
+     "fcpMs": 120,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 48.5,
+     "bytes": 1997418
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 717.6,
+     "inputMs": 726.1,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 774.7,
+     "to": {
+      "x": -28.972309955596923,
+      "z": -14.430263418197631
+     },
+     "fcpMs": 124,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 48.6,
+     "bytes": 6631
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 711.5,
+     "inputMs": 719.9,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 766.3,
+     "to": {
+      "x": -28.994444248199464,
+      "z": -14.326136304855346
+     },
+     "fcpMs": 136,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 46.4,
+     "bytes": 1997418
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 696.5,
+     "inputMs": 717,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 761.1,
+     "to": {
+      "x": -28.972243419647217,
+      "z": -14.430576425552369
+     },
+     "fcpMs": 116,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 44.1,
+     "bytes": 6631
+    }
+   ]
+  },
+  "control-again": {
+   "info": {
+    "started": "2026-12-28T07:13:48.901Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, unthrottled",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "0d9997ad7c6f4f43e3b5d5a7c5626233048e46539cf6394c4a0980bd2b0e73fb"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 3181947,
+     "fcpMs": 228,
+     "firstSceneMs": 836.6,
+     "inputMs": 848.1,
+     "movedMs": 890.3,
+     "responseMs": 33.1
+    },
+    "revisit": {
+     "bytes": 6340,
+     "fcpMs": 136,
+     "firstSceneMs": 732.7,
+     "inputMs": 748.9,
+     "movedMs": 780.8,
+     "responseMs": 32.2
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 1152.5,
+     "inputMs": 1161.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 1408,
+     "to": {
+      "x": -28.955642700195312,
+      "z": -14.508671760559082
+     },
+     "fcpMs": 560,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 246.7,
+     "bytes": 3208567,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-DGZh74Qq.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123749
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-fydst1je.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1645856
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 949101
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 740.1,
+     "inputMs": 761,
+     "from": {
+      "x": -28.950098037719727,
+      "z": -14.53475570678711
+     },
+     "movedMs": 790.4,
+     "to": {
+      "x": -28.94456446456909,
+      "z": -14.560787485122681
+     },
+     "fcpMs": 144,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 29.4,
+     "bytes": 6340
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 848.1,
+     "inputMs": 857.8,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 890.3,
+     "to": {
+      "x": -28.99451078414917,
+      "z": -14.32582329750061
+     },
+     "fcpMs": 232,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.5,
+     "bytes": 3181947
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 716.9,
+     "inputMs": 750.2,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 782.8,
+     "to": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "fcpMs": 136,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.6,
+     "bytes": 6340
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 803.1,
+     "inputMs": 829.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 862.2,
+     "to": {
+      "x": -28.99452187347412,
+      "z": -14.325771129608155
+     },
+     "fcpMs": 224,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.1,
+     "bytes": 3208567
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 740.2,
+     "inputMs": 748.9,
+     "from": {
+      "x": -28.97227668762207,
+      "z": -14.430419921875
+     },
+     "movedMs": 780.8,
+     "to": {
+      "x": -28.966754203796388,
+      "z": -14.456399532318116
+     },
+     "fcpMs": 140,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.9,
+     "bytes": 6340
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 836.6,
+     "inputMs": 848.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 896.4,
+     "to": {
+      "x": -28.994455337524414,
+      "z": -14.32608413696289
+     },
+     "fcpMs": 220,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 48.3,
+     "bytes": 3181947
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 732.7,
+     "inputMs": 741.1,
+     "from": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "movedMs": 773.3,
+     "to": {
+      "x": -28.97784352874756,
+      "z": -14.404231639862061
+     },
+     "fcpMs": 136,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.2,
+     "bytes": 6340
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 822.4,
+     "inputMs": 832.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 862.5,
+     "to": {
+      "x": -28.98889958572388,
+      "z": -14.352220251083374
+     },
+     "fcpMs": 228,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.4,
+     "bytes": 3181947
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 721.8,
+     "inputMs": 733.6,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 766.8,
+     "to": {
+      "x": -28.96668766784668,
+      "z": -14.456712539672852
+     },
+     "fcpMs": 128,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.2,
+     "bytes": 6340
+    }
+   ]
+  }
+ },
+ "slow": {
+  "control": {
+   "info": {
+    "started": "2026-12-28T07:14:04.265Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, 10Mbps down, 40ms latency",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "0d9997ad7c6f4f43e3b5d5a7c5626233048e46539cf6394c4a0980bd2b0e73fb"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 3208435,
+     "fcpMs": 1836,
+     "firstSceneMs": 3320.1,
+     "inputMs": 3327.7,
+     "movedMs": 3368.6,
+     "responseMs": 32.7
+    },
+    "revisit": {
+     "bytes": 6519,
+     "fcpMs": 252,
+     "firstSceneMs": 974.5,
+     "inputMs": 986.8,
+     "movedMs": 1018.6,
+     "responseMs": 31.8
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 3644,
+     "inputMs": 3659.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3725.4,
+     "to": {
+      "x": -28.994488605499267,
+      "z": -14.325927633285522
+     },
+     "fcpMs": 1896,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 66.1,
+     "bytes": 3208435,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-DGZh74Qq.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123749
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-fydst1je.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1645724
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 949101
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 974.5,
+     "inputMs": 986.8,
+     "from": {
+      "x": -28.994455337524414,
+      "z": -14.32608413696289
+     },
+     "movedMs": 1017.7,
+     "to": {
+      "x": -28.98894394302368,
+      "z": -14.35201157951355
+     },
+     "fcpMs": 248,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.9,
+     "bytes": 6519
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 3320.1,
+     "inputMs": 3327.7,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3368.6,
+     "to": {
+      "x": -28.98889958572388,
+      "z": -14.352220251083374
+     },
+     "fcpMs": 1844,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 40.9,
+     "bytes": 3208435
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 989.5,
+     "inputMs": 1001.8,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1035.4,
+     "to": {
+      "x": -28.97785461807251,
+      "z": -14.404179471969604
+     },
+     "fcpMs": 252,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.6,
+     "bytes": 6519
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 3310.7,
+     "inputMs": 3324.7,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3357.4,
+     "to": {
+      "x": -28.994488605499267,
+      "z": -14.325927633285522
+     },
+     "fcpMs": 1828,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.7,
+     "bytes": 3208435
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 969.9,
+     "inputMs": 982.5,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1014,
+     "to": {
+      "x": -28.977832439422606,
+      "z": -14.404283807754517
+     },
+     "fcpMs": 260,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.5,
+     "bytes": 6519
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 3310.7,
+     "inputMs": 3326,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3357.5,
+     "to": {
+      "x": -28.994488605499267,
+      "z": -14.325927633285522
+     },
+     "fcpMs": 1828,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.5,
+     "bytes": 3181815
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 973.3,
+     "inputMs": 986.3,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1018.6,
+     "to": {
+      "x": -28.97785461807251,
+      "z": -14.404179471969604
+     },
+     "fcpMs": 248,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.3,
+     "bytes": 32960
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 3335.4,
+     "inputMs": 3351.6,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3383.2,
+     "to": {
+      "x": -28.994477516174317,
+      "z": -14.325979801177978
+     },
+     "fcpMs": 1836,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.6,
+     "bytes": 3181815
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 995.6,
+     "inputMs": 1007,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1038.8,
+     "to": {
+      "x": -28.97785461807251,
+      "z": -14.404179471969604
+     },
+     "fcpMs": 276,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 31.8,
+     "bytes": 32960
+    }
+   ]
+  },
+  "wasm": {
+   "info": {
+    "started": "2026-12-28T07:14:33.864Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, 10Mbps down, 40ms latency",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "bdb20851ad390625bd057276318ce8a914995fddd7f63dbfc51f6b6190b74ff5"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 2752425,
+     "fcpMs": 536,
+     "firstSceneMs": 3133.4,
+     "inputMs": 3146.6,
+     "movedMs": 3184.2,
+     "responseMs": 41.6
+    },
+    "revisit": {
+     "bytes": 6631,
+     "fcpMs": 236,
+     "firstSceneMs": 1034,
+     "inputMs": 1046.2,
+     "movedMs": 1078.7,
+     "responseMs": 36
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 3378.9,
+     "inputMs": 3393.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3556.7,
+     "to": {
+      "x": -28.96117627334595,
+      "z": -14.48263998222351
+     },
+     "fcpMs": 580,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 163.4,
+     "bytes": 2752425,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-B5d2Gl7N.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123751
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-BJgAnjj7.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 39319
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/rapier_wasm3d_bg-C6GCbKVJ.wasm",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1177013
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 949101
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 1015.8,
+     "inputMs": 1029.6,
+     "from": {
+      "x": -28.955642700195312,
+      "z": -14.508671760559082
+     },
+     "movedMs": 1065.6,
+     "to": {
+      "x": -28.950109127044676,
+      "z": -14.534703538894654
+     },
+     "fcpMs": 236,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 36,
+     "bytes": 6631
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 3133.4,
+     "inputMs": 3147.2,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3183.3,
+     "to": {
+      "x": -28.98893285369873,
+      "z": -14.352063747406007
+     },
+     "fcpMs": 536,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 36.1,
+     "bytes": 2779045
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 1043.5,
+     "inputMs": 1056.5,
+     "from": {
+      "x": -28.97227668762207,
+      "z": -14.430419921875
+     },
+     "movedMs": 1089.3,
+     "to": {
+      "x": -28.966776382446287,
+      "z": -14.456295196533203
+     },
+     "fcpMs": 236,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.8,
+     "bytes": 6810
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 3137.2,
+     "inputMs": 3146.6,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3188.2,
+     "to": {
+      "x": -28.99443315887451,
+      "z": -14.326188472747804
+     },
+     "fcpMs": 524,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 41.6,
+     "bytes": 2779045
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 1038,
+     "inputMs": 1049.7,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1088.3,
+     "to": {
+      "x": -28.97226559829712,
+      "z": -14.430472089767456
+     },
+     "fcpMs": 248,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 38.6,
+     "bytes": 6631
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 3133.1,
+     "inputMs": 3142.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3184.2,
+     "to": {
+      "x": -28.994466426849364,
+      "z": -14.326031969070435
+     },
+     "fcpMs": 544,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 42.1,
+     "bytes": 2752425
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 1010.4,
+     "inputMs": 1023.2,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1062.4,
+     "to": {
+      "x": -28.97227668762207,
+      "z": -14.430419921875
+     },
+     "fcpMs": 236,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 39.2,
+     "bytes": 6631
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 3129.8,
+     "inputMs": 3144.6,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3181.9,
+     "to": {
+      "x": -28.98893285369873,
+      "z": -14.352063747406005
+     },
+     "fcpMs": 528,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 37.3,
+     "bytes": 2752425
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 1034,
+     "inputMs": 1046.2,
+     "from": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "movedMs": 1078.7,
+     "to": {
+      "x": -28.983388191223145,
+      "z": -14.378147693634034
+     },
+     "fcpMs": 240,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.5,
+     "bytes": 33251
+    }
+   ]
+  },
+  "model": {
+   "info": {
+    "started": "2026-12-28T07:15:02.724Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, 10Mbps down, 40ms latency",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "e2c3fdd1327a6171bf494157bd087a363cf136c86c3903c99dc40b1ff8d01fbe"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 2453428,
+     "fcpMs": 1836,
+     "firstSceneMs": 2749.5,
+     "inputMs": 2763.3,
+     "movedMs": 2800.3,
+     "responseMs": 37
+    },
+    "revisit": {
+     "bytes": 6519,
+     "fcpMs": 252,
+     "firstSceneMs": 1026.5,
+     "inputMs": 1040,
+     "movedMs": 1075.3,
+     "responseMs": 35.6
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 3087.9,
+     "inputMs": 3103.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3175.4,
+     "to": {
+      "x": -28.994455337524414,
+      "z": -14.32608413696289
+     },
+     "fcpMs": 1916,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 72.3,
+     "bytes": 2453428,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-KQc1r9po.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123836
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-fydst1je.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1645724
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb.gz",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 194007
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 1015.5,
+     "inputMs": 1029.6,
+     "from": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "movedMs": 1065.2,
+     "to": {
+      "x": -28.988888496398925,
+      "z": -14.35227241897583
+     },
+     "fcpMs": 252,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 35.6,
+     "bytes": 6340
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 2749.5,
+     "inputMs": 2763.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2800.3,
+     "to": {
+      "x": -28.994499694824217,
+      "z": -14.325875465393066
+     },
+     "fcpMs": 1836,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 37,
+     "bytes": 2453428
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 1028.7,
+     "inputMs": 1041.8,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1075.3,
+     "to": {
+      "x": -28.97785461807251,
+      "z": -14.404179471969604
+     },
+     "fcpMs": 252,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.5,
+     "bytes": 6519
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 2724.2,
+     "inputMs": 2738.2,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2772.3,
+     "to": {
+      "x": -28.994455337524414,
+      "z": -14.32608413696289
+     },
+     "fcpMs": 1836,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 34.1,
+     "bytes": 2453428
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 1004.9,
+     "inputMs": 1018.6,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1054.4,
+     "to": {
+      "x": -28.977832439422606,
+      "z": -14.404283807754517
+     },
+     "fcpMs": 248,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 35.8,
+     "bytes": 6519
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 2753.6,
+     "inputMs": 2770.9,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2808.6,
+     "to": {
+      "x": -28.994455337524414,
+      "z": -14.32608413696289
+     },
+     "fcpMs": 1824,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 37.7,
+     "bytes": 2426808
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 1026.5,
+     "inputMs": 1040,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1076.5,
+     "to": {
+      "x": -28.97227668762207,
+      "z": -14.430419921875
+     },
+     "fcpMs": 248,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 36.5,
+     "bytes": 32960
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 2734.3,
+     "inputMs": 2748.8,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2785.1,
+     "to": {
+      "x": -28.994466426849364,
+      "z": -14.326031969070435
+     },
+     "fcpMs": 1852,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 36.3,
+     "bytes": 2426808
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 1034.9,
+     "inputMs": 1049.2,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1084.1,
+     "to": {
+      "x": -28.97785461807251,
+      "z": -14.404179471969604
+     },
+     "fcpMs": 256,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 34.9,
+     "bytes": 6340
+    }
+   ]
+  },
+  "both": {
+   "info": {
+    "started": "2026-12-28T07:15:29.867Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, 10Mbps down, 40ms latency",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "a403734ca2fade8ea6c95a1d69b17474225c181f96cf342a8f64ea0d28ce3c17"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 2024038,
+     "fcpMs": 528,
+     "firstSceneMs": 2530,
+     "inputMs": 2544,
+     "movedMs": 2577.3,
+     "responseMs": 40
+    },
+    "revisit": {
+     "bytes": 6810,
+     "fcpMs": 228,
+     "firstSceneMs": 1026.2,
+     "inputMs": 1040.4,
+     "movedMs": 1073.3,
+     "responseMs": 32.9
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 2763,
+     "inputMs": 2776.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2959.9,
+     "to": {
+      "x": -28.955675968170166,
+      "z": -14.508515256881713
+     },
+     "fcpMs": 580,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 183.8,
+     "bytes": 2024038,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-ByoCCKnD.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123838
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-BJgAnjj7.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 39319
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/rapier_wasm3d_bg-C6GCbKVJ.wasm",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1177013
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb.gz",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 194007
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 1063.2,
+     "inputMs": 1076.3,
+     "from": {
+      "x": -28.955642700195312,
+      "z": -14.508671760559082
+     },
+     "movedMs": 1108.6,
+     "to": {
+      "x": -28.95013130569458,
+      "z": -14.53459920310974
+     },
+     "fcpMs": 240,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.3,
+     "bytes": 6810
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 2530,
+     "inputMs": 2544,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2577.3,
+     "to": {
+      "x": -28.99443315887451,
+      "z": -14.326188472747804
+     },
+     "fcpMs": 516,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.3,
+     "bytes": 2024038
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 1023.4,
+     "inputMs": 1036.8,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 1072.1,
+     "to": {
+      "x": -28.97228777694702,
+      "z": -14.430367753982544
+     },
+     "fcpMs": 228,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 35.3,
+     "bytes": 6810
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 2516,
+     "inputMs": 2529.5,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2569.5,
+     "to": {
+      "x": -28.98894394302368,
+      "z": -14.35201157951355
+     },
+     "fcpMs": 516,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 40,
+     "bytes": 2024038
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 1019.8,
+     "inputMs": 1034.2,
+     "from": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "movedMs": 1064.3,
+     "to": {
+      "x": -28.983388191223145,
+      "z": -14.378147693634032
+     },
+     "fcpMs": 228,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 30.1,
+     "bytes": 6810
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 2522,
+     "inputMs": 2529.9,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2577.1,
+     "to": {
+      "x": -28.988888496398925,
+      "z": -14.352272418975831
+     },
+     "fcpMs": 528,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 47.2,
+     "bytes": 2024038
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 1029.7,
+     "inputMs": 1043.3,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 1076.9,
+     "to": {
+      "x": -28.966809650421144,
+      "z": -14.456138692855836
+     },
+     "fcpMs": 236,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.6,
+     "bytes": 6810
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 2552.8,
+     "inputMs": 2566.4,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2600.4,
+     "to": {
+      "x": -28.994499694824217,
+      "z": -14.325875465393066
+     },
+     "fcpMs": 544,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 34,
+     "bytes": 2024038
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 1026.2,
+     "inputMs": 1040.4,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1073.3,
+     "to": {
+      "x": -28.97786570739746,
+      "z": -14.404127304077148
+     },
+     "fcpMs": 228,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.9,
+     "bytes": 6810
+    }
+   ]
+  },
+  "model-again": {
+   "info": {
+    "started": "2026-12-28T07:16:23.728Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, 10Mbps down, 40ms latency",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "e2c3fdd1327a6171bf494157bd087a363cf136c86c3903c99dc40b1ff8d01fbe"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 2453428,
+     "fcpMs": 1828,
+     "firstSceneMs": 2738.6,
+     "inputMs": 2761.8,
+     "movedMs": 2794.3,
+     "responseMs": 34.2
+    },
+    "revisit": {
+     "bytes": 6519,
+     "fcpMs": 256,
+     "firstSceneMs": 1008.1,
+     "inputMs": 1020.6,
+     "movedMs": 1053.3,
+     "responseMs": 33.8
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 3174.2,
+     "inputMs": 3188.1,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3370.5,
+     "to": {
+      "x": -28.96117627334595,
+      "z": -14.48263998222351
+     },
+     "fcpMs": 1912,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 182.4,
+     "bytes": 2426808,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-KQc1r9po.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123836
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-fydst1je.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1645724
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb.gz",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 194007
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 1013.8,
+     "inputMs": 1027.7,
+     "from": {
+      "x": -28.955642700195312,
+      "z": -14.508671760559082
+     },
+     "movedMs": 1060.3,
+     "to": {
+      "x": -28.95013130569458,
+      "z": -14.53459920310974
+     },
+     "fcpMs": 252,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.6,
+     "bytes": 6519
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 2780.1,
+     "inputMs": 2794,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2833.7,
+     "to": {
+      "x": -28.98889958572388,
+      "z": -14.352220251083374
+     },
+     "fcpMs": 1848,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 39.7,
+     "bytes": 2426808
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 1008.1,
+     "inputMs": 1020.6,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1052.9,
+     "to": {
+      "x": -28.97786570739746,
+      "z": -14.404127304077148
+     },
+     "fcpMs": 264,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.3,
+     "bytes": 32960
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 2737.8,
+     "inputMs": 2761.8,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2794.3,
+     "to": {
+      "x": -28.99443315887451,
+      "z": -14.326188472747804
+     },
+     "fcpMs": 1824,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 32.5,
+     "bytes": 2453428
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 1019.7,
+     "inputMs": 1033.4,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 1068.7,
+     "to": {
+      "x": -28.97228777694702,
+      "z": -14.430367753982544
+     },
+     "fcpMs": 256,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 35.3,
+     "bytes": 6519
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 2707.4,
+     "inputMs": 2723,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2756,
+     "to": {
+      "x": -28.994444248199464,
+      "z": -14.326136304855346
+     },
+     "fcpMs": 1828,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33,
+     "bytes": 2453428
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 996.5,
+     "inputMs": 1009.3,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1049,
+     "to": {
+      "x": -28.972243419647217,
+      "z": -14.430576425552369
+     },
+     "fcpMs": 244,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 39.7,
+     "bytes": 6519
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 2738.6,
+     "inputMs": 2752.9,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 2787.1,
+     "to": {
+      "x": -28.994466426849364,
+      "z": -14.326031969070435
+     },
+     "fcpMs": 1820,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 34.2,
+     "bytes": 2453428
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 1005.8,
+     "inputMs": 1019.5,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1053.3,
+     "to": {
+      "x": -28.972321044921873,
+      "z": -14.430211250305176
+     },
+     "fcpMs": 260,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.8,
+     "bytes": 6519
+    }
+   ]
+  },
+  "control-again": {
+   "info": {
+    "started": "2026-12-28T07:16:50.792Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, 10Mbps down, 40ms latency",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "0d9997ad7c6f4f43e3b5d5a7c5626233048e46539cf6394c4a0980bd2b0e73fb"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 3208435,
+     "fcpMs": 1832,
+     "firstSceneMs": 3333.9,
+     "inputMs": 3349.4,
+     "movedMs": 3391.1,
+     "responseMs": 48.3
+    },
+    "revisit": {
+     "bytes": 6519,
+     "fcpMs": 256,
+     "firstSceneMs": 1003.7,
+     "inputMs": 1017.6,
+     "movedMs": 1055.9,
+     "responseMs": 37.1
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 3689.9,
+     "inputMs": 3704.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3780,
+     "to": {
+      "x": -28.994466426849364,
+      "z": -14.326031969070435
+     },
+     "fcpMs": 1916,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 75.7,
+     "bytes": 3208435,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-DGZh74Qq.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123749
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-fydst1je.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1645724
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 949101
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 1012.1,
+     "inputMs": 1025.9,
+     "from": {
+      "x": -28.994455337524414,
+      "z": -14.32608413696289
+     },
+     "movedMs": 1064.5,
+     "to": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "fcpMs": 252,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 38.6,
+     "bytes": 6519
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 3326.9,
+     "inputMs": 3340.7,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3389.4,
+     "to": {
+      "x": -28.994455337524414,
+      "z": -14.32608413696289
+     },
+     "fcpMs": 1832,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 48.7,
+     "bytes": 3208435
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 988.2,
+     "inputMs": 1002.8,
+     "from": {
+      "x": -28.97227668762207,
+      "z": -14.430419921875
+     },
+     "movedMs": 1039.9,
+     "to": {
+      "x": -28.966743114471434,
+      "z": -14.456451700210572
+     },
+     "fcpMs": 256,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 37.1,
+     "bytes": 6340
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 3333.9,
+     "inputMs": 3349.4,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3397.7,
+     "to": {
+      "x": -28.994477516174317,
+      "z": -14.325979801177978
+     },
+     "fcpMs": 1832,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 48.3,
+     "bytes": 3208435
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 1008,
+     "inputMs": 1021.5,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1055.9,
+     "to": {
+      "x": -28.972321044921873,
+      "z": -14.430211250305176
+     },
+     "fcpMs": 260,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 34.4,
+     "bytes": 6519
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 3340.9,
+     "inputMs": 3350.4,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3391.1,
+     "to": {
+      "x": -28.994444248199464,
+      "z": -14.326136304855346
+     },
+     "fcpMs": 1840,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 40.7,
+     "bytes": 3208435
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 986.9,
+     "inputMs": 998.9,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1032.2,
+     "to": {
+      "x": -28.97784352874756,
+      "z": -14.404231639862061
+     },
+     "fcpMs": 248,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.3,
+     "bytes": 6519
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 3332.1,
+     "inputMs": 3340.6,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3386.3,
+     "to": {
+      "x": -28.98893285369873,
+      "z": -14.352063747406005
+     },
+     "fcpMs": 1824,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 45.7,
+     "bytes": 3181815
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 1003.7,
+     "inputMs": 1017.6,
+     "from": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "movedMs": 1056.7,
+     "to": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "fcpMs": 260,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 39.1,
+     "bytes": 32960
+    }
+   ]
+  },
+  "wasm-again": {
+   "info": {
+    "started": "2026-12-28T07:17:20.740Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+     "width": 1280,
+     "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, 10Mbps down, 40ms latency",
+    "args": [
+     "--enable-unsafe-swiftshader",
+     "--no-proxy-server"
+    ],
+    "buildSha256": "bdb20851ad390625bd057276318ce8a914995fddd7f63dbfc51f6b6190b74ff5"
+   },
+   "medians": {
+    "cold": {
+     "bytes": 2779045,
+     "fcpMs": 528,
+     "firstSceneMs": 3119.7,
+     "inputMs": 3135.2,
+     "movedMs": 3173.2,
+     "responseMs": 38.6
+    },
+    "revisit": {
+     "bytes": 6631,
+     "fcpMs": 240,
+     "firstSceneMs": 1038.6,
+     "inputMs": 1052.7,
+     "movedMs": 1087.2,
+     "responseMs": 36.6
+    }
+   },
+   "rows": [
+    {
+     "pair": 1,
+     "visit": "cold",
+     "firstSceneMs": 3380.8,
+     "inputMs": 3395.7,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3574.8,
+     "to": {
+      "x": -28.950109127044676,
+      "z": -14.534703538894654
+     },
+     "fcpMs": 592,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 179.1,
+     "bytes": 2779045,
+     "requests": [
+      {
+       "path": "/",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 946
+      },
+      {
+       "path": "/assets/index-B5d2Gl7N.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 123751
+      },
+      {
+       "path": "/assets/three-BIhMLgGn.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 168598
+      },
+      {
+       "path": "/assets/rapier-BJgAnjj7.js",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 39319
+      },
+      {
+       "path": "/assets/index-CrZwFqwe.css",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 22216
+      },
+      {
+       "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25960
+      },
+      {
+       "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 22184
+      },
+      {
+       "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 21172
+      },
+      {
+       "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24812
+      },
+      {
+       "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 38316
+      },
+      {
+       "path": "/assets/rapier_wasm3d_bg-C6GCbKVJ.wasm",
+       "status": 200,
+       "encoding": "gzip",
+       "diskCache": false,
+       "bytes": 1177013
+      },
+      {
+       "path": "/assets/tile-2-8-Be9iK66U.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 444
+      },
+      {
+       "path": "/assets/tile-1-7-WjtiNeeQ.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 458
+      },
+      {
+       "path": "/assets/tile-1-8-eWHSRwL8.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 452
+      },
+      {
+       "path": "/assets/tile-1-9-4QaUnw3N.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 463
+      },
+      {
+       "path": "/assets/tile-2-7-ajmuNb6Y.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-2-9-kqQKw8d1.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 633
+      },
+      {
+       "path": "/assets/tile-3-7-Bge0mH2M.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 416
+      },
+      {
+       "path": "/assets/tile-3-8-CdrREC1G.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 441
+      },
+      {
+       "path": "/assets/tile-3-9-DU3x5uRy.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 627
+      },
+      {
+       "path": "/assets/tile-0-6-DpsZsaxD.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 510
+      },
+      {
+       "path": "/assets/tile-0-7-F9J_tl6u.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 425
+      },
+      {
+       "path": "/assets/tile-0-8-CGE-WzPb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-0-9-Dz1fqsjd.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 379
+      },
+      {
+       "path": "/assets/tile-1-6-CbtZF2pl.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 428
+      },
+      {
+       "path": "/assets/tile-2-6-famJKdMo.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 422
+      },
+      {
+       "path": "/assets/tile-3-6-CqQmoDVS.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 418
+      },
+      {
+       "path": "/assets/tile-4-6-Di5688BL.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 424
+      },
+      {
+       "path": "/assets/tile-4-7--IFQ1VTb.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 443
+      },
+      {
+       "path": "/assets/tile-4-8-Cb_d8QBB.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 421
+      },
+      {
+       "path": "/assets/tile-4-9-CNT7m5u5.js",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 628
+      },
+      {
+       "path": "/models/nuri-motion.glb",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 949101
+      },
+      {
+       "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 25424
+      },
+      {
+       "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26036
+      },
+      {
+       "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26820
+      },
+      {
+       "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26544
+      },
+      {
+       "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 24984
+      },
+      {
+       "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+       "status": 200,
+       "encoding": "identity",
+       "diskCache": false,
+       "bytes": 26620
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "visit": "revisit",
+     "firstSceneMs": 1017.6,
+     "inputMs": 1032.8,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 1069.8,
+     "to": {
+      "x": -28.99443315887451,
+      "z": -14.326188472747804
+     },
+     "fcpMs": 236,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 37,
+     "bytes": 6631
+    },
+    {
+     "pair": 2,
+     "visit": "cold",
+     "firstSceneMs": 3126.9,
+     "inputMs": 3141.3,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3177.7,
+     "to": {
+      "x": -28.994444248199464,
+      "z": -14.326136304855346
+     },
+     "fcpMs": 544,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 36.4,
+     "bytes": 2779045
+    },
+    {
+     "pair": 2,
+     "visit": "revisit",
+     "firstSceneMs": 1038.6,
+     "inputMs": 1052.8,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 1090.3,
+     "to": {
+      "x": -28.97227668762207,
+      "z": -14.430419921875
+     },
+     "fcpMs": 240,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 37.5,
+     "bytes": 6631
+    },
+    {
+     "pair": 3,
+     "visit": "cold",
+     "firstSceneMs": 3112.6,
+     "inputMs": 3128.4,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3167,
+     "to": {
+      "x": -28.994455337524414,
+      "z": -14.32608413696289
+     },
+     "fcpMs": 528,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 38.6,
+     "bytes": 2779045
+    },
+    {
+     "pair": 3,
+     "visit": "revisit",
+     "firstSceneMs": 1039.9,
+     "inputMs": 1052.7,
+     "from": {
+      "x": -28.977821350097656,
+      "z": -14.404335975646973
+     },
+     "movedMs": 1087.2,
+     "to": {
+      "x": -28.972298866271974,
+      "z": -14.430315586090089
+     },
+     "fcpMs": 228,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 34.5,
+     "bytes": 6810
+    },
+    {
+     "pair": 4,
+     "visit": "cold",
+     "firstSceneMs": 3084,
+     "inputMs": 3092.4,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3136,
+     "to": {
+      "x": -28.98889958572388,
+      "z": -14.352220251083374
+     },
+     "fcpMs": 524,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 43.6,
+     "bytes": 2752425
+    },
+    {
+     "pair": 4,
+     "visit": "revisit",
+     "firstSceneMs": 1059.5,
+     "inputMs": 1073,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1109.6,
+     "to": {
+      "x": -28.972309955596923,
+      "z": -14.430263418197631
+     },
+     "fcpMs": 248,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 36.6,
+     "bytes": 33251
+    },
+    {
+     "pair": 5,
+     "visit": "cold",
+     "firstSceneMs": 3119.7,
+     "inputMs": 3135.2,
+     "from": {
+      "x": -29,
+      "z": -14.300000190734863
+     },
+     "movedMs": 3173.2,
+     "to": {
+      "x": -28.988910675048828,
+      "z": -14.352168083190918
+     },
+     "fcpMs": 524,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 38,
+     "bytes": 2752425
+    },
+    {
+     "pair": 5,
+     "visit": "revisit",
+     "firstSceneMs": 1036.5,
+     "inputMs": 1050,
+     "from": {
+      "x": -28.983366012573242,
+      "z": -14.378252029418945
+     },
+     "movedMs": 1083.3,
+     "to": {
+      "x": -28.977799171447753,
+      "z": -14.404440311431886
+     },
+     "fcpMs": 240,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+     "hidden": false,
+     "dpr": 1,
+     "responseMs": 33.3,
+     "bytes": 6631
+    }
+   ]
+  }
+ }
+}

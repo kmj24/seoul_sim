@@ -6,9 +6,31 @@
     <meta name="theme-color" content="#122c38" />
     <link rel="icon" href="/icon.svg" />
     <title>석촌호수 산책 · Seoul Sim V2</title>
+    <script>
+      // 시작 코드를 받지 못하면 React가 없다. 처음 화면이 남아 있을 때만 여기서 안내한다.
+      function fail() {
+        const start = document.querySelector('[data-start]')
+        if (!start) return
+        start.querySelector('progress').remove()
+        start.querySelector('p').textContent = '시작에 필요한 파일을 받지 못했습니다. 연결 상태를 확인해 주세요.'
+        start.querySelector('button').hidden = false
+      }
+      addEventListener('error', fail, { capture: true, once: true })
+      addEventListener('unhandledrejection', fail, { once: true })
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main data-start>
+        <div class="loading" role="status">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+          <b>석촌호수</b>
+          <progress></progress>
+          <p>산책로를 준비하고 있습니다</p>
+          <button onclick="location.reload()" hidden>다시 시도</button>
+        </div>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

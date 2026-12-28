@@ -66,12 +66,12 @@ node modeling/check-glb.mjs modeling/exports/seoul-walker.glb
 Copy-Item -LiteralPath .\modeling\exports\seoul-walker.glb -Destination .\version2\public\models\seoul-walker.glb -Confirm
 ~~~
 
-`version2/src/game/avatar.ts`의 `loadAvatar` 안에서 **두 곳만** 바꾼다. 첫 번째는 실제 요청 경로, 두 번째는 로더에 전달할 파일명이다. 중간의 오류 처리와 나머지 함수는 유지한다.
+`version2/src/game/avatar.ts`의 `loadAvatar` 안에서 **두 곳만** 바꾼다. 첫 번째는 실제 요청 경로, 두 번째는 로더에 전달할 파일명이다. 요청 경로 끝의 `.gz`는 그대로 둔다. 개발 서버와 빌드가 원본 GLB를 압축해 보낸다. 중간의 오류 처리와 나머지 함수는 유지한다.
 
 ~~~ts
-const response = await fetch(import.meta.env.BASE_URL + 'models/seoul-walker.glb', { signal })
+const response = await fetch(import.meta.env.BASE_URL + 'models/seoul-walker.glb.gz', { signal })
 if (!response.ok) throw Error('캐릭터 모델을 읽을 수 없습니다.')
-const character = await decodeCharacter(await response.arrayBuffer(), 'seoul-walker.glb')
+const character = await decodeCharacter(await unpack(await response.arrayBuffer()), 'seoul-walker.glb')
 ~~~
 
 다음 명령으로 V2를 실행한다. 이미 같은 서버가 실행 중이면 새로 시작할 필요 없이 페이지를 새로 고친다.
@@ -82,7 +82,7 @@ if (-not (Test-Path .\node_modules)) { npm ci }
 npm run dev
 ~~~
 
-[석촌호수 산책 열기](http://127.0.0.1:5175/#walk) · [게임에서 읽는 GLB 경로](http://127.0.0.1:5175/models/seoul-walker.glb)
+[석촌호수 산책 열기](http://127.0.0.1:5175/#walk) · [게임에서 읽는 GLB 경로](http://127.0.0.1:5175/models/seoul-walker.glb.gz)
 
 ## 5. 산책 화면에서 동작 검증하기
 
@@ -97,7 +97,7 @@ npm run dev
 
 ### 증상별로 한 번에 한 값만 바꾸기
 
-- **모델이 안 보인다** — 브라우저 개발자 도구의 Network에서 `seoul-walker.glb` 요청을 확인한다. 404 또는 HTML 응답이라면 복사 경로와 이름부터 고친다.
+- **모델이 안 보인다** — 브라우저 개발자 도구의 Network에서 `seoul-walker.glb.gz` 요청을 확인한다. 404 또는 HTML 응답이라면 복사 경로와 이름부터 고친다.
 - **뒤로 걷는다** — [정렬 코드](../version2/src/systems/animation/pivot.ts)의 기본 회전은 180°다. 아바타 로더의 기존 호출을 `actor.apply({ ...defaults, model: true, turn: 0 })`으로 바꿔 비교한다.
 - **발이 계속 뜨거나 파묻힌다** — 기본 설정은 모델 전체 높이를 보행 캡슐에 맞추고 가장 낮은 지점을 발바닥으로 본다. 불필요한 메시가 없다면 위 호출에 `lift: 1`로 1cm 올리거나 `lift: -1`로 1cm 내린다. 크기는 `size: 100`이 기본이며 `size: 95`는 기본의 95%다.
 - **특정 프레임에서만 발이 뜬다** — 전체 높이를 바꾸기 전에 L09의 hips와 foot 키를 수정한다. [동작 코드](../version2/src/systems/animation/motion.ts)의 보폭과 발 접촉 시점은 누리 기준이므로 새 모델에서 보이는 차이를 기록한다.
@@ -113,7 +113,7 @@ npm run dev
 | 발 접촉과 동작 전환 | |
 | 다음에 고칠 부분 | |
 
-기존 누리로 돌아가려면 `avatar.ts`에서 바꾼 두 파일명을 `nuri-motion.glb`로 되돌리고, 정렬 호출도 원래의 `actor.apply({ ...defaults, model: true })`로 복원한다. 새로 고침 후 누리가 보이는지 확인한다. 실습 결과는 `modeling/exports/`에 남는다.
+기존 누리로 돌아가려면 `avatar.ts`에서 바꾼 두 파일명의 `seoul-walker`를 `nuri-motion`으로 되돌리고, 정렬 호출도 원래의 `actor.apply({ ...defaults, model: true })`로 복원한다. 새로 고침 후 누리가 보이는지 확인한다. 실습 결과는 `modeling/exports/`에 남는다.
 
 ## 완료 체크리스트
 

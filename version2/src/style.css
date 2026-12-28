@@ -32,6 +32,10 @@ canvas,
   height: 100%;
   outline: none;
 }
+/* 아래 버튼 배치가 숨김보다 앞서지 않게 한다. */
+[hidden] {
+  display: none !important;
+}
 .shade {
   pointer-events: none;
   background: linear-gradient(180deg, #09294185, transparent 20%, transparent 70%, #05243566);
@@ -285,6 +289,11 @@ kbd {
   gap: 20px;
   flex-direction: column;
   background: radial-gradient(ellipse at 50% 120%, #347f89, #102839 75%);
+}
+.loading p {
+  max-width: 86vw;
+  text-align: center;
+  word-break: keep-all;
 }
 .loading b {
   font-size: 32px;

@@ -45,9 +45,13 @@ npm run dev
 
 V1과 같은 550m × 500m 평지 모형이다. 도로 폭, 다리와 타워 외곽은 추정값이며 실제 길찾기용이 아니다.
 
+## 배포 파일
+
+빌드는 Rapier의 WASM을 별도 파일로 떼고 `public/models`의 GLB를 `.glb.gz`로 압축한다. 모델을 바꿀 때는 원본 GLB만 교체한다. WASM은 서버에서 압축해 보내야 한다. [적용 방식](currentDevLevel/D08.md)
+
 ## 초기 로딩 측정
 
-4175 포트를 비우고 `npm run measure:load`를 실행한다. 설치된 Chrome에서 새 컨텍스트 5개로 빈 캐시와 재방문을 각각 측정하고 실행 폴더에 JSON을 남긴다. [D02 기준선과 재현 방법](currentDevLevel/D02.md)
+4175 포트를 비우고 `npm run measure:load`를 실행한다. 설치된 Chrome에서 새 컨텍스트 5개로 빈 캐시와 재방문을 각각 측정하고 실행 폴더에 JSON을 남긴다. [D02 기준선과 재현 방법](currentDevLevel/D02.md) · [D07 후보 비교](currentDevLevel/D07.md) · [D08 적용 결과](currentDevLevel/D08.md)
 
 ## 로컬 비공개 배포 시험
 

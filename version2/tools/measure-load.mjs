@@ -9,9 +9,13 @@ import assert from 'node:assert/strict'
 
 const url = 'http://127.0.0.1:4175/#walk'
 const viewport = { width: 1280, height: 720 }
+// 프록시 자동 탐색은 새 컨텍스트마다 최대 21초를 기다려 빈 캐시 측정을 망친다.
+export const args = ['--enable-unsafe-swiftshader', '--no-proxy-server']
+// 전송량 차이가 시간에 주는 영향을 보는 보조 조건. 특정 통신망을 재현한 값은 아니다.
+const slowNetwork = { offline: false, latency: 40, downloadThroughput: 10e6 / 8, uploadThroughput: 5e6 / 8 }
 const ms = n => +n.toFixed(3)
 
-export function summarize(rows) {
+function summarize(rows) {
   const result = {}
   for (const visit of ['cold', 'revisit']) {
     const runs = rows.filter(r => r.visit === visit)
@@ -33,12 +37,13 @@ export function summarize(rows) {
   return result
 }
 
-async function measure(context, pair, visit) {
+async function measure(context, pair, visit, slow) {
   const page = await context.newPage()
   const cdp = await context.newCDPSession(page)
   const pending = new Map(), errors = []
   page.on('pageerror', e => errors.push(e.message))
   await cdp.send('Network.enable')
+  if (slow) await cdp.send('Network.emulateNetworkConditions', slowNetwork)
   cdp.on('Network.requestWillBeSent', ({ requestId, request }) => {
     if (request.url.startsWith('http://127.0.0.1:4175/') && new URL(request.url).pathname !== '/icon.svg')
       pending.set(requestId, { path: new URL(request.url).pathname })
@@ -104,23 +109,23 @@ async function measure(context, pair, visit) {
   return row
 }
 
-export async function runLoad(outDir = 'dist', outputFile = process.argv[2], plugins = []) {
+async function runLoad(outDir, outputFile, slow) {
   const hash = createHash('sha256')
   for (const file of (await readdir(outDir, {recursive:true, withFileTypes:true}))
     .filter(f => f.isFile()).map(f => resolve(f.parentPath, f.name)).sort())
     hash.update(await readFile(file))
-  const server = await preview({build:{outDir}, plugins, preview:{host:'127.0.0.1', port:4175, strictPort:true}})
+  const server = await preview({build:{outDir}, preview:{host:'127.0.0.1', port:4175, strictPort:true}})
   let browser
   try {
-    browser = await chromium.launch({channel:'chrome', args:['--enable-unsafe-swiftshader']})
+    browser = await chromium.launch({channel:'chrome', args})
     const info = { started:new Date().toISOString(), url, viewport, node:process.version, chrome:browser.version(),
       os:platform() + ' ' + release(), cpu:cpus()[0].model, logicalCpus:cpus().length,
-      ramGiB:Math.round(totalmem()/2**30), network:'loopback, unthrottled', buildSha256:hash.digest('hex') }
+      ramGiB:Math.round(totalmem()/2**30), network: slow ? 'loopback, 10Mbps down, 40ms latency' : 'loopback, unthrottled', args, buildSha256:hash.digest('hex') }
     const rows = []
     for (let pair = 1; pair <= 5; pair++) {
       const context = await browser.newContext({viewport, deviceScaleFactor:1})
       try {
-        for (const visit of ['cold','revisit']) rows.push(await measure(context, pair, visit))
+        for (const visit of ['cold','revisit']) rows.push(await measure(context, pair, visit, slow))
       } finally { await context.close() }
     }
     assert.equal(new Set(rows.map(r => r.gpu)).size, 1)
@@ -134,4 +139,9 @@ export async function runLoad(outDir = 'dist', outputFile = process.argv[2], plu
     await server.close()
   }
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await runLoad()
+// 결과 파일, --slow, --dist=비교할 빌드 폴더
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const options = process.argv.slice(2)
+  await runLoad(options.find(o => o.startsWith('--dist='))?.slice(7) ?? 'dist',
+    options.find(o => !o.startsWith('--')), options.includes('--slow'))
+}

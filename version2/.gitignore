@@ -10,4 +10,3 @@ test-results/
 .DS_Store
 *.tsbuildinfo
 __pycache__/
-dist-d07/
