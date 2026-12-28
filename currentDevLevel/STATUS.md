@@ -1,5 +1,9 @@
 # Seoul Sim · 활성 버전
 
+**2026-12-28 KST · V2 M1 D06 완료 · 6/16** · [산책 시작](http://127.0.0.1:5175/#walk) · [D02 로딩 기준선](../version2/currentDevLevel/D02.md) · [D03 로컬 시험](../version2/currentDevLevel/D03.md) · [D04 저장 계약](../version2/currentDevLevel/D04.md) · [D05 파일 이전](../version2/currentDevLevel/D05.md) · [D06 저장 실패 복구](../version2/currentDevLevel/D06.md) · [M1 D07 로딩 최적화 실험](../version2/currentDevLevel/STATUS.md)
+
+## V1 완료 기록
+
 **2026-12-27 KST · V1 24/24 완료 · [D24 최종 판정](../version1/currentDevLevel/phases/M3.md#d24) · [V2 이관표](../version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것)**
 
 [석촌호수 산책](http://127.0.0.1:5174/#walk)에서 동호 한 바퀴와 타워 앞을 걷는다. [실행 안내](../version1/README.md) · [S025 검증 결과](../version1/currentDevLevel/SESSION_LOG.md#s025)
@@ -20,7 +24,7 @@
 |---|---|---|
 | version0_pilot | 독립 실험과 300m 가상 도시 통합 | [20개 작업과 완료 기준](../version0_pilot/currentDevLevel/README.md) |
 | version1 | 실제 잠실 구역의 보행과 RPG 제작 | [M0~M3 완료](../version1/currentDevLevel/STATUS.md) |
-| version2 | V1 플레이 검토 뒤 고도화, 공개 배포 | [V1에서 넘긴 항목](../version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것) |
+| version2 | V1 플레이 검토 뒤 고도화, 공개 배포 | [개발 계획과 완료 기준](../version2/currentDevLevel/ROADMAP.md) |
 | version3 | 지역 확장과 온라인 기능 검토 | 후속 계획 |
 
-[버전 전환 기록](SESSION_LOG.md#s004) · [문서 읽는 순서](README.md)
+[버전 전환 기록](SESSION_LOG.md#s005) · [문서 읽는 순서](README.md)

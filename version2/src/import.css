@@ -1,0 +1,40 @@
+.transfer {
+  box-sizing: border-box;
+  width: min(94%, 540px);
+  margin: 5vh auto;
+  padding: clamp(18px, 5vw, 36px);
+  border-radius: 24px;
+  background: #f7faf8;
+  color: #183747;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.transfer header, .transfer .pick, .transfer footer, .transfer .compare {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.transfer header, .transfer a { color: #096957; font-weight: 700 }
+.transfer h1 { font-size: 25px; margin: 12px 0 }
+.transfer h2 { font-size: 18px; margin-top: 22px }
+.transfer p { margin: 8px 0 14px; font-size: 15px }
+.transfer .pick, .transfer button {
+  position: relative;
+  justify-content: center;
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  background: #096957;
+  color: white;
+}
+.transfer .pick input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.transfer .pick:focus-within { outline: 3px solid #67b9a6 }
+.transfer .compare { padding: 12px 0; border-bottom: 1px solid #d7e3df }
+.transfer small { display: block; color: #435e67; font-size: 14px }
+.transfer input { accent-color: #096957; width: 19px; height: 19px }
+.transfer button:first-child { color: #096957; background: #deeee9 }
+.transfer button:disabled { opacity: .5; cursor: default }
+.transfer .notice { color: #924611 }
+.transfer a, .transfer [role=status]:not(:empty) { display: block; margin-top: 20px; text-align: center }

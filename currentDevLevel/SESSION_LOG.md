@@ -58,3 +58,8 @@
 ## S004 · 2026-12-27 KST · V1 로컬 플레이 완료
 
 D23 사용자 직접 확인과 [D24 최종 검증](../version1/currentDevLevel/phases/M3.md#d24)을 마쳤다. V1 정규 작업 24개와 C1~C6을 완료했다. [V2 이관표](../version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것)에 다음 검토 항목을 정리했다. 공개 배포는 아직 진행하지 않았다.
+
+<a id="s005"></a>
+## S005 · 2026-12-28 KST · V2 독립 개발 시작
+
+[version2](../version2/README.md)를 개발 버전으로 전환했다. V1 완료본은 보존하고 실행 포트와 저장 공간을 분리했다. [S001](../version2/currentDevLevel/SESSION_LOG.md#s001)에서 검증 결과를 확인한다.

@@ -1,6 +1,14 @@
 # Seoul Sim
 
+[Blender 모델링 학습 현황과 로드맵](modeling/README.md)
+
 서울 잠실을 배경으로 한 웹 3D 오픈월드 RPG 프로젝트다. [V1](version1/README.md)은 Windows Chrome 로컬 플레이 범위에서 24개 작업을 마쳤다. [D24 최종 검증](version1/currentDevLevel/phases/M3.md#d24)에서 C1~C6을 모두 통과했다.
+
+## V2 · 석촌호수 산책 개발 버전
+
+[개발 계획과 완료 기준](version2/currentDevLevel/ROADMAP.md) · [현재 상태](version2/currentDevLevel/STATUS.md) · [V2 실행 안내](version2/README.md) · [산책 시작](http://127.0.0.1:5175/#walk)
+
+저장소 루트에서 `cd version2`로 이동해 처음 한 번 `npm ci`를 실행하고 `npm run dev`로 시작한다. V2는 전용 포트와 저장 키를 사용하며 V1 진행을 자동으로 불러오지 않는다.
 
 ## V1 · 석촌호수 산책
 

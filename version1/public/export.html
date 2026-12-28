@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>산책 기록 내보내기 · Seoul Sim V1</title>
+<style>
+body{background:#123546;color:#173444;font:16px/1.65 system-ui;margin:0;padding:5vw}
+main{max-width:30rem;margin:8vh auto;background:#f7faf8;padding:clamp(20px,5vw,40px);border-radius:24px}
+b{color:#076656;letter-spacing:.1em}h1{font-size:1.6rem}
+button{width:100%;font:inherit;font-weight:bold;border:0;border-radius:12px;padding:14px;background:#096957;color:white;cursor:pointer}
+button:disabled{opacity:.55}
+</style>
+<main>
+<b>SEOUL SIM · V1</b>
+<h1>산책 기록 내보내기</h1>
+<p>이 주소에서 저장한 위치, 의뢰, 도장, 사진 한 장과 소리 설정을 파일로 내려받습니다. 원본은 그대로 남아요.</p>
+<p>사진이 포함될 수 있으니 파일을 안전하게 보관하세요. V2의 일시 정지 메뉴에서 가져올 수 있습니다.</p>
+<button id="save">기록 파일 다운로드</button>
+<p role="status"></p>
+</main>
+<script type="module">
+const button = document.querySelector('button')
+const status = document.querySelector('[role=status]')
+const ids = ['lake-tower','sky-tower','lake-round']
+function read() {
+  return new Promise((resolve,reject)=>{
+    const open = indexedDB.open('seoul-sim.v1.lake',1)
+    let absent = false
+    open.onupgradeneeded = () => { absent = true; open.transaction.abort() }
+    open.onerror = () => absent ? resolve({}) : reject(open.error)
+    open.onblocked = () => reject(Error('저장소가 사용 중입니다.'))
+    open.onsuccess = () => {
+      const db = open.result
+      try {
+        const tx = db.transaction('player','readonly')
+        const store = tx.objectStore('player')
+        const keys = ['south','south-photo', ...ids.map((id,i)=>i?'south-stamp:'+id:'south-stamp')]
+        const requests = keys.map(k=>store.get(k))
+        tx.oncomplete = () => resolve(Object.fromEntries(keys.map((k,i)=>[k,requests[i].result])))
+        tx.onabort = () => reject(tx.error)
+      } catch(e) { reject(e) } finally { db.close() }
+    }
+  })
+}
+button.onclick = async () => {
+  button.disabled = true
+  status.textContent = '기록 확인 중…'
+  try {
+    const records = await read()
+    const data = {format:'seoul-sim.lake',version:1,stamps:[]}
+    const skipped = []
+    const point = records.south
+    if(point?.version===1) {
+      const {x,z,yaw,quest} = point
+      data.south = {version:1,x,z,yaw}
+      if(quest) {
+        const {id,phase,route,next} = quest
+        data.south.quest = {id,phase,route,next}
+      }
+    } else if(point!==undefined) skipped.push('위치')
+    ids.forEach((id,i)=>{
+      const stamp = records[i?'south-stamp:'+id:'south-stamp']
+      if(stamp?.version===1 && stamp.id===id) data.stamps.push(id)
+      else if(stamp!==undefined) skipped.push('도장')
+    })
+    const p = records['south-photo']
+    if(p!==undefined) {
+      if(p?.blob instanceof Blob && p.blob.type==='image/jpeg' && p.blob.size>0 && p.blob.size<=5242880) {
+        const {width,height,takenAt} = p
+        const bytes = new Uint8Array(await p.blob.arrayBuffer())
+        let binary = ''
+        for(let i=0;i<bytes.length;i+=8192) binary+=String.fromCharCode(...bytes.subarray(i,i+8192))
+        data.photo = {width,height,takenAt,jpeg:btoa(binary)}
+      } else skipped.push('사진')
+    }
+    try {
+      const raw = localStorage.getItem('seoul-sim.v1.sound')
+      if(raw!==null) {
+        const {volume,muted} = JSON.parse(raw)
+        if(Number.isFinite(volume) && volume>=0 && volume<=1 && typeof muted==='boolean') data.sound={volume,muted}
+        else skipped.push('소리')
+      }
+    } catch { skipped.push('소리') }
+    const note = skipped.length ? ' 제외 항목 · '+skipped.join(', ') : ''
+    if(!data.south && !data.sound && !data.photo && !data.stamps.length) {
+      status.textContent = '내보낼 기록이 없습니다. V1을 플레이한 주소와 브라우저를 확인하세요.'+note
+      return
+    }
+    const file = new Blob([JSON.stringify(data)],{type:'application/json'})
+    if(file.size>8388608) throw Error()
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(file)
+    a.download = 'seoul-sim-v1.json'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+    status.textContent = '다운로드 요청 완료 · 사진 '+Number(!!data.photo)+'장'+note
+  } catch { status.textContent = '기록을 읽지 못했습니다. 다른 산책 탭을 닫고 다시 시도하세요.' }
+  finally { button.disabled = false }
+}
+</script>
+</html>

@@ -1,0 +1,2823 @@
+{
+  "info": {
+    "started": "2026-12-28T05:38:54.252Z",
+    "url": "http://127.0.0.1:4175/#walk",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "node": "v26.15.1",
+    "chrome": "159.0.8154.113",
+    "os": "win32 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 265KF",
+    "logicalCpus": 20,
+    "ramGiB": 32,
+    "network": "loopback, unthrottled",
+    "buildSha256": "468d7b403d1f77de54c9c73fc4789b272736f35c8ddff578b966b111cf4a9e52"
+  },
+  "medians": {
+    "cold": {
+      "bytes": 3207186,
+      "fcpMs": 224,
+      "firstSceneMs": 976.7,
+      "inputMs": 986.7,
+      "movedMs": 1017.8,
+      "responseMs": 32.1
+    },
+    "revisit": {
+      "bytes": 6340,
+      "fcpMs": 128,
+      "firstSceneMs": 873,
+      "inputMs": 894.3,
+      "movedMs": 927.1,
+      "responseMs": 33.5
+    }
+  },
+  "rows": [
+    {
+      "pair": 1,
+      "visit": "cold",
+      "firstSceneMs": 1324,
+      "inputMs": 1333.6,
+      "from": {
+        "x": -29,
+        "z": -14.300000190734863
+      },
+      "movedMs": 1602.3,
+      "to": {
+        "x": -28.955631610870363,
+        "z": -14.508723928451538
+      },
+      "fcpMs": 440,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 268.7,
+      "bytes": 3207186,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 946
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 122368
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 168598
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 1645856
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 22216
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25960
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 22184
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 21172
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24812
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 38316
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 444
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 458
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 452
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 463
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 633
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 416
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 441
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 627
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 510
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 425
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 428
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 422
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 424
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 443
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 421
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 628
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 949101
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25424
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26036
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26820
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26544
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24984
+        },
+        {
+          "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26620
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "visit": "revisit",
+      "firstSceneMs": 849.3,
+      "inputMs": 871.9,
+      "from": {
+        "x": -28.950098037719727,
+        "z": -14.53475570678711
+      },
+      "movedMs": 905.4,
+      "to": {
+        "x": -28.944619911193847,
+        "z": -14.560526645660401
+      },
+      "fcpMs": 140,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 33.5,
+      "bytes": 6340,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "visit": "cold",
+      "firstSceneMs": 980.9,
+      "inputMs": 990.1,
+      "from": {
+        "x": -29,
+        "z": -14.300000190734863
+      },
+      "movedMs": 1049,
+      "to": {
+        "x": -28.98894394302368,
+        "z": -14.35201157951355
+      },
+      "fcpMs": 212,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 58.9,
+      "bytes": 3180566,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 946
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 122368
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 168598
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 1645856
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 22216
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25960
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 22184
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 21172
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24812
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 38316
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 444
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 458
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 452
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 463
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 633
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 416
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 441
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 627
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 510
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 425
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 428
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 422
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 424
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 443
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 421
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 628
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 949101
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25424
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26036
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26820
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26544
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24984
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "visit": "revisit",
+      "firstSceneMs": 873,
+      "inputMs": 895.3,
+      "from": {
+        "x": -28.983366012573242,
+        "z": -14.378252029418945
+      },
+      "movedMs": 926.3,
+      "to": {
+        "x": -28.977776992797853,
+        "z": -14.404544647216797
+      },
+      "fcpMs": 144,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 31,
+      "bytes": 32960,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26620
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "visit": "cold",
+      "firstSceneMs": 965.1,
+      "inputMs": 973.6,
+      "from": {
+        "x": -29,
+        "z": -14.300000190734863
+      },
+      "movedMs": 1005.7,
+      "to": {
+        "x": -28.994488605499267,
+        "z": -14.325927633285522
+      },
+      "fcpMs": 228,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 32.1,
+      "bytes": 3207186,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 946
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 122368
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 168598
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 1645856
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 22216
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25960
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 22184
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 21172
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24812
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 38316
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 444
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 458
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 452
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 463
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 633
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 416
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 441
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 627
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 510
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 425
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 428
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 422
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 424
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 443
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 421
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 628
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 949101
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25424
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26036
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26820
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26544
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24984
+        },
+        {
+          "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26620
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "visit": "revisit",
+      "firstSceneMs": 871.7,
+      "inputMs": 893.6,
+      "from": {
+        "x": -28.983366012573242,
+        "z": -14.378252029418945
+      },
+      "movedMs": 927.1,
+      "to": {
+        "x": -28.97784352874756,
+        "z": -14.404231639862061
+      },
+      "fcpMs": 128,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 33.5,
+      "bytes": 6340,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "visit": "cold",
+      "firstSceneMs": 976.7,
+      "inputMs": 986.7,
+      "from": {
+        "x": -29,
+        "z": -14.300000190734863
+      },
+      "movedMs": 1017.8,
+      "to": {
+        "x": -28.99451078414917,
+        "z": -14.32582329750061
+      },
+      "fcpMs": 224,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 31.1,
+      "bytes": 3207186,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 946
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 122368
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 168598
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 1645856
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 22216
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25960
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 22184
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 21172
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24812
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 38316
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 444
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 458
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 452
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 463
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 633
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 416
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 441
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 627
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 510
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 425
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 428
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 422
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 424
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 443
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 421
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 628
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 949101
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25424
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26036
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26820
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26544
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24984
+        },
+        {
+          "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26620
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "visit": "revisit",
+      "firstSceneMs": 875.4,
+      "inputMs": 894.3,
+      "from": {
+        "x": -28.977821350097656,
+        "z": -14.404335975646973
+      },
+      "movedMs": 935.2,
+      "to": {
+        "x": -28.972254508972167,
+        "z": -14.430524257659911
+      },
+      "fcpMs": 128,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 40.9,
+      "bytes": 6340,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "visit": "cold",
+      "firstSceneMs": 966.3,
+      "inputMs": 976.2,
+      "from": {
+        "x": -29,
+        "z": -14.300000190734863
+      },
+      "movedMs": 1007.5,
+      "to": {
+        "x": -28.994477516174317,
+        "z": -14.32597980117798
+      },
+      "fcpMs": 224,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 31.3,
+      "bytes": 3180566,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 946
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 122368
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 168598
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 1645856
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 22216
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25960
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 22184
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 21172
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24812
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 38316
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 444
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 458
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 452
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 463
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 633
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 416
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 441
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 627
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 510
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 425
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 379
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 428
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 422
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 418
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 424
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 443
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 421
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 628
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 949101
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 25424
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26036
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26820
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26544
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 24984
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "visit": "revisit",
+      "firstSceneMs": 874.8,
+      "inputMs": 898.2,
+      "from": {
+        "x": -28.977821350097656,
+        "z": -14.404335975646973
+      },
+      "movedMs": 928.7,
+      "to": {
+        "x": -28.97226559829712,
+        "z": -14.430472089767456
+      },
+      "fcpMs": 128,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "hidden": false,
+      "dpr": 1,
+      "responseMs": 30.5,
+      "bytes": 32960,
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/index-Dp9telIM.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/three-BIhMLgGn.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/rapier-fydst1je.js",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/index-CrZwFqwe.css",
+          "status": 200,
+          "encoding": "gzip",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-8-Be9iK66U.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-7-WjtiNeeQ.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-8-eWHSRwL8.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-9-4QaUnw3N.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-7-ajmuNb6Y.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-9-kqQKw8d1.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-7-Bge0mH2M.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-8-CdrREC1G.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-9-DU3x5uRy.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-6-DpsZsaxD.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-7-F9J_tl6u.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-8-CGE-WzPb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-0-9-Dz1fqsjd.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-1-6-CbtZF2pl.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-2-6-famJKdMo.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-3-6-CqQmoDVS.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-6-Di5688BL.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-7--IFQ1VTb.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-8-Cb_d8QBB.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/tile-4-9-CNT7m5u5.js",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/models/nuri-motion.glb",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 127
+        },
+        {
+          "path": "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 179
+        },
+        {
+          "path": "/assets/pretendard-81-wght-normal-BZzF9Hb3.woff2",
+          "status": 200,
+          "encoding": "identity",
+          "diskCache": false,
+          "bytes": 26620
+        }
+      ]
+    }
+  ]
+}

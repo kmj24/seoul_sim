@@ -4,6 +4,7 @@
 
 | 찾는 내용 | 먼저 읽을 문서 |
 |---|---|
+| V2 개발 버전 | [실행 안내](../version2/README.md) · [현재 상태](../version2/currentDevLevel/STATUS.md) · [개발 계획](../version2/currentDevLevel/ROADMAP.md) |
 | V1 독립 실행 및 실험 | [실행 안내](../version1/README.md) · [V1 누적 기록](../version1/currentDevLevel/README.md) |
 | 파일럿에서 만든 기능과 실험 결과 | [파일럿 누적 현황](../version0_pilot/currentDevLevel/PROGRESS.md) |
 | 다음 작업을 바로 시작할 때 | [활성 버전](STATUS.md) → [V1 다음 작업](../version1/currentDevLevel/STATUS.md) |
