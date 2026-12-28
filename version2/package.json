@@ -32,6 +32,7 @@
     "test:browsers": "npm run build && playwright test --fully-parallel --workers=6",
     "test:private": "npm run typecheck && node tools/private-preview.mjs",
     "measure:load": "npm run build && node tools/measure-load.mjs",
+    "trial:west": "vite --config tools/west/vite.config.mjs --host 127.0.0.1 --port 5177 --strictPort",
     "world": "python3 tools/world/split.py",
     "world:east": "python3 tools/world/east.py"
   }
