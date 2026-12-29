@@ -17,6 +17,9 @@
 
 ## 그래픽 파일럿 학습 경로
 
-1. [동호 남측 기준 장면](../graphics_pilot/currentDevLevel/STATUS.md)에서 카메라와 조명을 고정하고 기존 화면을 기록한다.
-2. [보도블록 실험](../graphics_pilot/SETTINGS.md#paving)에서 UV, 노멀, 거칠기를 하나씩 바꾼다. [Blender 재질 실습](../modeling/08_UV_AND_MATERIALS.md)과 연결해 같은 표면을 비교한다.
-3. [G0~G5 계획](../graphics_pilot/currentDevLevel/ROADMAP.md)을 따라 한 번에 한 효과를 시험한다. [측정표](../graphics_pilot/currentDevLevel/ROADMAP.md#measure)와 비교 사진의 경로를 [그래픽 세션 이력](../graphics_pilot/currentDevLevel/SESSION_LOG.md)에 남긴다.
+1. [G01 기준 장면](../graphics_pilot/currentDevLevel/G01.md)에서 세 시점을 비교한다. [실행 방법과 조작 키](../graphics_pilot/README.md)를 확인한다.
+2. [G02 품질 설정](../graphics_pilot/currentDevLevel/G02.md)에서 배율, 그림자, 식생을 하나씩 바꾼 뒤 A로 돌아온다. 구도가 같아도 출력 해상도가 달라질 수 있다.
+3. [G03 공유 자원](../graphics_pilot/currentDevLevel/G03.md)을 펼쳐 보고 출발점 → 코스 끝 → 출발점으로 이동한다. 재질 5개가 유지되는 동안 참조 수만 13 → 12 → 13으로 변하는 이유를 [구역 제거 테스트](../graphics_pilot/tests/materials.test.ts)에서 확인한다.
+4. [G04 UV와 배치 계획](../graphics_pilot/currentDevLevel/STATUS.md#g04)을 읽고 벤치의 목재와 철재에 체크무늬를 적용할 때 무늬가 늘어날 부분을 예상한다.
+5. [보도블록 실험](../graphics_pilot/SETTINGS.md#paving)에서 UV, 노멀, 거칠기를 하나씩 바꾼다. [Blender 재질 실습](../modeling/08_UV_AND_MATERIALS.md)과 연결해 같은 표면을 비교한다.
+6. [G0~G5 계획](../graphics_pilot/currentDevLevel/ROADMAP.md)을 따라 한 번에 한 효과를 시험한다. [측정표](../graphics_pilot/currentDevLevel/ROADMAP.md#measure)와 비교 사진의 경로를 [그래픽 세션 이력](../graphics_pilot/currentDevLevel/SESSION_LOG.md)에 남긴다.

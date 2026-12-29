@@ -1,6 +1,6 @@
 # Seoul Sim · 그래픽 파일럿
 
-[G01 측정 결과와 사진](currentDevLevel/G01.md) · [G02 품질 비교와 결과](currentDevLevel/G02.md) · [G03 공유 자원 실험](currentDevLevel/G03.md) · [다음 작업 G04](currentDevLevel/STATUS.md) · [27개 작업과 완료 기준](currentDevLevel/ROADMAP.md) · [재질·조명 설정표](SETTINGS.md) · [실험 이력](currentDevLevel/SESSION_LOG.md)
+[G01 측정 결과와 사진](currentDevLevel/G01.md) · [G02 품질 비교와 결과](currentDevLevel/G02.md) · [G03 공유 자원 실험](currentDevLevel/G03.md) · [다음 작업 G04](currentDevLevel/STATUS.md#g04) · [27개 작업과 완료 기준](currentDevLevel/ROADMAP.md) · [재질·조명 설정표](SETTINGS.md) · [실험 이력](currentDevLevel/SESSION_LOG.md)
 
 **목표는 석촌호수 남측 100m × 100m에서 현실적인 풍경과 약간 단순화한 캐릭터가 어울리는지 확인하는 것이다.** 같은 위치에서 기존 V2 화면과 개선 화면을 바꿔 보면서 효과와 성능 비용을 함께 기록한다.
 
@@ -30,6 +30,10 @@ npm run dev
 
 설정은 이 탭에서만 유지하며 새로고침하면 초기화한다. [한 항목씩 바꿔 보기](currentDevLevel/G02.md)에서 실험 방법과 측정 조건을 확인한다.
 
+### 저장된 결과 확인하기
+
+[G03 측정표](currentDevLevel/G03.md#metrics)에서 품질 전환, 구역 5회 왕복과 로딩 시간을 확인한다. 저장된 결과는 [검산 절차](currentDevLevel/G03.md#reproduce)로 바로 확인할 수 있다. 새 사진과 성능 기록이 필요할 때만 아래 절차를 진행한다.
+
 ### 기록을 다시 만들기
 
 1. 이 폴더에서 `npm test`와 `npm run build`로 확인한다. `npm run preview`는 [4180 정적 화면](http://127.0.0.1:4180/)을 제공한다.
@@ -51,7 +55,7 @@ npm run dev
 
 - [V2 격자](../version2/src/world/zones.ts)에서 X와 Z가 각각 −50m 이상 50m 미만인 네 칸 `2,8`, `3,8`, `2,9`, `3,9`를 우선 사용한다. 이 경계는 **상세 작업 범위**다. 호수와 원경, 타워는 프레임에 남겨 반사와 시야를 비교한다.
 - [출발점](../version2/src/world/site.ts)에서 [남측 전망](../version2/src/game/lookout.ts)을 거쳐 [호숫길](../version2/src/game/course.ts) 끝까지 걷는다. 타워 입구처럼 구역 밖의 근접 표현은 별도 고정 카메라에서 표본만 확인한다.
-- **A**는 V2 기준 장면, **B**는 변경 장면이다. 전환할 때 카메라, 위치, 시뮬레이션 시각, 난수 시드, 화면 해상도를 유지한다. 여러 효과가 누적되면 직전 채택본과 후보 효과 하나도 따로 비교한다.
+- **A**는 V2 기준 장면, **B**는 변경 장면이다. 전환할 때 카메라, 위치, 시뮬레이션 시각과 난수 시드를 유지한다. 렌더링 배율을 실험할 때는 A와 B 각각의 실제 버퍼 크기를 기록하고, 재질만 비교할 때는 해상도를 맞춘다. 여러 효과가 누적되면 직전 채택본과 후보 효과 하나도 따로 비교한다.
 - 파일럿 자체에서 빌드하고 실행하도록 한다. V2 폴더를 직접 import하지 않는다. 기준 커밋과 복제한 데이터의 출처를 남긴다. 저장은 기본적으로 메모리를 사용하고 복원 실험에서만 별도 저장 키를 쓴다.
 
 ## 현재 구현과 확장 계획
