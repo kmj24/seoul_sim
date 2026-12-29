@@ -10,7 +10,13 @@
 - [04 · 물리와 충돌체](04_PHYSICS.md) · [P3 실험](../version0_pilot/currentDevLevel/phases/P3.md)
 - [05 · 가상 월드와 재생성](05_WORLD.md) · [P4 실험](../version0_pilot/currentDevLevel/phases/P4.md)
 - [06 · 조명과 재질, 수면과 환경음](06_ENVIRONMENT.md) · [P5 실험](../version0_pilot/currentDevLevel/phases/P5.md)
-- [07 · 실측 좌표로 넘어가기](07_GIS.md) · [파일럿 지도와 축척](../version0_pilot/MAP.md) · [V1 M1 지도 작업](../version1/currentDevLevel/ROADMAP.md#남은-작업)
+- [07 · 실측 좌표로 넘어가기](07_GIS.md) · [파일럿 지도와 축척](../version0_pilot/MAP.md) · [V1 M1 지도 작업](../version1/currentDevLevel/phases/M1.md#d12)
 - [08 · 모델과 애니메이션](08_ANIMATION.md) · [L12 누리와 피벗](08_ANIMATION.md#l12) · [L12.5 외부 캐릭터 교체](08_ANIMATION.md#l125) · [L13 모션 전환](08_ANIMATION.md#l13) · [P6 실험](../version0_pilot/currentDevLevel/phases/P6.md)
 - [09 · 퀘스트와 저장의 경계](09_GAME_SYSTEM.md) · [P7 실험](../version0_pilot/currentDevLevel/phases/P7.md)
 - [10 · 렌더링 병목 찾기](10_OPTIMIZATION.md) · [P8 실험](../version0_pilot/currentDevLevel/phases/P8.md)
+
+## 그래픽 파일럿 학습 경로
+
+1. [동호 남측 기준 장면](../graphics_pilot/currentDevLevel/STATUS.md)에서 카메라와 조명을 고정하고 기존 화면을 기록한다.
+2. [보도블록 실험](../graphics_pilot/SETTINGS.md#paving)에서 UV, 노멀, 거칠기를 하나씩 바꾼다. [Blender 재질 실습](../modeling/08_UV_AND_MATERIALS.md)과 연결해 같은 표면을 비교한다.
+3. [G0~G5 계획](../graphics_pilot/currentDevLevel/ROADMAP.md)을 따라 한 번에 한 효과를 시험한다. [측정표](../graphics_pilot/currentDevLevel/ROADMAP.md#measure)와 비교 사진의 경로를 [그래픽 세션 이력](../graphics_pilot/currentDevLevel/SESSION_LOG.md)에 남긴다.

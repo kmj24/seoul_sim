@@ -1,0 +1,56 @@
+{
+  "loads": 1,
+  "shared": true,
+  "fallback": [
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+  ],
+  "both": [
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255
+  ],
+  "remaining": [
+    0,
+    0,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255
+  ],
+  "earlyDisposals": 0,
+  "materialsDisposed": 1,
+  "texturesDisposed": 1,
+  "empty": {
+    "materials": 0,
+    "materialRefs": 0,
+    "textures": 0,
+    "textureRefs": 0,
+    "pending": 0,
+    "failed": 0
+  },
+  "failed": 1,
+  "afterFailure": [
+    0,
+    0,
+    0,
+    255,
+    255,
+    0,
+    0,
+    255
+  ]
+}

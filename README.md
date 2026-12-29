@@ -10,6 +10,12 @@
 
 저장소 루트에서 `cd version2`로 이동해 처음 한 번 `npm ci`를 실행하고 `npm run dev`로 시작한다. V2는 전용 포트와 저장 키를 사용하며 V1 진행을 자동으로 불러오지 않는다.
 
+## 그래픽 파일럿 · 석촌호수 남측 100m × 100m
+
+[실험 목표와 구역](graphics_pilot/README.md) · [그래픽 파일럿 실행](http://127.0.0.1:5180/) · [G01 기준 사진과 성능](graphics_pilot/currentDevLevel/G01.md) · [G02 품질 설정](graphics_pilot/currentDevLevel/G02.md) · [G03 재질과 자원 관리](graphics_pilot/currentDevLevel/G03.md) · [다음 G04](graphics_pilot/currentDevLevel/STATUS.md) · [G0~G5 개발 계획](graphics_pilot/currentDevLevel/ROADMAP.md) · [재질과 조명 설정표](graphics_pilot/SETTINGS.md)
+
+동호 남측의 같은 구도에서 기존 V2와 개선 화면을 비교한다. 포장과 조명부터 수면 반사, 벚나무, 타워 유리까지 실험하고 성능과 사진을 근거로 V3에 가져갈 항목을 고른다. G02에서 B의 렌더링 배율, 태양 그림자와 장식용 식생을 조정하는 기능을 추가했다. G03부터 공유 자원 패널에서 구역 이동에 따른 재질과 텍스처의 참조 수를 확인할 수 있다. 저장소 루트에서 `cd graphics_pilot` 후 처음 한 번 `npm ci`를 실행하고 `npm run dev`로 시작한다. V2 배포 준비와 별도로 진행한다.
+
 ## V1 · 석촌호수 산책
 
 [바로 걷기](http://127.0.0.1:5174/#walk) · [구역 지도](http://127.0.0.1:5174/#map) · [현재 상태](version1/currentDevLevel/STATUS.md) · [V2 이관표](version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것) · [첫 단계 학습 노트](version1/currentDevLevel/phases/M0.md)

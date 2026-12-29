@@ -1,0 +1,221 @@
+[
+  {
+    "id": "start",
+    "pose": {
+      "time": 0,
+      "zoom": 5.65,
+      "pitch": 5,
+      "view": false,
+      "x": -29,
+      "z": -14.3,
+      "yaw": -12,
+      "facing": -12
+    },
+    "versions": [
+      {
+        "v": "A",
+        "hash": "6915f57f0e0e16d7bc1fc3f16768c3a3129e122a009bb36ad09d366aef377d6a",
+        "eye": [
+          -30.170230960961273,
+          1.7444299465242687,
+          -8.794496186017689
+        ],
+        "rotation": [
+          -0.04338043579737686,
+          -0.10442897533223375,
+          -0.004559467529975071,
+          0.993575330891892
+        ],
+        "fov": 60,
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 77,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 20,
+        "loaded": 20,
+        "stale": 0,
+        "released": 0,
+        "failed": 0,
+        "revived": 0
+      },
+      {
+        "v": "B",
+        "hash": "6915f57f0e0e16d7bc1fc3f16768c3a3129e122a009bb36ad09d366aef377d6a",
+        "eye": [
+          -30.170230960961273,
+          1.7444299465242687,
+          -8.794496186017689
+        ],
+        "rotation": [
+          -0.04338043579737686,
+          -0.10442897533223375,
+          -0.004559467529975071,
+          0.993575330891892
+        ],
+        "fov": 60,
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 77,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 20,
+        "loaded": 20,
+        "stale": 0,
+        "released": 0,
+        "failed": 0,
+        "revived": 0
+      }
+    ],
+    "equal": true,
+    "restored": true
+  },
+  {
+    "id": "lake",
+    "pose": {
+      "time": 0,
+      "zoom": 5.65,
+      "pitch": 5,
+      "view": true,
+      "x": -5.83,
+      "z": -23.37,
+      "yaw": 0,
+      "facing": 0
+    },
+    "versions": [
+      {
+        "v": "A",
+        "hash": "f8eebb1a51d200fc994af8ec202e9df2f15c3e39e50b7561a6fba06dc7162f3e",
+        "eye": [
+          -5.83,
+          1.64,
+          -23.37
+        ],
+        "rotation": [
+          0.2249181961898681,
+          0.016653312618556758,
+          -0.0038447201604947137,
+          0.9742277404839241
+        ],
+        "fov": 70,
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 78,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 20,
+        "loaded": 20,
+        "stale": 0,
+        "released": 0,
+        "failed": 0,
+        "revived": 0
+      },
+      {
+        "v": "B",
+        "hash": "f8eebb1a51d200fc994af8ec202e9df2f15c3e39e50b7561a6fba06dc7162f3e",
+        "eye": [
+          -5.83,
+          1.64,
+          -23.37
+        ],
+        "rotation": [
+          0.2249181961898681,
+          0.016653312618556758,
+          -0.0038447201604947137,
+          0.9742277404839241
+        ],
+        "fov": 70,
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 78,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 20,
+        "loaded": 20,
+        "stale": 0,
+        "released": 0,
+        "failed": 0,
+        "revived": 0
+      }
+    ],
+    "equal": true,
+    "restored": true
+  },
+  {
+    "id": "finish",
+    "pose": {
+      "time": 0,
+      "zoom": 5.65,
+      "pitch": 12,
+      "view": false,
+      "x": 40,
+      "z": -27.962889165628894,
+      "yaw": 100,
+      "facing": 100
+    },
+    "versions": [
+      {
+        "v": "A",
+        "hash": "e1436ed40ef65089748e72d316c8170c64b5a095fc285b97364e2aa2a0facc2c",
+        "eye": [
+          45.44257347548012,
+          2.4267010531203406,
+          -28.92256171384428
+        ],
+        "rotation": [
+          -0.06718960104802223,
+          0.7618479715070196,
+          0.0800734484339522,
+          0.6392663519046989
+        ],
+        "fov": 60,
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 30,
+        "loaded": 30,
+        "stale": 0,
+        "released": 10,
+        "failed": 0,
+        "revived": 0
+      },
+      {
+        "v": "B",
+        "hash": "e1436ed40ef65089748e72d316c8170c64b5a095fc285b97364e2aa2a0facc2c",
+        "eye": [
+          45.44257347548012,
+          2.4267010531203406,
+          -28.92256171384428
+        ],
+        "rotation": [
+          -0.06718960104802223,
+          0.7618479715070196,
+          0.0800734484339522,
+          0.6392663519046989
+        ],
+        "fov": 60,
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 30,
+        "loaded": 30,
+        "stale": 0,
+        "released": 10,
+        "failed": 0,
+        "revived": 0
+      }
+    ],
+    "equal": true,
+    "restored": true
+  }
+]

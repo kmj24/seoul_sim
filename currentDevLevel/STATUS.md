@@ -2,6 +2,10 @@
 
 **2026-12-28 KST · V2 M3 완료(D14) · 12/16 · D10, D11 제외** · [산책 시작](http://127.0.0.1:5175/#walk) · [D02 로딩 기준선](../version2/currentDevLevel/D02.md) · [D03 로컬 시험](../version2/currentDevLevel/D03.md) · [D04 저장 계약](../version2/currentDevLevel/D04.md) · [D05 파일 이전](../version2/currentDevLevel/D05.md) · [D06 저장 실패 복구](../version2/currentDevLevel/D06.md) · [D07 로딩 실험](../version2/currentDevLevel/D07.md) · [D08 채택 판정](../version2/currentDevLevel/D08.md) · [D09 데스크톱 브라우저](../version2/currentDevLevel/D09.md) · [D12 실제 지형 검토](../version2/currentDevLevel/D12.md) · [D13 지역 후보](../version2/currentDevLevel/D13.md) · [D14 보상 판단](../version2/currentDevLevel/D14.md) · [다음 D15 배포 리허설](../version2/currentDevLevel/STATUS.md)
 
+## 그래픽 파일럿 · 별도 실험
+
+2026-12-29 KST · [G03 재질과 자원 관리 완료](../graphics_pilot/currentDevLevel/G03.md) · 3/27 · [실행 안내](../graphics_pilot/README.md) · [다음 G04 UV와 배치](../graphics_pilot/currentDevLevel/STATUS.md). [G0~G5 작업](../graphics_pilot/currentDevLevel/ROADMAP.md)은 V2 진행률과 별도로 관리한다. 본편은 D15 배포 리허설을 이어 간다.
+
 ## V1 완료 기록
 
 **2026-12-27 KST · V1 24/24 완료 · [D24 최종 판정](../version1/currentDevLevel/phases/M3.md#d24) · [V2 이관표](../version1/currentDevLevel/ROADMAP.md#v2로-넘긴-것)**
@@ -25,6 +29,7 @@
 | version0_pilot | 독립 실험과 300m 가상 도시 통합 | [20개 작업과 완료 기준](../version0_pilot/currentDevLevel/README.md) |
 | version1 | 실제 잠실 구역의 보행과 RPG 제작 | [M0~M3 완료](../version1/currentDevLevel/STATUS.md) |
 | version2 | V1 플레이 검토 뒤 고도화, 공개 배포 | [개발 계획과 완료 기준](../version2/currentDevLevel/ROADMAP.md) |
-| version3 | 지역 확장과 온라인 기능 검토 | 후속 계획 |
+| graphics_pilot | 동호 남측의 재질·조명·수면·식생과 렌더링 비용 비교 | [실험 계획](../graphics_pilot/currentDevLevel/ROADMAP.md) |
+| version3 | 지역 확장과 온라인 기능 검토, 검증한 그래픽 개선 이관 검토 | [그래픽 이관 기준](../graphics_pilot/currentDevLevel/ROADMAP.md#transfer) |
 
 [버전 전환 기록](SESSION_LOG.md#s005) · [문서 읽는 순서](README.md)

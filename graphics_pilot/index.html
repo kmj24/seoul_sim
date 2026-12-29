@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>서울 산책 · 그래픽 파일럿</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        background: #101618;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#b3f3d3" />
+            <path
+              d="M7 21l7-12 5 8 4-6 6 10M7 25q5-3 11 0t11 0"
+              stroke="#143a31"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+          </svg>
+          <strong>서울 산책</strong><span>Graphics Lab</span>
+        </div>
+        <div class="tools">
+          <button id="capture" title="화면만 PNG로 저장 (P)">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+              <circle cx="12" cy="13" r="4" /></svg
+            ><span>사진 저장</span>
+          </button>
+          <button id="measure">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 18a10 10 0 1 1 18 0M12 15l5-7" />
+              <circle cx="12" cy="15" r="1.5" /></svg
+            ><span>성능 측정</span>
+          </button>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="viewer">
+          <section class="screen">
+            <canvas aria-label="석촌호수 남측 비교 장면" width="1280" height="720"></canvas>
+            <div class="readout"><b id="mode">A</b><span id="label">G01 기준</span></div>
+            <button id="reset" title="시점 초기화 (R)" aria-label="시점 초기화">
+              <svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" /></svg>
+            </button>
+            <div id="message" role="status">석촌호수를 불러오는 중…</div>
+            <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+              >© OpenStreetMap contributors</a
+            >
+          </section>
+          <section class="panel">
+            <div class="heading">
+              <span class="tag">G03</span>
+              <h1>석촌호수 동호</h1>
+              <span class="detail">남측 산책로</span>
+              <div class="switch" role="group" aria-label="장면 비교">
+                <button data-v="A" aria-pressed="true">A <span>기준</span></button
+                ><button data-v="B" aria-pressed="false">B <span>비교</span></button>
+              </div>
+            </div>
+            <div class="controls">
+              <div class="shots" role="group" aria-label="시점">
+                <button data-id="start" aria-pressed="true"><small>01</small> 출발점</button>
+                <button data-id="lake" aria-pressed="false"><small>02</small> 호수 전망</button>
+                <button data-id="finish" aria-pressed="false"><small>03</small> 코스 끝</button>
+              </div>
+              <button id="play">
+                <svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor" /></svg
+                ><span>동선 재생</span><small>30초</small>
+              </button>
+            </div>
+            <div id="rail"><div></div></div>
+            <footer>
+              <span id="note">드래그로 시선 회전 · 휠로 거리 조절 · R 초기화</span
+              ><span id="info">1280 × 720</span>
+            </footer>
+          </section>
+        </div>
+        <aside aria-label="그래픽 품질 설정">
+          <div class="qualityTitle">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+                <circle cx="9" cy="7" r="2.4" />
+                <circle cx="15" cy="17" r="2.4" />
+              </svg>
+              B 품질 설정
+            </h2>
+            <button id="restore" title="B를 G01 기준으로 복원">기준값 복원</button>
+          </div>
+          <div id="presets" role="group" aria-label="품질 프리셋">
+            <button data-preset="Low">Low</button><button data-preset="Medium">Medium</button
+            ><button data-preset="High">High</button>
+          </div>
+          <div id="settings">
+            <label>렌더링 배율<select id="scale"></select></label>
+            <label>태양 그림자<select id="shadow"></select></label>
+            <label>장식용 식생<select id="density"></select></label>
+          </div>
+          <div class="qualityInfo">
+            <div><strong id="currentB">B · 원본과 동일</strong><span id="pixels"></span></div>
+            <p id="tip">값을 바꾸면 B로 전환됩니다. A로 돌아가도 B 설정은 유지됩니다.</p>
+          </div>
+          <details class="resources">
+            <summary>공유 자원 <span id="managedCount"></span></summary>
+            <dl>
+              <div>
+                <dt>재질 참조</dt>
+                <dd id="materialRefs"></dd>
+              </div>
+              <div>
+                <dt>텍스처 참조</dt>
+                <dd id="textureRefs"></dd>
+              </div>
+              <div>
+                <dt>로딩 중 · 실패</dt>
+                <dd id="assetState"></dd>
+              </div>
+            </dl>
+            <p>
+              구역 소품은 한 재질을, 산책로와 광장은 한 장의 포장 이미지를 공유합니다. 캐릭터와 그림자 버퍼는
+              제외합니다.
+            </p>
+          </details>
+        </aside>
+      </div>
+      <dialog>
+        <h2>성능 측정 결과</h2>
+        <div id="result"></div>
+        <div class="tools"><button id="json">JSON 저장</button><button id="close">닫기</button></div>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

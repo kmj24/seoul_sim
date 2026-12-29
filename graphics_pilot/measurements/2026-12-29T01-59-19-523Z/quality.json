@@ -1,0 +1,1294 @@
+[
+  {
+    "id": "start",
+    "pose": {
+      "time": 0,
+      "zoom": 5.65,
+      "pitch": 5,
+      "view": false,
+      "x": -29,
+      "z": -14.3,
+      "yaw": -12,
+      "facing": -12
+    },
+    "a": {
+      "hash": "6915f57f0e0e16d7bc1fc3f16768c3a3129e122a009bb36ad09d366aef377d6a",
+      "view": {
+        "eye": [
+          -30.170230960961273,
+          1.7444299465242687,
+          -8.794496186017689
+        ],
+        "rotation": [
+          -0.04338043579737686,
+          -0.10442897533223375,
+          -0.004559467529975071,
+          0.993575330891892
+        ],
+        "fov": 60
+      },
+      "calls": 70,
+      "triangles": 684093,
+      "geometries": 77,
+      "textures": 7,
+      "near": 9,
+      "far": 11,
+      "requests": 20,
+      "loaded": 20,
+      "stale": 0,
+      "released": 0,
+      "failed": 0,
+      "revived": 0,
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "checks": [
+      {
+        "name": "Low",
+        "b": {
+          "hash": "c81aa04485ce9b9ad5aa9b3fd35891f0405de73d6d36baa824e432731dd0d083",
+          "view": {
+            "eye": [
+              -30.170230960961273,
+              1.7444299465242687,
+              -8.794496186017689
+            ],
+            "rotation": [
+              -0.04338043579737686,
+              -0.10442897533223375,
+              -0.004559467529975071,
+              0.993575330891892
+            ],
+            "fov": 60
+          },
+          "calls": 70,
+          "triangles": 548085,
+          "geometries": 77,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "Low",
+          "scale": 1,
+          "shadow": 1024,
+          "density": 40,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 1024
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "Medium",
+        "b": {
+          "hash": "4c07e7815f394278e14df8f5944eba397098bd238695e862c75b8a7fbe6d101f",
+          "view": {
+            "eye": [
+              -30.170230960961273,
+              1.7444299465242687,
+              -8.794496186017689
+            ],
+            "rotation": [
+              -0.04338043579737686,
+              -0.10442897533223375,
+              -0.004559467529975071,
+              0.993575330891892
+            ],
+            "fov": 60
+          },
+          "calls": 70,
+          "triangles": 616161,
+          "geometries": 77,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "Medium",
+          "scale": 1.5,
+          "shadow": 2048,
+          "density": 70,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "High",
+        "b": {
+          "hash": "89d76fffc069fb8409f3d26d9b2338a50479c6d1272c59370e4cf0166a803736",
+          "view": {
+            "eye": [
+              -30.170230960961273,
+              1.7444299465242687,
+              -8.794496186017689
+            ],
+            "rotation": [
+              -0.04338043579737686,
+              -0.10442897533223375,
+              -0.004559467529975071,
+              0.993575330891892
+            ],
+            "fov": 60
+          },
+          "calls": 70,
+          "triangles": 684093,
+          "geometries": 77,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "High",
+          "scale": 2,
+          "shadow": 4096,
+          "density": 100,
+          "buffer": [
+            2560,
+            1440
+          ],
+          "shadowBuffer": 4096
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "shadowOnly",
+        "b": {
+          "hash": "8ea981aa153cfe805006e4cee651677fa1ae41dca717e3e455a7a7c48eb16899",
+          "view": {
+            "eye": [
+              -30.170230960961273,
+              1.7444299465242687,
+              -8.794496186017689
+            ],
+            "rotation": [
+              -0.04338043579737686,
+              -0.10442897533223375,
+              -0.004559467529975071,
+              0.993575330891892
+            ],
+            "fov": 60
+          },
+          "calls": 56,
+          "triangles": 577329,
+          "geometries": 77,
+          "textures": 5,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 1,
+          "shadow": 0,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 0
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "densityOnly",
+        "b": {
+          "hash": "9ebc33fb7be4acdaad96eecf0ba63cebd6e55a4ab9de001ca73b85b5202eecd0",
+          "view": {
+            "eye": [
+              -30.170230960961273,
+              1.7444299465242687,
+              -8.794496186017689
+            ],
+            "rotation": [
+              -0.04338043579737686,
+              -0.10442897533223375,
+              -0.004559467529975071,
+              0.993575330891892
+            ],
+            "fov": 60
+          },
+          "calls": 70,
+          "triangles": 548085,
+          "geometries": 77,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 40,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "scaleOnly",
+        "b": {
+          "hash": "123842b33b4ae231406097d92fc0c09a60e82660d8f6521228d74609465efe66",
+          "view": {
+            "eye": [
+              -30.170230960961273,
+              1.7444299465242687,
+              -8.794496186017689
+            ],
+            "rotation": [
+              -0.04338043579737686,
+              -0.10442897533223375,
+              -0.004559467529975071,
+              0.993575330891892
+            ],
+            "fov": 60
+          },
+          "calls": 70,
+          "triangles": 684093,
+          "geometries": 77,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 0.75,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            960,
+            540
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      }
+    ]
+  },
+  {
+    "id": "lake",
+    "pose": {
+      "time": 0,
+      "zoom": 5.65,
+      "pitch": 5,
+      "view": true,
+      "x": -5.83,
+      "z": -23.37,
+      "yaw": 0,
+      "facing": 0
+    },
+    "a": {
+      "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1",
+      "view": {
+        "eye": [
+          -5.83,
+          1.64,
+          -23.37
+        ],
+        "rotation": [
+          0.2249181961898681,
+          0.016653312618556758,
+          -0.0038447201604947137,
+          0.9742277404839241
+        ],
+        "fov": 70
+      },
+      "calls": 56,
+      "triangles": 552921,
+      "geometries": 78,
+      "textures": 7,
+      "near": 9,
+      "far": 11,
+      "requests": 20,
+      "loaded": 20,
+      "stale": 0,
+      "released": 0,
+      "failed": 0,
+      "revived": 0,
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "checks": [
+      {
+        "name": "Low",
+        "b": {
+          "hash": "09383581c9869bdfefa92d176568149e890cbcdee57d18692def48c5cf1c609e",
+          "view": {
+            "eye": [
+              -5.83,
+              1.64,
+              -23.37
+            ],
+            "rotation": [
+              0.2249181961898681,
+              0.016653312618556758,
+              -0.0038447201604947137,
+              0.9742277404839241
+            ],
+            "fov": 70
+          },
+          "calls": 56,
+          "triangles": 440277,
+          "geometries": 78,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "Low",
+          "scale": 1,
+          "shadow": 1024,
+          "density": 40,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 1024
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "Medium",
+        "b": {
+          "hash": "fc7e81729255048a9df4197c7c1ffbdd4a2edabe2ee1d120a89a7b9d8c197d1f",
+          "view": {
+            "eye": [
+              -5.83,
+              1.64,
+              -23.37
+            ],
+            "rotation": [
+              0.2249181961898681,
+              0.016653312618556758,
+              -0.0038447201604947137,
+              0.9742277404839241
+            ],
+            "fov": 70
+          },
+          "calls": 56,
+          "triangles": 496653,
+          "geometries": 78,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "Medium",
+          "scale": 1.5,
+          "shadow": 2048,
+          "density": 70,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "High",
+        "b": {
+          "hash": "e659c053af3ac3fc29861aace0b90d153f8bd5f96781f57d98f1e7cfea04a96e",
+          "view": {
+            "eye": [
+              -5.83,
+              1.64,
+              -23.37
+            ],
+            "rotation": [
+              0.2249181961898681,
+              0.016653312618556758,
+              -0.0038447201604947137,
+              0.9742277404839241
+            ],
+            "fov": 70
+          },
+          "calls": 56,
+          "triangles": 552921,
+          "geometries": 78,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "High",
+          "scale": 2,
+          "shadow": 4096,
+          "density": 100,
+          "buffer": [
+            2560,
+            1440
+          ],
+          "shadowBuffer": 4096
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "shadowOnly",
+        "b": {
+          "hash": "58703fdc7d55d575ba3ec48edda83ecf4c3d9c65eae5e9e00ce2fa440b717829",
+          "view": {
+            "eye": [
+              -5.83,
+              1.64,
+              -23.37
+            ],
+            "rotation": [
+              0.2249181961898681,
+              0.016653312618556758,
+              -0.0038447201604947137,
+              0.9742277404839241
+            ],
+            "fov": 70
+          },
+          "calls": 43,
+          "triangles": 465321,
+          "geometries": 78,
+          "textures": 5,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 1,
+          "shadow": 0,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 0
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "densityOnly",
+        "b": {
+          "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1",
+          "view": {
+            "eye": [
+              -5.83,
+              1.64,
+              -23.37
+            ],
+            "rotation": [
+              0.2249181961898681,
+              0.016653312618556758,
+              -0.0038447201604947137,
+              0.9742277404839241
+            ],
+            "fov": 70
+          },
+          "calls": 56,
+          "triangles": 440277,
+          "geometries": 78,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 40,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "scaleOnly",
+        "b": {
+          "hash": "bf84b054e421d600beb90e9e9d5c10a8cfc8c8105c7611695199dc4d7bfdd8f9",
+          "view": {
+            "eye": [
+              -5.83,
+              1.64,
+              -23.37
+            ],
+            "rotation": [
+              0.2249181961898681,
+              0.016653312618556758,
+              -0.0038447201604947137,
+              0.9742277404839241
+            ],
+            "fov": 70
+          },
+          "calls": 56,
+          "triangles": 552921,
+          "geometries": 78,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 20,
+          "loaded": 20,
+          "stale": 0,
+          "released": 0,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 0.75,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            960,
+            540
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      }
+    ]
+  },
+  {
+    "id": "finish",
+    "pose": {
+      "time": 0,
+      "zoom": 5.65,
+      "pitch": 12,
+      "view": false,
+      "x": 40,
+      "z": -27.962889165628894,
+      "yaw": 100,
+      "facing": 100
+    },
+    "a": {
+      "hash": "e1436ed40ef65089748e72d316c8170c64b5a095fc285b97364e2aa2a0facc2c",
+      "view": {
+        "eye": [
+          45.44257347548012,
+          2.4267010531203406,
+          -28.92256171384428
+        ],
+        "rotation": [
+          -0.06718960104802223,
+          0.7618479715070196,
+          0.0800734484339522,
+          0.6392663519046989
+        ],
+        "fov": 60
+      },
+      "calls": 48,
+      "triangles": 615663,
+      "geometries": 79,
+      "textures": 7,
+      "near": 9,
+      "far": 11,
+      "requests": 30,
+      "loaded": 30,
+      "stale": 0,
+      "released": 10,
+      "failed": 0,
+      "revived": 0,
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "checks": [
+      {
+        "name": "Low",
+        "b": {
+          "hash": "110439833784b151f6fa0f8bbade4a6120b51fa9a3889eccd83f1259ead4cc4b",
+          "view": {
+            "eye": [
+              45.44257347548012,
+              2.4267010531203406,
+              -28.92256171384428
+            ],
+            "rotation": [
+              -0.06718960104802223,
+              0.7618479715070196,
+              0.0800734484339522,
+              0.6392663519046989
+            ],
+            "fov": 60
+          },
+          "calls": 48,
+          "triangles": 497367,
+          "geometries": 79,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "Low",
+          "scale": 1,
+          "shadow": 1024,
+          "density": 40,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 1024
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "Medium",
+        "b": {
+          "hash": "43b93e64456090921adfa9c8fb38479cbcdb8c309925240328432915a23748ad",
+          "view": {
+            "eye": [
+              45.44257347548012,
+              2.4267010531203406,
+              -28.92256171384428
+            ],
+            "rotation": [
+              -0.06718960104802223,
+              0.7618479715070196,
+              0.0800734484339522,
+              0.6392663519046989
+            ],
+            "fov": 60
+          },
+          "calls": 48,
+          "triangles": 556515,
+          "geometries": 79,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "Medium",
+          "scale": 1.5,
+          "shadow": 2048,
+          "density": 70,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "High",
+        "b": {
+          "hash": "c57272e003d7ecb298f2bfc0767f34766bf78022e61e600a4dbaeb1a84c4aa1d",
+          "view": {
+            "eye": [
+              45.44257347548012,
+              2.4267010531203406,
+              -28.92256171384428
+            ],
+            "rotation": [
+              -0.06718960104802223,
+              0.7618479715070196,
+              0.0800734484339522,
+              0.6392663519046989
+            ],
+            "fov": 60
+          },
+          "calls": 48,
+          "triangles": 615663,
+          "geometries": 79,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "High",
+          "scale": 2,
+          "shadow": 4096,
+          "density": 100,
+          "buffer": [
+            2560,
+            1440
+          ],
+          "shadowBuffer": 4096
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "shadowOnly",
+        "b": {
+          "hash": "25dcd0f5fbbe2eba701c2c28fd8ab4fb9694e9252c7628b229d196a1e07935b7",
+          "view": {
+            "eye": [
+              45.44257347548012,
+              2.4267010531203406,
+              -28.92256171384428
+            ],
+            "rotation": [
+              -0.06718960104802223,
+              0.7618479715070196,
+              0.0800734484339522,
+              0.6392663519046989
+            ],
+            "fov": 60
+          },
+          "calls": 35,
+          "triangles": 514935,
+          "geometries": 79,
+          "textures": 5,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 1,
+          "shadow": 0,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 0
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "densityOnly",
+        "b": {
+          "hash": "a9f986ff25c9b78d8f7ab75cec27b51a815e1058110094c594bfeca6500cf04e",
+          "view": {
+            "eye": [
+              45.44257347548012,
+              2.4267010531203406,
+              -28.92256171384428
+            ],
+            "rotation": [
+              -0.06718960104802223,
+              0.7618479715070196,
+              0.0800734484339522,
+              0.6392663519046989
+            ],
+            "fov": 60
+          },
+          "calls": 48,
+          "triangles": 497367,
+          "geometries": 79,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 40,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "scaleOnly",
+        "b": {
+          "hash": "33c0b831f1008a1a957704d49a305d5e01d6ed4b1f15241a15eae58360e60173",
+          "view": {
+            "eye": [
+              45.44257347548012,
+              2.4267010531203406,
+              -28.92256171384428
+            ],
+            "rotation": [
+              -0.06718960104802223,
+              0.7618479715070196,
+              0.0800734484339522,
+              0.6392663519046989
+            ],
+            "fov": 60
+          },
+          "calls": 48,
+          "triangles": 615663,
+          "geometries": 79,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 0.75,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            960,
+            540
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      }
+    ]
+  },
+  {
+    "id": "moving",
+    "pose": {
+      "x": 2.1893773339006537,
+      "z": -24.049555473414728,
+      "yaw": -74,
+      "pitch": 8,
+      "zoom": 5.65,
+      "time": 14,
+      "view": false,
+      "facing": -85.17441179867451
+    },
+    "a": {
+      "hash": "c08abaae304386f752a771027a305311ee692447cf6e64540bc795f48e97f130",
+      "view": {
+        "eye": [
+          -3.188895878134631,
+          2.0383280204243697,
+          -22.507360446513406
+        ],
+        "rotation": [
+          -0.05570999698774008,
+          -0.600349032002767,
+          -0.041980493861326,
+          0.7966900740840981
+        ],
+        "fov": 60
+      },
+      "calls": 54,
+      "triangles": 601921,
+      "geometries": 80,
+      "textures": 7,
+      "near": 9,
+      "far": 11,
+      "requests": 30,
+      "loaded": 30,
+      "stale": 0,
+      "released": 10,
+      "failed": 0,
+      "revived": 0,
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "checks": [
+      {
+        "name": "Low",
+        "b": {
+          "hash": "c16234c60a3d8ee9f3f5d03a8c28621e896c7cf4e36265c3247f2931a35c5299",
+          "view": {
+            "eye": [
+              -3.188895878134631,
+              2.0383280204243697,
+              -22.507360446513406
+            ],
+            "rotation": [
+              -0.05570999698774008,
+              -0.600349032002767,
+              -0.041980493861326,
+              0.7966900740840981
+            ],
+            "fov": 60
+          },
+          "calls": 54,
+          "triangles": 482797,
+          "geometries": 80,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "Low",
+          "scale": 1,
+          "shadow": 1024,
+          "density": 40,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 1024
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "Medium",
+        "b": {
+          "hash": "8ce9541c51444f03aee6ec0d0e4d0b29231cda9ed0cd819cfaff5a6deea8040d",
+          "view": {
+            "eye": [
+              -3.188895878134631,
+              2.0383280204243697,
+              -22.507360446513406
+            ],
+            "rotation": [
+              -0.05570999698774008,
+              -0.600349032002767,
+              -0.041980493861326,
+              0.7966900740840981
+            ],
+            "fov": 60
+          },
+          "calls": 54,
+          "triangles": 542341,
+          "geometries": 80,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "Medium",
+          "scale": 1.5,
+          "shadow": 2048,
+          "density": 70,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "High",
+        "b": {
+          "hash": "4b2a230a57bc8fdb491519b8d3640cfe6d0e9a7bb41acd6f07ca5a87f2e08b0e",
+          "view": {
+            "eye": [
+              -3.188895878134631,
+              2.0383280204243697,
+              -22.507360446513406
+            ],
+            "rotation": [
+              -0.05570999698774008,
+              -0.600349032002767,
+              -0.041980493861326,
+              0.7966900740840981
+            ],
+            "fov": 60
+          },
+          "calls": 54,
+          "triangles": 601921,
+          "geometries": 80,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "High",
+          "scale": 2,
+          "shadow": 4096,
+          "density": 100,
+          "buffer": [
+            2560,
+            1440
+          ],
+          "shadowBuffer": 4096
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "shadowOnly",
+        "b": {
+          "hash": "635d97c0d35f5091c19bccea0eb8401a4ade6f3956c08382f5f77981f4808b4e",
+          "view": {
+            "eye": [
+              -3.188895878134631,
+              2.0383280204243697,
+              -22.507360446513406
+            ],
+            "rotation": [
+              -0.05570999698774008,
+              -0.600349032002767,
+              -0.041980493861326,
+              0.7966900740840981
+            ],
+            "fov": 60
+          },
+          "calls": 42,
+          "triangles": 501229,
+          "geometries": 80,
+          "textures": 5,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 1,
+          "shadow": 0,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 0
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "densityOnly",
+        "b": {
+          "hash": "d6581fc4132c7d86ebb7356e7a81c753ddf09e48ac18aa97ea62ec4293620e1a",
+          "view": {
+            "eye": [
+              -3.188895878134631,
+              2.0383280204243697,
+              -22.507360446513406
+            ],
+            "rotation": [
+              -0.05570999698774008,
+              -0.600349032002767,
+              -0.041980493861326,
+              0.7966900740840981
+            ],
+            "fov": 60
+          },
+          "calls": 54,
+          "triangles": 482797,
+          "geometries": 80,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 40,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      },
+      {
+        "name": "scaleOnly",
+        "b": {
+          "hash": "2d40bb310cdf9d7993799aab4e1073399ccc56591c87b631b4189f76dd1ac713",
+          "view": {
+            "eye": [
+              -3.188895878134631,
+              2.0383280204243697,
+              -22.507360446513406
+            ],
+            "rotation": [
+              -0.05570999698774008,
+              -0.600349032002767,
+              -0.041980493861326,
+              0.7966900740840981
+            ],
+            "fov": 60
+          },
+          "calls": 54,
+          "triangles": 601921,
+          "geometries": 80,
+          "textures": 7,
+          "near": 9,
+          "far": 11,
+          "requests": 30,
+          "loaded": 30,
+          "stale": 0,
+          "released": 10,
+          "failed": 0,
+          "revived": 0,
+          "preset": "사용자 설정",
+          "scale": 0.75,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            960,
+            540
+          ],
+          "shadowBuffer": 2048
+        },
+        "unchangedCamera": true,
+        "returned": true,
+        "retained": true,
+        "restored": true
+      }
+    ]
+  }
+]
