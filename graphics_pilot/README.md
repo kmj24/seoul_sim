@@ -1,10 +1,14 @@
 # Seoul Sim · 그래픽 파일럿
 
-[G01 측정 결과와 사진](currentDevLevel/G01.md) · [G02 품질 비교와 결과](currentDevLevel/G02.md) · [G03 공유 자원 실험](currentDevLevel/G03.md) · [다음 작업 G04](currentDevLevel/STATUS.md#g04) · [27개 작업과 완료 기준](currentDevLevel/ROADMAP.md) · [재질·조명 설정표](SETTINGS.md) · [실험 이력](currentDevLevel/SESSION_LOG.md)
+[G01 측정 결과와 사진](currentDevLevel/G01.md) · [G02 품질 비교와 결과](currentDevLevel/G02.md) · [G03 공유 자원 실험](currentDevLevel/G03.md) · [G04 UV와 배치](currentDevLevel/G04.md) · [G05 보도블록 PBR](currentDevLevel/G05.md) · [G06 HDR 환경광](currentDevLevel/G06.md) · [G07 색 관리](currentDevLevel/G07.md) · [다음 작업 G08](currentDevLevel/STATUS.md#g08) · [27개 작업과 완료 기준](currentDevLevel/ROADMAP.md) · [재질·조명 설정표](SETTINGS.md) · [실험 이력](currentDevLevel/SESSION_LOG.md)
 
 **목표는 석촌호수 남측 100m × 100m에서 현실적인 풍경과 약간 단순화한 캐릭터가 어울리는지 확인하는 것이다.** 같은 위치에서 기존 V2 화면과 개선 화면을 바꿔 보면서 효과와 성능 비용을 함께 기록한다.
 
-2026-12-29에 **G03 재질과 자원 관리**까지 마쳤다. 품질 설정 아래의 공유 자원에서 현재 재질·텍스처 수와 참조 수를 볼 수 있다. A는 G01 기준으로 유지하고 B에서는 렌더링 배율, 태양 그림자와 장식용 식생을 바꿀 수 있다. [V2의 다음 작업](../version2/currentDevLevel/STATUS.md)은 M4 D15 배포 리허설로 유지한다. 그래픽 실험은 V2 공개 조건과 별도로 집계하며 [서호 확장](../version2/currentDevLevel/D13.md)과도 분리한다. V3에는 G27에서 검증한 항목을 이관 후보로 제안한다.
+2026-12-30에 **G1 G07 색 관리**를 완료했다. **PBR + HDR 적용**을 누른 뒤 B 안에서 **기존 출력**과 **ACES**를 전환한다. 장면을 클릭하면 고정한 화면 위치의 sRGB 색을 확인할 수 있다. [노출 비교와 PNG 검증](currentDevLevel/G07.md)을 참고한다.
+
+**PBR 적용 → 회색 구 · 유리 구**를 선택하고 **기존 조명 → HDR 추가 → HDR 균형**으로 바꾼다. 반구광을 줄인 효과와 유리 반사를 확인할 수 있다. [환경맵 출처와 측정](currentDevLevel/G06.md)을 참고한다.
+
+**포장 근접**을 누르고 Lambert → Standard → PBR 적용 순서로 바꿔 본다. 화면 아래에서 색상·노멀·거칠기·틈새 음영·이방성 필터를 조절할 수 있다. B 벤치 재질에서 목재·철재 분리와 체크무늬를 선택하고, 확대 화면에서 경사 경계를 확인할 수 있다. 품질 설정 아래의 공유 자원에서 현재 재질·텍스처 수와 참조 수를 볼 수 있다. A는 G01 기준으로 유지하고 B에서는 렌더링 배율, 태양 그림자와 장식용 식생을 바꿀 수 있다. [V2의 다음 작업](../version2/currentDevLevel/STATUS.md)은 M4 D15 배포 리허설로 유지한다. 그래픽 실험은 V2 공개 조건과 별도로 집계하며 [서호 확장](../version2/currentDevLevel/D13.md)과도 분리한다. V3에는 G27에서 검증한 항목을 이관 후보로 제안한다.
 
 ## 실행하기
 
@@ -22,8 +26,17 @@ npm run dev
 | A / B | 카메라와 시간은 그대로 두고 원본과 비교 모드 전환 |
 | 드래그 / 휠 / R | 시선 회전, 거리나 전망 화각 조절, 현 시점 초기화 |
 | Low / Medium / High | B 품질 선택. 배율·그림자·식생을 개별 조절해도 B로 전환한다. |
-| 기준값 복원 | 카메라와 재생 시간을 유지하고 B의 품질을 A와 일치시킨다. |
-| 공유 자원 | 펼친 뒤 1 → 3 → 1을 눌러 재질 참조가 13 → 12 → 13으로 돌아오는지 확인한다. |
+| B 색 관리 | 기존 출력과 ACES를 전환한다. ACES에서는 노출 0.9·1.0·1.1·1.2를 선택할 수 있다. |
+| PBR + HDR 적용 | B에 G05 보도블록과 G06 HDR 균형을 설정한다. 톤 매핑과 품질은 유지한다. |
+| 정지 화면 클릭 | 같은 화면 위치의 sRGB 색상 코드를 읽는다. 색상 코드를 누르거나 동선을 재생하면 해제된다. |
+| B 환경광 | 기존 조명, HDR 추가, HDR 균형을 선택한다. 강도·반구광·방향을 따로 바꿀 수 있다. |
+| 회색 구 · 유리 구 | 출발점에서 반사와 그늘을 검사한다. 짙은 유리로 바꾸거나 드래그로 관찰한다. 동선 재생과 1·2·3은 검사 화면을 닫는다. |
+| B 산책로 포장 | Lambert와 Standard는 기존 그림을 사용한다. PBR 적용은 2K 보도블록과 물성 맵을 함께 켠다. |
+| 포장 근접 | 출발점 포장을 낮게 관찰한다. 동선 재생 중에는 진행 방향을 본다. 다시 누르거나 1·2·3으로 해제한다. 성능 측정은 항상 기본 카메라를 쓴다. |
+| B 벤치 재질 | 기본, 목재·철재 분리, 체크무늬 중 하나를 고르면 B로 전환한다. |
+| 벤치 확대 · 경사 확인 | 평지, 6% 경사 시작·끝에서 같은 벤치를 관찰한다. 드래그로 회전하고 휠로 확대한다. Esc로 닫는다. |
+| 기준값 복원 | 시점과 재생 시간을 유지한 채 B 품질, 톤 매핑, 노출, 색상 선택, 환경광, 유리 농도, 벤치, 포장을 초기화하고 추가 맵을 반납한다. |
+| 공유 자원 | 1 → 3 → 1에서 기본 재질 참조는 13 → 12 → 13, 분리·체크무늬는 19 → 18 → 19다. |
 | P 또는 사진 저장 | 현재 버퍼 크기로 조작 패널이 빠진 PNG 다운로드 |
 | 동선 재생 | 71.3m 구간을 30초 동안 재생한다. 도중에 중지하거나 다른 시점으로 이동할 수 있다. |
 | 성능 측정 | 세 장면 확인, 세 번의 성능 측정과 다섯 번의 왕복 후 표와 JSON을 제공한다. 약 2분 동안 탭을 열어 둔다. |
@@ -32,7 +45,9 @@ npm run dev
 
 ### 저장된 결과 확인하기
 
-[G03 측정표](currentDevLevel/G03.md#metrics)에서 품질 전환, 구역 5회 왕복과 로딩 시간을 확인한다. 저장된 결과는 [검산 절차](currentDevLevel/G03.md#reproduce)로 바로 확인할 수 있다. 새 사진과 성능 기록이 필요할 때만 아래 절차를 진행한다.
+[G06 비교 사진과 측정 절차](currentDevLevel/G06.md#measure)는 같은 PBR 포장 위에서 조명만 바꾼 세 시점과 구 사진을 제공한다.
+
+[G04 측정표와 검산 절차](currentDevLevel/G04.md#measure)에서 재질별 비용, 품질 전환, 구역 5회 왕복과 로딩 시간을 확인한다. [G03 측정표](currentDevLevel/G03.md#metrics)와 비교할 수 있다. 새 사진과 성능 기록이 필요할 때만 아래 절차를 진행한다.
 
 ### 기록을 다시 만들기
 
@@ -40,7 +55,11 @@ npm run dev
 2. 사진과 로딩 기록까지 남기려면 `npm run record`를 실행한다. 터미널에 출력된 4181 전용 주소를 새 브라우저 프로필에서 한 번 연다. 로컬 서버에만 쓰는 일회성 주소다. 최초 진입 후 자동 새로고침으로 재방문을 기록하고 전체 검사를 시작한다.
 3. 결과 창이 나타나면 `measurements/` 아래에 생긴 실행 폴더를 확인한다. `node tools/verify.mjs measurements/실행폴더명`으로 G01의 PNG 쌍과 원시 수치를 검산한다. 터미널에서 Ctrl+C로 기록 서버를 종료한다. 다시 측정할 때는 새로 실행한다.
 4. G02와 G03은 `npm run record -- --quality`로 실행한다. G03의 `node tools/verify-resources.mjs measurements/실행폴더명`은 G02 품질 검산도 포함한다. G02 당시의 기록만 확인하려면 `node tools/verify-quality.mjs measurements/실행폴더명`을 사용한다.
-5. 일반 dev와 preview 화면은 파일을 자동으로 기록하지 않는다. G01은 고정 구도와 정해진 동선에 집중한다. 자유 보행, 대화·의뢰 진행, 저장은 본편에서 확인한다.
+5. G04는 `npm run record -- --uv`로 실행한다. 확대 사진 3장과 `uv.json`이 추가되며, B는 Medium과 체크무늬를 적용한다. `node tools/verify-uv.mjs measurements/실행폴더명`으로 검산한다.
+6. G05는 `npm run record -- --pbr`로 실행한다. [포장 11종과 기준 구도 비교](currentDevLevel/G05.md#measure)는 `pbr.json`에 기록한다. 동선은 Medium과 PBR로 측정하고 `node tools/verify-pbr.mjs measurements/실행폴더명`으로 검산한다.
+7. G06은 `npm run record -- --hdr`로 실행한다. `hdr.json`과 환경광 비교 12장을 기록한다. 동선은 Medium, PBR, HDR 균형으로 측정한다. `node tools/verify-hdr.mjs measurements/실행폴더명`으로 검산한다.
+8. G07은 `npm run record -- --color`로 실행한다. `color.json`과 4시점 × 5가지 출력의 PNG 20장을 추가한다. 동선에는 Medium, PBR, HDR 균형, ACES 1.0을 사용한다. `node tools/verify-color.mjs measurements/실행폴더명`으로 검산한다.
+9. 일반 dev와 preview 화면은 파일을 자동으로 기록하지 않는다. G01은 고정 구도와 정해진 동선에 집중한다. 자유 보행, 대화·의뢰 진행, 저장은 본편에서 확인한다.
 
 ## 무엇이 달라져야 하는가
 

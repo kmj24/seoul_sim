@@ -5,12 +5,16 @@ export type Surface = T.MeshBasicMaterial | T.MeshLambertMaterial | T.MeshStanda
 export type MaterialSpec = {
   readonly create: () => Surface
   readonly map?: TextureSource
+  readonly normalMap?: TextureSource
+  readonly roughnessMap?: TextureSource
+  readonly aoMap?: TextureSource
 }
 
 type Entry = {
   material: Surface
   refs: number
-  binding?: ReturnType<TextureManager['bind']>
+  bindings: ReturnType<TextureManager['bind']>[]
+  ready: Promise<void>
 }
 
 // 정의 객체를 공유하면 재질을 공유한다. 색이나 맵이 다르면 별도 정의를 사용한다.
@@ -26,14 +30,29 @@ export class MaterialLibrary {
     if (!entry) {
       const material = spec.create()
       this.owned.add(material)
-      entry = { material, refs: 0, binding: spec.map && this.textures.bind(spec.map, material) }
+      const bindings = []
+      for (const slot of ['map', 'normalMap', 'roughnessMap', 'aoMap'] as const) {
+        const source = spec[slot]
+        if (!source || !(slot in material)) continue
+        bindings.push(
+          this.textures.bind(source, (texture) => {
+            if (slot === 'map' || slot === 'aoMap') material[slot] = texture
+            if (slot === 'normalMap' && 'normalMap' in material) material.normalMap = texture
+            if (slot === 'roughnessMap' && 'roughnessMap' in material) {
+              material.roughnessMap = texture
+            }
+            material.needsUpdate = true
+          }),
+        )
+      }
+      entry = { material, refs: 0, bindings, ready: Promise.all(bindings.map((b) => b.ready)).then(() => {}) }
       this.entries.set(spec, entry)
     }
     entry.refs++
     let released = false
     return {
       material: entry.material,
-      ready: entry.binding?.ready ?? Promise.resolve(),
+      ready: entry.ready,
       release: () => {
         if (released || this.closed) return
         released = true
@@ -60,7 +79,7 @@ export class MaterialLibrary {
   private drop(spec: MaterialSpec, entry: Entry) {
     this.entries.delete(spec)
     entry.material.dispose()
-    entry.binding?.release()
+    for (const binding of entry.bindings) binding.release()
   }
 
   dispose() {

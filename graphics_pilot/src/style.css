@@ -600,3 +600,376 @@ select:focus-visible {
     font-size: 12px;
   }
 }
+
+.uvPanel {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+  font-weight: 550;
+  font-size: 14px;
+}
+#benchMode {
+  width: 136px;
+}
+#openUV {
+  grid-column: 1/-1;
+  justify-content: center;
+  width: 100%;
+  background: #223637;
+  border-color: #375553;
+  color: var(--mint);
+  font-size: 14px;
+}
+#openUV:hover {
+  background: #2c4746;
+}
+#openUV svg {
+  width: 17px;
+  height: 17px;
+}
+#uvDialog {
+  width: min(860px, 96vw);
+  min-width: 0;
+  padding: clamp(12px, 2.8vw, 24px);
+}
+.uvTitle,
+.uvTabs,
+.uvLegend {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.uvTitle h2 {
+  font-size: 19px;
+}
+.uvTitle button,
+.uvTabs button {
+  height: 34px;
+  font-size: 13px;
+  padding: 0 8px;
+}
+.uvTabs {
+  margin: 16px 0 12px;
+}
+.uvTabs button {
+  flex: 1;
+  justify-content: center;
+}
+.uvTabs button[aria-pressed='true'] {
+  background: var(--mint);
+  color: #123431;
+}
+#uvCanvas {
+  border-radius: 12px;
+}
+.uvLegend {
+  margin-top: 14px;
+  font-size: 13px;
+  gap: 14px;
+  justify-content: start;
+  flex-wrap: wrap;
+}
+.uvLegend span:not(:last-child)::before {
+  display: inline-block;
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+  background: #ffaf58;
+}
+.uvLegend span:nth-child(2)::before {
+  background: #65cbe8;
+}
+.uvLegend span:nth-child(3)::before {
+  background: #59747b;
+}
+#uvStats {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+#uvDialog p {
+  line-height: 1.6;
+  word-break: keep-all;
+}
+#uvDialog small {
+  color: var(--dim);
+}
+@media (max-width: 1030px) {
+  .uvPanel {
+    margin-top: 2px;
+    padding-top: 10px;
+    grid-template-columns: auto 1fr auto;
+  }
+  #openUV {
+    grid-column: auto;
+    height: 38px;
+  }
+  #benchMode {
+    width: 100%;
+  }
+}
+@media (max-width: 539px) {
+  .uvPanel {
+    grid-template-columns: 1fr auto;
+  }
+  #openUV {
+    grid-column: 1/-1;
+  }
+  .uvTabs {
+    gap: 4px;
+  }
+  .uvTabs button {
+    font-size: 12px;
+    padding: 0 3px;
+  }
+}
+
+#uvDialog::backdrop {
+  background: #071115ed;
+  backdrop-filter: blur(8px);
+}
+.qualityInfo div {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.paving {
+  padding: 18px 20px;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: #182123;
+}
+.pavingHeader,
+.models {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pavingHeader h2 {
+  font-size: 17px;
+  margin: 0 10px 0 0;
+}
+.paving button {
+  font-size: 14px;
+  padding: 0 14px;
+  height: 35px;
+}
+.paving button[aria-pressed='true'],
+.paving button[aria-pressed='true']:hover:enabled {
+  background: var(--mint);
+  color: #102d26;
+}
+#probe,
+#low {
+  margin-left: auto;
+}
+.maps {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+.maps label {
+  font-size: 13px;
+  color: #c3d3d2;
+  font-weight: 550;
+  min-width: 0;
+}
+.maps select {
+  width: 100%;
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.maps select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#hdrHint,
+#pHint {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--dim);
+  margin: 12px 0 0;
+}
+.qualityInfo div {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+@media (min-width: 1031px) {
+  .viewer {
+    position: sticky;
+    top: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .paving {
+    padding: 13px;
+  }
+  .pavingHeader h2 {
+    font-size: 15px;
+  }
+  .models {
+    order: 3;
+    width: 100%;
+    margin-top: 5px;
+  }
+  .models button {
+    flex: 1;
+  }
+  .paving button {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  .maps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .maps select {
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+}
+
+.daylight .maps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.daylight {
+  background: linear-gradient(105deg, #192829, #182123);
+}
+#hdrHint[data-error='true'] {
+  color: #ffbd9e;
+}
+@media (max-width: 390px) {
+  .daylight .models button {
+    padding: 0 3px;
+  }
+}
+
+#tintRow:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--mint);
+  font-size: 14px;
+  cursor: pointer;
+}
+#tint {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--mint);
+  margin: 0;
+}
+
+.colorPanel .pavingHeader label,
+.colorRead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.colorPanel .pavingHeader label {
+  margin-left: auto;
+}
+#exposure {
+  width: 80px;
+  height: 35px;
+  padding: 4px 10px;
+}
+#exposure:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.colorRead {
+  margin-top: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--dim);
+  font-size: 13px;
+}
+.colorPanel .colorRead button {
+  height: 31px;
+  font-size: 13px;
+  padding: 0 11px;
+}
+#prepareColor {
+  color: var(--mint);
+  border-color: #375553;
+  background: #223637;
+}
+#prepareColor:hover:enabled {
+  background: #2c4746;
+}
+#sample[hidden] {
+  display: none;
+}
+#sample {
+  font-variant-numeric: tabular-nums;
+}
+#sample:before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: var(--picked);
+  box-shadow: inset 0 0 0 1px #fff5;
+}
+#samplePoint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  box-shadow:
+    0 0 0 1px #102021,
+    inset 0 0 0 1px #102021;
+  border: 2px solid white;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.readout {
+  max-width: calc(100% - 80px);
+}
+#label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .colorPanel .models {
+    width: auto;
+    order: 0;
+    margin: 0;
+  }
+  .colorPanel .models button {
+    flex: auto;
+  }
+  .colorPanel .pavingHeader label {
+    gap: 5px;
+  }
+  #exposure {
+    width: 62px;
+    padding: 4px;
+  }
+}
+@media (max-width: 440px) {
+  .colorPanel .models {
+    order: 3;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .colorPanel .models button {
+    flex: 1;
+  }
+}

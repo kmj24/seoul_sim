@@ -1,3 +1,4 @@
+import { hemisphereDefault, sunOffset } from '../graphics/lighting/daylight'
 import { vertexColors, type MaterialLibrary } from '../graphics/materials/library'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -63,10 +64,10 @@ function buildBridge(batch: Batch) {
 // 가까운 소품은 dressing.ts가 구역마다 만든다.
 export function landscape(scene: T.Scene, mode: Terrain, sun: T.DirectionalLight, materials: MaterialLibrary) {
   const { next, pick } = random(20261221)
-  const pavement = new Batch(),
-    backdrop = new Batch(),
-    ripples = new Batch(),
-    facade = new Batch(mode)
+  const pavement = new Batch('flat', 'none'),
+    backdrop = new Batch('flat', 'none'),
+    ripples = new Batch('flat', 'none'),
+    facade = new Batch(mode, 'none')
   const sky = new T.Mesh(
     new T.SphereGeometry(1200, 32, 16),
     new T.ShaderMaterial({
@@ -78,6 +79,7 @@ export function landscape(scene: T.Scene, mode: Terrain, sun: T.DirectionalLight
       void main(){
         vec3 horizon=vec3(.92,.93,.82), zenith=vec3(.13,.54,.93);
         gl_FragColor=vec4(mix(horizon,zenith,smoothstep(-.06,.47,up)),1.);
+        #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
     }),
@@ -90,7 +92,8 @@ export function landscape(scene: T.Scene, mode: Terrain, sun: T.DirectionalLight
   Object.assign(sun.shadow.camera, { left: -76, right: 76, top: 76, bottom: -76, near: 1, far: 220 })
   sun.shadow.normalBias = 0.025
   sun.shadow.bias = -0.00024
-  scene.add(sun, sun.target, new T.HemisphereLight(0xfffaff, 0xd8d9d6, 1.74))
+  const hemisphere = new T.HemisphereLight(0xfffaff, 0xd8d9d6, hemisphereDefault)
+  scene.add(sun, sun.target, hemisphere)
   for (let i = 0; i < 23; i++) {
     const x = next() * 1600 - 800,
       y = 80 + next() * 235,
@@ -302,13 +305,14 @@ export function landscape(scene: T.Scene, mode: Terrain, sun: T.DirectionalLight
   }
   pavement.finish(scene, false, colored, mode).renderOrder = 2
   backdrop.finish(scene, false, colored).renderOrder = 3
-  return (time: number, { x, z }: Point) => {
+  function animate(time: number, { x, z }: Point) {
     water.position.x = Math.sin(time * 0.63) * 0.48
     // 하늘과 그림자는 걷는 사람을 따라간다. 그림자는 10m씩 옮겨 가장자리 떨림을 줄인다.
     sky.position.set(x, 0, z)
     const sx = Math.round(x / 10) * 10,
       sz = Math.round(z / 10) * 10
     sun.target.position.set(sx, 0, sz)
-    sun.position.set(sx - 42, 76, sz - 36)
+    sun.position.copy(sun.target.position).add(sunOffset)
   }
+  return { animate, paths, pavingSource, hemisphere }
 }

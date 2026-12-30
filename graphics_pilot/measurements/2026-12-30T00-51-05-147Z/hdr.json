@@ -1,0 +1,1616 @@
+{
+  "samples": [
+    {
+      "name": "off",
+      "readyMs": 0,
+      "calls": 100,
+      "triangles": 954554,
+      "geometries": 82,
+      "textures": 11,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 8,
+        "effectiveFilter": 8
+      },
+      "lighting": {
+        "intensity": 0,
+        "hemisphere": 1.74,
+        "rotation": 0,
+        "asset": null,
+        "pending": false,
+        "failed": false,
+        "resident": false
+      },
+      "probe": true,
+      "view": {
+        "eye": [
+          -29,
+          0.9171913856419425,
+          -12.4444564876987
+        ],
+        "rotation": [
+          -0.13052619222005157,
+          0,
+          0,
+          0.9914448613738103
+        ],
+        "fov": 37
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "gray": 81.03,
+      "hash": "b6fbab6dd74b90555c0c0802345ed98fe527c46cfa0e837f7d28e75bf6a27c7a"
+    },
+    {
+      "name": "added",
+      "readyMs": 62.10000000009313,
+      "calls": 100,
+      "triangles": 954554,
+      "geometries": 82,
+      "textures": 12,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 8,
+        "effectiveFilter": 8
+      },
+      "lighting": {
+        "intensity": 0.7,
+        "hemisphere": 1.74,
+        "rotation": 0,
+        "asset": "lighting/pretoria_gardens_1k.hdr",
+        "pending": false,
+        "failed": false,
+        "resident": true
+      },
+      "probe": true,
+      "view": {
+        "eye": [
+          -29,
+          0.9171913856419425,
+          -12.4444564876987
+        ],
+        "rotation": [
+          -0.13052619222005157,
+          0,
+          0,
+          0.9914448613738103
+        ],
+        "fov": 37
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "gray": 93.94,
+      "hash": "5e6aa8588645c07213d461a05ea49045d5e57470008fe567eea4eff8ee018c9a"
+    },
+    {
+      "name": "balanced",
+      "readyMs": 0.10000000009313226,
+      "calls": 100,
+      "triangles": 954554,
+      "geometries": 82,
+      "textures": 12,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 8,
+        "effectiveFilter": 8
+      },
+      "lighting": {
+        "intensity": 0.7,
+        "hemisphere": 0.85,
+        "rotation": 0,
+        "asset": "lighting/pretoria_gardens_1k.hdr",
+        "pending": false,
+        "failed": false,
+        "resident": true
+      },
+      "probe": true,
+      "view": {
+        "eye": [
+          -29,
+          0.9171913856419425,
+          -12.4444564876987
+        ],
+        "rotation": [
+          -0.13052619222005157,
+          0,
+          0,
+          0.9914448613738103
+        ],
+        "fov": 37
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "gray": 74.64,
+      "hash": "967a99d8db36e4f5ece1a94412f7f7a6638be78ab11c83c91cd8c0aa9b4e6023"
+    },
+    {
+      "name": "dim",
+      "readyMs": 0.09999999962747097,
+      "calls": 100,
+      "triangles": 954554,
+      "geometries": 82,
+      "textures": 12,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 8,
+        "effectiveFilter": 8
+      },
+      "lighting": {
+        "intensity": 0.5,
+        "hemisphere": 0.85,
+        "rotation": 0,
+        "asset": "lighting/pretoria_gardens_1k.hdr",
+        "pending": false,
+        "failed": false,
+        "resident": true
+      },
+      "probe": true,
+      "view": {
+        "eye": [
+          -29,
+          0.9171913856419425,
+          -12.4444564876987
+        ],
+        "rotation": [
+          -0.13052619222005157,
+          0,
+          0,
+          0.9914448613738103
+        ],
+        "fov": 37
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "gray": 70.02,
+      "hash": "05474351fa7d2172c3813e25c5dfaa0e4c67134ecae73c80e036e305dbe15686"
+    },
+    {
+      "name": "bright",
+      "readyMs": 0.10000000009313226,
+      "calls": 100,
+      "triangles": 954554,
+      "geometries": 82,
+      "textures": 12,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 8,
+        "effectiveFilter": 8
+      },
+      "lighting": {
+        "intensity": 1,
+        "hemisphere": 0.85,
+        "rotation": 0,
+        "asset": "lighting/pretoria_gardens_1k.hdr",
+        "pending": false,
+        "failed": false,
+        "resident": true
+      },
+      "probe": true,
+      "view": {
+        "eye": [
+          -29,
+          0.9171913856419425,
+          -12.4444564876987
+        ],
+        "rotation": [
+          -0.13052619222005157,
+          0,
+          0,
+          0.9914448613738103
+        ],
+        "fov": 37
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "gray": 81,
+      "hash": "20ad4d971082f7f31729502425ffac484271b55f69121e9f792a1c901ff9b8ea"
+    },
+    {
+      "name": "turned",
+      "readyMs": 0,
+      "calls": 100,
+      "triangles": 954554,
+      "geometries": 82,
+      "textures": 12,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 8,
+        "effectiveFilter": 8
+      },
+      "lighting": {
+        "intensity": 0.7,
+        "hemisphere": 0.85,
+        "rotation": 180,
+        "asset": "lighting/pretoria_gardens_1k.hdr",
+        "pending": false,
+        "failed": false,
+        "resident": true
+      },
+      "probe": true,
+      "view": {
+        "eye": [
+          -29,
+          0.9171913856419425,
+          -12.4444564876987
+        ],
+        "rotation": [
+          -0.13052619222005157,
+          0,
+          0,
+          0.9914448613738103
+        ],
+        "fov": 37
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "gray": 81.96,
+      "hash": "44cc21282eedd580f77e5616cdb9697ff942c1b4e7ffaa8d77cba19ae6127940"
+    },
+    {
+      "name": "realigned",
+      "readyMs": 0,
+      "calls": 100,
+      "triangles": 954554,
+      "geometries": 82,
+      "textures": 12,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 8,
+        "effectiveFilter": 8
+      },
+      "lighting": {
+        "intensity": 0.7,
+        "hemisphere": 0.85,
+        "rotation": 0,
+        "asset": "lighting/pretoria_gardens_1k.hdr",
+        "pending": false,
+        "failed": false,
+        "resident": true
+      },
+      "probe": true,
+      "view": {
+        "eye": [
+          -29,
+          0.9171913856419425,
+          -12.4444564876987
+        ],
+        "rotation": [
+          -0.13052619222005157,
+          0,
+          0,
+          0.9914448613738103
+        ],
+        "fov": 37
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "gray": 74.64,
+      "hash": "967a99d8db36e4f5ece1a94412f7f7a6638be78ab11c83c91cd8c0aa9b4e6023"
+    }
+  ],
+  "back": {
+    "calls": 100,
+    "triangles": 954554,
+    "geometries": 82,
+    "textures": 12,
+    "near": 9,
+    "far": 11,
+    "requests": 40,
+    "loaded": 40,
+    "stale": 0,
+    "released": 20,
+    "failed": 0,
+    "revived": 0,
+    "managed": {
+      "materials": 6,
+      "materialRefs": 14,
+      "textures": 6,
+      "textureRefs": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "benches": "original",
+    "paving": {
+      "model": "Lambert",
+      "color": "original",
+      "normal": 0,
+      "roughness": 0.8,
+      "ao": false,
+      "filter": 4,
+      "effectiveFilter": 4
+    },
+    "lighting": {
+      "intensity": 0,
+      "hemisphere": 1.74,
+      "rotation": 0,
+      "asset": null,
+      "pending": false,
+      "failed": false,
+      "resident": true
+    },
+    "probe": true,
+    "view": {
+      "eye": [
+        -29,
+        0.9171913856419425,
+        -12.4444564876987
+      ],
+      "rotation": [
+        -0.13052619222005157,
+        0,
+        0,
+        0.9914448613738103
+      ],
+      "fov": 37
+    },
+    "quality": {
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "gray": 81.03,
+    "hash": "8eab81c747468e1deb5be210a596643e8ce921f63239e0b117eb0430502dbe27"
+  },
+  "again": {
+    "calls": 100,
+    "triangles": 954554,
+    "geometries": 82,
+    "textures": 12,
+    "near": 9,
+    "far": 11,
+    "requests": 40,
+    "loaded": 40,
+    "stale": 0,
+    "released": 20,
+    "failed": 0,
+    "revived": 0,
+    "managed": {
+      "materials": 6,
+      "materialRefs": 14,
+      "textures": 6,
+      "textureRefs": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "benches": "original",
+    "paving": {
+      "model": "Standard",
+      "color": "stone",
+      "normal": 0.7,
+      "roughness": "map",
+      "ao": true,
+      "filter": 8,
+      "effectiveFilter": 8
+    },
+    "lighting": {
+      "intensity": 0.7,
+      "hemisphere": 0.85,
+      "rotation": 0,
+      "asset": "lighting/pretoria_gardens_1k.hdr",
+      "pending": false,
+      "failed": false,
+      "resident": true
+    },
+    "probe": true,
+    "view": {
+      "eye": [
+        -29,
+        0.9171913856419425,
+        -12.4444564876987
+      ],
+      "rotation": [
+        -0.13052619222005157,
+        0,
+        0,
+        0.9914448613738103
+      ],
+      "fov": 37
+    },
+    "quality": {
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "gray": 74.64,
+    "hash": "967a99d8db36e4f5ece1a94412f7f7a6638be78ab11c83c91cd8c0aa9b4e6023"
+  },
+  "reset": {
+    "calls": 100,
+    "triangles": 954554,
+    "geometries": 82,
+    "textures": 11,
+    "near": 9,
+    "far": 11,
+    "requests": 40,
+    "loaded": 40,
+    "stale": 0,
+    "released": 20,
+    "failed": 0,
+    "revived": 0,
+    "managed": {
+      "materials": 6,
+      "materialRefs": 14,
+      "textures": 6,
+      "textureRefs": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "benches": "original",
+    "paving": {
+      "model": "Standard",
+      "color": "stone",
+      "normal": 0.7,
+      "roughness": "map",
+      "ao": true,
+      "filter": 8,
+      "effectiveFilter": 8
+    },
+    "lighting": {
+      "intensity": 0,
+      "hemisphere": 1.74,
+      "rotation": 0,
+      "asset": null,
+      "pending": false,
+      "failed": false,
+      "resident": false
+    },
+    "probe": true,
+    "view": {
+      "eye": [
+        -29,
+        0.9171913856419425,
+        -12.4444564876987
+      ],
+      "rotation": [
+        -0.13052619222005157,
+        0,
+        0,
+        0.9914448613738103
+      ],
+      "fov": 37
+    },
+    "quality": {
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "gray": 81.03,
+    "hash": "b6fbab6dd74b90555c0c0802345ed98fe527c46cfa0e837f7d28e75bf6a27c7a"
+  },
+  "reloaded": {
+    "calls": 100,
+    "triangles": 954554,
+    "geometries": 82,
+    "textures": 12,
+    "near": 9,
+    "far": 11,
+    "requests": 40,
+    "loaded": 40,
+    "stale": 0,
+    "released": 20,
+    "failed": 0,
+    "revived": 0,
+    "managed": {
+      "materials": 6,
+      "materialRefs": 14,
+      "textures": 6,
+      "textureRefs": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "benches": "original",
+    "paving": {
+      "model": "Standard",
+      "color": "stone",
+      "normal": 0.7,
+      "roughness": "map",
+      "ao": true,
+      "filter": 8,
+      "effectiveFilter": 8
+    },
+    "lighting": {
+      "intensity": 0.7,
+      "hemisphere": 0.85,
+      "rotation": 0,
+      "asset": "lighting/pretoria_gardens_1k.hdr",
+      "pending": false,
+      "failed": false,
+      "resident": true
+    },
+    "probe": true,
+    "view": {
+      "eye": [
+        -29,
+        0.9171913856419425,
+        -12.4444564876987
+      ],
+      "rotation": [
+        -0.13052619222005157,
+        0,
+        0,
+        0.9914448613738103
+      ],
+      "fov": 37
+    },
+    "quality": {
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "gray": 74.64,
+    "hash": "967a99d8db36e4f5ece1a94412f7f7a6638be78ab11c83c91cd8c0aa9b4e6023"
+  },
+  "comparisons": [
+    {
+      "id": "start",
+      "a": {
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 83,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Lambert",
+          "color": "original",
+          "normal": 0,
+          "roughness": 0.8,
+          "ao": false,
+          "filter": 4,
+          "effectiveFilter": 4
+        },
+        "lighting": {
+          "intensity": 0,
+          "hemisphere": 1.74,
+          "rotation": 0,
+          "asset": null,
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "6915f57f0e0e16d7bc1fc3f16768c3a3129e122a009bb36ad09d366aef377d6a"
+      },
+      "before": {
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 83,
+        "textures": 11,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0,
+          "hemisphere": 1.74,
+          "rotation": 0,
+          "asset": null,
+          "pending": false,
+          "failed": false,
+          "resident": false
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "91a671365bbc62ddebae29f2fa91b0385ef35681057e19d18f458b4b595f7c3c"
+      },
+      "b": {
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 83,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0.7,
+          "hemisphere": 0.85,
+          "rotation": 0,
+          "asset": "lighting/pretoria_gardens_1k.hdr",
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "0ee8832b8ada4f2f25f51d580f1420968414fd62edd37f36d09bb9c54bbdf9a2"
+      },
+      "medium": {
+        "calls": 70,
+        "triangles": 616161,
+        "geometries": 83,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0.7,
+          "hemisphere": 0.85,
+          "rotation": 0,
+          "asset": "lighting/pretoria_gardens_1k.hdr",
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "quality": {
+          "preset": "Medium",
+          "scale": 1.5,
+          "shadow": 2048,
+          "density": 70,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "2483d54b3080f91cb90b3899bdd6b6c6661a166db6311c44fcbd24a363871cd0"
+      }
+    },
+    {
+      "id": "lake",
+      "a": {
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 83,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Lambert",
+          "color": "original",
+          "normal": 0,
+          "roughness": 0.8,
+          "ao": false,
+          "filter": 4,
+          "effectiveFilter": 4
+        },
+        "lighting": {
+          "intensity": 0,
+          "hemisphere": 1.74,
+          "rotation": 0,
+          "asset": null,
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1"
+      },
+      "before": {
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 83,
+        "textures": 11,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0,
+          "hemisphere": 1.74,
+          "rotation": 0,
+          "asset": null,
+          "pending": false,
+          "failed": false,
+          "resident": false
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "e519f386d81014e0edc2685a682884632397bca3283d5570c60f6294c93e02ea"
+      },
+      "b": {
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 83,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0.7,
+          "hemisphere": 0.85,
+          "rotation": 0,
+          "asset": "lighting/pretoria_gardens_1k.hdr",
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "598544b32d9b73004b2c353bc09e07052fd642c3f6406c6ab2ffdb2667cbaedb"
+      },
+      "medium": {
+        "calls": 56,
+        "triangles": 496653,
+        "geometries": 83,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0.7,
+          "hemisphere": 0.85,
+          "rotation": 0,
+          "asset": "lighting/pretoria_gardens_1k.hdr",
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "quality": {
+          "preset": "Medium",
+          "scale": 1.5,
+          "shadow": 2048,
+          "density": 70,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "9a3907cb93369f94940dab83092ac9fe9d4380712c1c3401fd1963118fd703c5"
+      }
+    },
+    {
+      "id": "finish",
+      "a": {
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 81,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 13,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Lambert",
+          "color": "original",
+          "normal": 0,
+          "roughness": 0.8,
+          "ao": false,
+          "filter": 4,
+          "effectiveFilter": 4
+        },
+        "lighting": {
+          "intensity": 0,
+          "hemisphere": 1.74,
+          "rotation": 0,
+          "asset": null,
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "e1436ed40ef65089748e72d316c8170c64b5a095fc285b97364e2aa2a0facc2c"
+      },
+      "before": {
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 81,
+        "textures": 11,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 13,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0,
+          "hemisphere": 1.74,
+          "rotation": 0,
+          "asset": null,
+          "pending": false,
+          "failed": false,
+          "resident": false
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "0d68bf05870c8d548bc207f54397eab43c7ace959e6e2edd470b8d700f65489a"
+      },
+      "b": {
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 81,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 13,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0.7,
+          "hemisphere": 0.85,
+          "rotation": 0,
+          "asset": "lighting/pretoria_gardens_1k.hdr",
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "quality": {
+          "preset": "원본과 동일",
+          "scale": 1,
+          "shadow": 2048,
+          "density": 100,
+          "buffer": [
+            1280,
+            720
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "45376345619ebeafee3b0bf436a950c84bb8228d30f504d73cfb96ff3d103399"
+      },
+      "medium": {
+        "calls": 48,
+        "triangles": 556515,
+        "geometries": 81,
+        "textures": 12,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 13,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        },
+        "lighting": {
+          "intensity": 0.7,
+          "hemisphere": 0.85,
+          "rotation": 0,
+          "asset": "lighting/pretoria_gardens_1k.hdr",
+          "pending": false,
+          "failed": false,
+          "resident": true
+        },
+        "probe": false,
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "quality": {
+          "preset": "Medium",
+          "scale": 1.5,
+          "shadow": 2048,
+          "density": 70,
+          "buffer": [
+            1920,
+            1080
+          ],
+          "shadowBuffer": 2048
+        },
+        "gray": null,
+        "hash": "53e5b5f0d09b03403aa2eae4ed30b1c75204d28e221869ba891778bc651c9549"
+      }
+    }
+  ]
+}

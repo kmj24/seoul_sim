@@ -48,6 +48,7 @@
         <div class="viewer">
           <section class="screen">
             <canvas aria-label="석촌호수 남측 비교 장면" width="1280" height="720"></canvas>
+            <span id="samplePoint" hidden></span>
             <div class="readout"><b id="mode">A</b><span id="label">G01 기준</span></div>
             <button id="reset" title="시점 초기화 (R)" aria-label="시점 초기화">
               <svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" /></svg>
@@ -59,7 +60,7 @@
           </section>
           <section class="panel">
             <div class="heading">
-              <span class="tag">G03</span>
+              <span class="tag">G07</span>
               <h1>석촌호수 동호</h1>
               <span class="detail">남측 산책로</span>
               <div class="switch" role="group" aria-label="장면 비교">
@@ -83,6 +84,119 @@
               <span id="note">드래그로 시선 회전 · 휠로 거리 조절 · R 초기화</span
               ><span id="info">1280 × 720</span>
             </footer>
+          </section>
+          <section class="paving colorPanel" aria-label="색 관리">
+            <div class="pavingHeader">
+              <h2>B 색 관리</h2>
+              <div class="models" role="group" aria-label="톤 매핑">
+                <button id="originalTone">기존 출력</button>
+                <button id="aces">ACES</button>
+              </div>
+              <label>노출<select id="exposure"></select></label>
+            </div>
+            <div class="colorRead">
+              <button id="prepareColor" title="B에 보도블록 2K와 HDR 균형 적용">PBR + HDR 적용</button>
+              <span id="colorTip">장면을 클릭해 sRGB 색상 확인</span>
+              <button id="sample" title="색상 선택 해제" hidden></button>
+            </div>
+          </section>
+          <section class="paving daylight" aria-label="환경광 실험">
+            <div class="pavingHeader">
+              <h2>B 환경광</h2>
+              <div class="models" role="group" aria-label="환경광 프리셋">
+                <button data-light="off">기존 조명</button>
+                <button data-light="added">HDR 추가</button>
+                <button data-light="balanced">HDR 균형</button>
+              </div>
+              <button id="probe" aria-pressed="false">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="7" cy="12" r="5" />
+                  <circle cx="17" cy="12" r="5" />
+                  <path d="M4 12a3 3 0 0 1 3-3m7 3a3 3 0 0 1 3-3" />
+                </svg>
+                회색 구 · 유리 구
+              </button>
+            </div>
+            <div class="maps">
+              <label
+                >HDR 강도<select id="hdrIntensity">
+                  <option value="0">끄기</option>
+                  <option>0.5</option>
+                  <option>0.7</option>
+                  <option>1.0</option>
+                </select></label
+              >
+              <label
+                >반구광<select id="hdrHemi">
+                  <option value="0">끄기</option>
+                  <option>0.85</option>
+                  <option>1.74</option>
+                </select></label
+              >
+              <label
+                >환경 방향<select id="hdrAngle">
+                  <option value="0">태양 정렬</option>
+                  <option value="90">+90°</option>
+                  <option value="180">+180°</option>
+                  <option value="-90">−90°</option>
+                </select></label
+              >
+            </div>
+            <label id="tintRow" hidden><input type="checkbox" id="tint" /> 짙은 유리로 반사 확인</label>
+            <p id="hdrHint" role="status">HDR 추가와 HDR 균형을 번갈아 눌러 그늘의 밝기를 비교해 보세요.</p>
+          </section>
+          <section class="paving" aria-label="산책로 포장 실험">
+            <div class="pavingHeader">
+              <h2>B 산책로 포장</h2>
+              <div class="models" role="group" aria-label="포장 프리셋">
+                <button data-paving="original">Lambert</button>
+                <button data-paving="standard">Standard</button>
+                <button data-paving="full">PBR 적용</button>
+              </div>
+              <button id="low" aria-pressed="false">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m15 15 6 6M7 10h6M10 7v6" /></svg
+                >포장 근접
+              </button>
+            </div>
+            <div class="maps">
+              <label
+                >색상<select id="pColor">
+                  <option value="original">기존 포장</option>
+                  <option value="grid">UV 번호표</option>
+                  <option value="stone">보도블록 2K</option>
+                </select></label
+              >
+              <label
+                >노멀 강도<select id="pNormal">
+                  <option value="0">끄기</option>
+                  <option>0.4</option>
+                  <option>0.7</option>
+                </select></label
+              >
+              <label
+                >거칠기<select id="pRough">
+                  <option>0.3</option>
+                  <option>0.8</option>
+                  <option value="map">맵 사용</option>
+                </select></label
+              >
+              <label
+                >틈새 음영<select id="pAO">
+                  <option value="off">끄기</option>
+                  <option value="on">켜기</option>
+                </select></label
+              >
+              <label
+                >이방성 필터<select id="pFilter">
+                  <option value="1">1×</option>
+                  <option value="4">4×</option>
+                  <option value="8">8×</option>
+                </select></label
+              >
+            </div>
+            <p id="pHint" role="status"></p>
           </section>
         </div>
         <aside aria-label="그래픽 품질 설정">
@@ -110,6 +224,21 @@
             <div><strong id="currentB">B · 원본과 동일</strong><span id="pixels"></span></div>
             <p id="tip">값을 바꾸면 B로 전환됩니다. A로 돌아가도 B 설정은 유지됩니다.</p>
           </div>
+          <section class="uvPanel" aria-label="UV 검사">
+            <label for="benchMode">B 벤치 재질</label>
+            <select id="benchMode">
+              <option value="original">기본</option>
+              <option value="split">목재·철재 분리</option>
+              <option value="checker">체크무늬</option>
+            </select>
+            <button id="openUV" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M2 2h10v10H2zm10 10h10v10H12z" />
+                <path d="M2 2h20v20H2z" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+              벤치 확대 · 경사 확인
+            </button>
+          </section>
           <details class="resources">
             <summary>공유 자원 <span id="managedCount"></span></summary>
             <dl>
@@ -127,8 +256,8 @@
               </div>
             </dl>
             <p>
-              구역 소품은 한 재질을, 산책로와 광장은 한 장의 포장 이미지를 공유합니다. 캐릭터와 그림자 버퍼는
-              제외합니다.
+              벤치 재질을 분리하면 구역마다 철재와 목재를 모아서 그립니다. 산책로와 광장은 포장 이미지를
+              공유합니다. 캐릭터와 그림자 버퍼는 제외합니다.
             </p>
           </details>
         </aside>
@@ -137,6 +266,25 @@
         <h2>성능 측정 결과</h2>
         <div id="result"></div>
         <div class="tools"><button id="json">JSON 저장</button><button id="close">닫기</button></div>
+      </dialog>
+      <dialog id="uvDialog" aria-labelledby="uvHeading">
+        <div class="uvTitle">
+          <h2 id="uvHeading">벤치 UV 검사</h2>
+          <button id="closeUV">닫기</button>
+        </div>
+        <div class="uvTabs" role="group" aria-label="지면 모양">
+          <button data-ground="flat">평지</button><button data-ground="start">6% 경사 시작</button
+          ><button data-ground="end">6% 경사 끝</button>
+        </div>
+        <canvas id="uvCanvas" aria-label="체크무늬 벤치와 경사 경계" width="1280" height="720"></canvas>
+        <div class="uvLegend"><span>목재</span><span>철재</span><span>바닥</span><span id="uvStats"></span></div>
+        <p>
+          벤치 한 칸은 10cm, 바닥은 25cm입니다. 화살표는 U 방향입니다. 양쪽 노란 선 사이에서 무늬가 이어지는지
+          확인하세요.
+        </p>
+        <div class="uvTitle">
+          <small>드래그로 회전 · 휠로 확대</small><button id="uvReset">시점 초기화</button>
+        </div>
       </dialog>
     </main>
     <script type="module" src="/src/main.ts"></script>

@@ -1,0 +1,720 @@
+{
+  "previews": [
+    {
+      "view": "flat",
+      "calls": 6,
+      "triangles": 300,
+      "groundVertices": 36,
+      "hash": "686300baa32bd1b0244f8f4a2b665854d38332389e01b9d2afdff1c63b6c649f"
+    },
+    {
+      "view": "start",
+      "calls": 6,
+      "triangles": 316,
+      "groundVertices": 84,
+      "hash": "60bda13bf44255edd196961184391b9e58eaa0b7d0c8ef8715b9f8370b18dd86"
+    },
+    {
+      "view": "end",
+      "calls": 6,
+      "triangles": 316,
+      "groundVertices": 84,
+      "hash": "bf7e2ed54474a6a43a49b5ee854f81c651c4f28e3bba50e9851151577b771e22"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "start",
+      "a": {
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 81,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 5,
+          "materialRefs": 13,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "hash": "6915f57f0e0e16d7bc1fc3f16768c3a3129e122a009bb36ad09d366aef377d6a"
+      },
+      "split": {
+        "calls": 82,
+        "triangles": 684093,
+        "geometries": 81,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 19,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "split",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "hash": "6915f57f0e0e16d7bc1fc3f16768c3a3129e122a009bb36ad09d366aef377d6a"
+      },
+      "checker": {
+        "calls": 82,
+        "triangles": 684093,
+        "geometries": 81,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 19,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "hash": "d4f03447196f657fb69c87f4ce73d734a5ef6ea3b61d8bfe835b0f46c646ddbe"
+      },
+      "back": {
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 81,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 5,
+          "materialRefs": 13,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "hash": "6915f57f0e0e16d7bc1fc3f16768c3a3129e122a009bb36ad09d366aef377d6a"
+      },
+      "again": {
+        "calls": 82,
+        "triangles": 684093,
+        "geometries": 81,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 19,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "hash": "d4f03447196f657fb69c87f4ce73d734a5ef6ea3b61d8bfe835b0f46c646ddbe"
+      },
+      "medium": {
+        "calls": 82,
+        "triangles": 616161,
+        "geometries": 81,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 19,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "hash": "b40f1fb508d2d7b7377beeba943e88c0af6ad1d369002e02e88ee6423c500a60"
+      }
+    },
+    {
+      "id": "lake",
+      "a": {
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 81,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 5,
+          "materialRefs": 13,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1"
+      },
+      "split": {
+        "calls": 66,
+        "triangles": 552921,
+        "geometries": 81,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 19,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "split",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1"
+      },
+      "checker": {
+        "calls": 66,
+        "triangles": 552921,
+        "geometries": 81,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 19,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1"
+      },
+      "back": {
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 81,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 5,
+          "materialRefs": 13,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1"
+      },
+      "again": {
+        "calls": 66,
+        "triangles": 552921,
+        "geometries": 81,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 19,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1"
+      },
+      "medium": {
+        "calls": 66,
+        "triangles": 496653,
+        "geometries": 81,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 19,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "hash": "fc7e81729255048a9df4197c7c1ffbdd4a2edabe2ee1d120a89a7b9d8c197d1f"
+      }
+    },
+    {
+      "id": "finish",
+      "a": {
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 5,
+          "materialRefs": 12,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "hash": "e1436ed40ef65089748e72d316c8170c64b5a095fc285b97364e2aa2a0facc2c"
+      },
+      "split": {
+        "calls": 60,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 18,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "split",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "hash": "e1436ed40ef65089748e72d316c8170c64b5a095fc285b97364e2aa2a0facc2c"
+      },
+      "checker": {
+        "calls": 60,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 18,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "hash": "c88ac186cfdb3c4d764d785fa3983a15793c72b3ad75b8f661f990ef4d1c9554"
+      },
+      "back": {
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 7,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 5,
+          "materialRefs": 12,
+          "textures": 3,
+          "textureRefs": 4,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "hash": "e1436ed40ef65089748e72d316c8170c64b5a095fc285b97364e2aa2a0facc2c"
+      },
+      "again": {
+        "calls": 60,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 18,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "hash": "c88ac186cfdb3c4d764d785fa3983a15793c72b3ad75b8f661f990ef4d1c9554"
+      },
+      "medium": {
+        "calls": 60,
+        "triangles": 556515,
+        "geometries": 79,
+        "textures": 8,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 7,
+          "materialRefs": 18,
+          "textures": 4,
+          "textureRefs": 6,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "checker",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "hash": "dafc52b662e1bc0edbb84540cd86eeb226aa4994077ae2ebf0a7232d7a5d6bd5"
+      }
+    }
+  ]
+}

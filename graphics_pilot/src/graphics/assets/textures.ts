@@ -2,32 +2,32 @@ import { Texture } from 'three'
 
 // 같은 함수가 같은 텍스처다. 호출할 때마다 새 객체를 만들어 소유권을 넘긴다.
 export type TextureSource = () => Texture | Promise<Texture>
-type Surface = { map: Texture | null; needsUpdate: boolean }
+type Assign = (texture: Texture | null) => void
 type Entry = {
-  users: Set<Surface>
+  users: Set<Assign>
   texture?: Texture
   failed: boolean
   ready: Promise<void>
 }
 
-// 한 재질이 한 번 연결된다. 여러 구역이 같은 재질을 쓰면 여기서는 사용자 한 명이다.
+// 맵 슬롯마다 한 번 연결한다. ORM 한 장도 거칠기와 AO 두 슬롯에서 독립적으로 반납한다.
 export class TextureManager {
   private entries = new Map<TextureSource, Entry>()
 
-  bind(source: TextureSource, surface: Surface) {
+  bind(source: TextureSource, assign: Assign) {
     let entry = this.entries.get(source)
     if (!entry) {
       entry = { users: new Set(), failed: false, ready: Promise.resolve() }
       this.entries.set(source, entry)
       entry.ready = this.load(source, entry)
     }
-    entry.users.add(surface)
-    if (entry.texture) surface.map = entry.texture
+    entry.users.add(assign)
+    if (entry.texture) assign(entry.texture)
     return {
       ready: entry.ready,
       release: () => {
-        if (!entry.users.delete(surface)) return
-        surface.map = null
+        if (!entry.users.delete(assign)) return
+        assign(null)
         if (entry.users.size) return
         this.entries.delete(source)
         entry.texture?.dispose()
@@ -51,10 +51,7 @@ export class TextureManager {
       return
     }
     entry.texture = texture
-    for (const user of entry.users) {
-      user.map = texture
-      user.needsUpdate = true
-    }
+    for (const assign of entry.users) assign(texture)
   }
 
   snapshot() {

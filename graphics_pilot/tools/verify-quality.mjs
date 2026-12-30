@@ -10,6 +10,16 @@ const read = (file) => readFileSync(join(dir, file))
 const json = (name) => JSON.parse(read(name + '.json'))
 const checks = json('quality')
 const report = json('report')
+const experiment =
+  report.env.color?.mapping === 'ACES'
+    ? json('color')
+    : report.env.lighting?.asset
+      ? json('hdr')
+      : report.env.paving?.color === 'stone'
+        ? json('pbr')
+        : report.env.benches === 'checker'
+          ? json('uv')
+          : undefined
 const expected = {
   Low: [1, 1024, 40],
   Medium: [1.5, 2048, 70],
@@ -52,7 +62,10 @@ for (const { id, versions, equal, restored } of report.photos) {
     assert.deepEqual([buf.readUInt32BE(16), buf.readUInt32BE(20)], v.quality.buffer)
     const hash = createHash('sha256').update(buf).digest('hex')
     assert.equal(hash, v.hash)
-    assert.equal(hash, v.v === 'A' ? row.a.hash : row.checks.find((x) => x.name === 'Medium').b.hash)
+    const medium = experiment
+      ? experiment.comparisons.find((c) => c.id === id).medium
+      : row.checks.find((x) => x.name === 'Medium').b
+    assert.equal(hash, v.v === 'A' ? row.a.hash : medium.hash)
   }
 }
 assert.equal(report.rounds.length, 3)

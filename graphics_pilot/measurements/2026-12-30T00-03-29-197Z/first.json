@@ -1,0 +1,218 @@
+{
+  "benches": "original",
+  "when": "2026-12-30T00:10:17.132Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "viewport": [
+    1280,
+    720
+  ],
+  "devicePixelRatio": 2,
+  "buffer": [
+    1280,
+    720
+  ],
+  "ratio": 1,
+  "quality": {
+    "preset": "원본과 동일",
+    "scale": 1,
+    "shadow": 2048,
+    "density": 100,
+    "buffer": [
+      1280,
+      720
+    ],
+    "shadowBuffer": 2048
+  },
+  "readyMs": 456.89999999990687,
+  "inputMs": 548,
+  "firstMoveMs": 552.5,
+  "transferBytes": 1909746,
+  "files": [
+    [
+      "/",
+      3201,
+      2901
+    ],
+    [
+      "/assets/index-B6VcCHWk.js",
+      39411,
+      39111
+    ],
+    [
+      "/assets/index-D0M2ShzV.css",
+      17590,
+      17290
+    ],
+    [
+      "/assets/rapier-BJgAnjj7.js",
+      39222,
+      38922
+    ],
+    [
+      "/assets/three-CZH8zvBO.js",
+      168438,
+      168138
+    ],
+    [
+      "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+      38296,
+      37996
+    ],
+    [
+      "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+      21152,
+      20852
+    ],
+    [
+      "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+      22164,
+      21864
+    ],
+    [
+      "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+      25940,
+      25640
+    ],
+    [
+      "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+      26016,
+      25716
+    ],
+    [
+      "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+      24792,
+      24492
+    ],
+    [
+      "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+      24964,
+      24664
+    ],
+    [
+      "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+      26524,
+      26224
+    ],
+    [
+      "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+      26800,
+      26500
+    ],
+    [
+      "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+      25404,
+      25104
+    ],
+    [
+      "/assets/rapier_wasm3d_bg-C6GCbKVJ.wasm",
+      1177007,
+      1176707
+    ],
+    [
+      "/assets/tile-2-8-Be9iK66U.js",
+      423,
+      123
+    ],
+    [
+      "/assets/tile-1-7-WjtiNeeQ.js",
+      437,
+      137
+    ],
+    [
+      "/assets/tile-1-8-eWHSRwL8.js",
+      431,
+      131
+    ],
+    [
+      "/assets/tile-1-9-4QaUnw3N.js",
+      442,
+      142
+    ],
+    [
+      "/assets/tile-2-7-ajmuNb6Y.js",
+      399,
+      99
+    ],
+    [
+      "/assets/tile-2-9-kqQKw8d1.js",
+      612,
+      312
+    ],
+    [
+      "/assets/tile-0-7-F9J_tl6u.js",
+      404,
+      104
+    ],
+    [
+      "/assets/tile-3-7-Bge0mH2M.js",
+      397,
+      97
+    ],
+    [
+      "/assets/tile-3-8-CdrREC1G.js",
+      420,
+      120
+    ],
+    [
+      "/assets/tile-0-6-DpsZsaxD.js",
+      489,
+      189
+    ],
+    [
+      "/assets/tile-3-9-DU3x5uRy.js",
+      606,
+      306
+    ],
+    [
+      "/assets/tile-0-8-CGE-WzPb.js",
+      360,
+      60
+    ],
+    [
+      "/assets/tile-0-9-Dz1fqsjd.js",
+      360,
+      60
+    ],
+    [
+      "/assets/tile-1-6-CbtZF2pl.js",
+      407,
+      107
+    ],
+    [
+      "/assets/tile-4-7--IFQ1VTb.js",
+      422,
+      122
+    ],
+    [
+      "/assets/tile-4-6-Di5688BL.js",
+      403,
+      103
+    ],
+    [
+      "/assets/tile-3-6-CqQmoDVS.js",
+      399,
+      99
+    ],
+    [
+      "/assets/tile-2-6-famJKdMo.js",
+      401,
+      101
+    ],
+    [
+      "/assets/tile-4-8-Cb_d8QBB.js",
+      400,
+      100
+    ],
+    [
+      "/assets/tile-4-9-CNT7m5u5.js",
+      607,
+      307
+    ],
+    [
+      "/models/nuri-motion.glb.gz",
+      194006,
+      193706
+    ]
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "benches": "original",
+  "paving": {
+    "model": "Lambert",
+    "color": "original",
+    "normal": 0,
+    "roughness": 0.8,
+    "ao": false,
+    "filter": 4,
+    "effectiveFilter": 4
+  },
+  "lighting": {
+    "intensity": 0,
+    "hemisphere": 1.74,
+    "rotation": 0,
+    "asset": null,
+    "pending": false,
+    "failed": false,
+    "resident": false
+  },
+  "color": {
+    "mapping": "None",
+    "exposure": 1,
+    "output": "srgb"
+  },
+  "when": "2026-12-30T01:21:35.432Z",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "viewport": [
+    657,
+    775
+  ],
+  "devicePixelRatio": 2,
+  "buffer": [
+    1280,
+    720
+  ],
+  "ratio": 1,
+  "quality": {
+    "preset": "원본과 동일",
+    "scale": 1,
+    "shadow": 2048,
+    "density": 100,
+    "buffer": [
+      1280,
+      720
+    ],
+    "shadowBuffer": 2048
+  },
+  "readyMs": 323.40000000037253,
+  "inputMs": 391.90000000037253,
+  "firstMoveMs": 395.40000000037253,
+  "transferBytes": 11700,
+  "files": [
+    [
+      "/",
+      300,
+      3920
+    ],
+    [
+      "/assets/index-pJeFgUUu.js",
+      300,
+      46838
+    ],
+    [
+      "/assets/index-MjKlMZAR.css",
+      300,
+      18004
+    ],
+    [
+      "/assets/rapier-BJgAnjj7.js",
+      300,
+      38922
+    ],
+    [
+      "/assets/three-ki3IFGZ_.js",
+      300,
+      170402
+    ],
+    [
+      "/assets/rapier_wasm3d_bg-C6GCbKVJ.wasm",
+      300,
+      1176707
+    ],
+    [
+      "/assets/pretendard-91-wght-normal-Csm0YNoH.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-90-wght-normal-BF7RiZjm.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-89-wght-normal-DOzqWPpX.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-88-wght-normal-CqX6JSgh.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-86-wght-normal-XG7lTN_6.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-84-wght-normal-Brb8EsYQ.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-87-wght-normal-Lzui2vbK.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-79-wght-normal-XpoyPP38.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-82-wght-normal-BgAHe30u.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-83-wght-normal-DF-zBLLe.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-85-wght-normal-Byo_x2hf.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/pretendard-80-wght-normal-DsV9Qp_h.woff2",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-2-8-Be9iK66U.js",
+      300,
+      123
+    ],
+    [
+      "/assets/tile-1-7-WjtiNeeQ.js",
+      300,
+      137
+    ],
+    [
+      "/assets/tile-1-8-eWHSRwL8.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-1-9-4QaUnw3N.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-2-7-ajmuNb6Y.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-3-7-Bge0mH2M.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-3-8-CdrREC1G.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-3-9-DU3x5uRy.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-0-6-DpsZsaxD.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-2-9-kqQKw8d1.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-0-8-CGE-WzPb.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-0-9-Dz1fqsjd.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-1-6-CbtZF2pl.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-0-7-F9J_tl6u.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-2-6-famJKdMo.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-4-7--IFQ1VTb.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-4-8-Cb_d8QBB.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-4-9-CNT7m5u5.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-3-6-CqQmoDVS.js",
+      300,
+      0
+    ],
+    [
+      "/assets/tile-4-6-Di5688BL.js",
+      300,
+      0
+    ],
+    [
+      "/models/nuri-motion.glb.gz",
+      300,
+      193706
+    ]
+  ]
+}

@@ -2,7 +2,7 @@ import { BufferGeometry, Float32BufferAttribute } from 'three'
 import { gradeEnd, gradeStart, ground, type Terrain } from './terrain'
 
 // 정점만 올리면 긴 삼각형은 경사 시작·끝을 건너뛴다. 경계에서 삼각형을
-// 쪼개고 교차점의 위치와 UV 또는 정점 색상을 같은 비율로 보간한다.
+// 쪼개고 교차점의 위치, UV, 정점 색상을 같은 비율로 보간한다.
 type Vertex = number[]
 function split(face: Vertex[], z: number) {
   if (face.every((p) => p[2] >= z) || face.every((p) => p[2] <= z)) return [face]
@@ -28,31 +28,37 @@ function split(face: Vertex[], z: number) {
 export function drape(geo: BufferGeometry, mode: Terrain) {
   if (mode === 'flat') return geo
   const pos = geo.getAttribute('position')
-  const name = geo.hasAttribute('color') ? 'color' : 'uv'
-  const attr = geo.getAttribute(name)
-  const positions: number[] = [],
-    values: number[] = []
+  const channels = ['uv', 'color']
+    .filter((name) => geo.hasAttribute(name))
+    .map((name) => ({
+      name,
+      attr: geo.getAttribute(name),
+      values: [] as number[],
+    }))
+  const positions: number[] = []
   const vertex = (i: number) => {
     const j = geo.index?.getX(i) ?? i
     const p = [pos.getX(j), pos.getY(j), pos.getZ(j)]
-    for (let k = 0; k < attr.itemSize; k++) p.push(attr.getComponent(j, k))
+    for (const { attr } of channels) for (let k = 0; k < attr.itemSize; k++) p.push(attr.getComponent(j, k))
     return p
   }
   for (let i = 0; i < (geo.index?.count ?? pos.count); i += 3) {
-    const faces = split([vertex(i), vertex(i + 1), vertex(i + 2)], gradeStart).flatMap((f) =>
-      split(f, gradeEnd),
-    )
+    const faces = split([vertex(i), vertex(i + 1), vertex(i + 2)], gradeStart).flatMap((f) => split(f, gradeEnd))
     for (const face of faces)
       for (let j = 2; j < face.length; j++) {
         for (const [x, y, z, ...extra] of [face[0], face[j - 1], face[j]]) {
           positions.push(x, y + ground(mode, z), z)
-          values.push(...extra)
+          let offset = 0
+          for (const { attr, values } of channels) {
+            for (let k = 0; k < attr.itemSize; k++) values.push(extra[offset++])
+          }
         }
       }
   }
   const result = new BufferGeometry()
   result.setAttribute('position', new Float32BufferAttribute(positions, 3))
-  result.setAttribute(name, new Float32BufferAttribute(values, attr.itemSize))
+  for (const { name, attr, values } of channels)
+    result.setAttribute(name, new Float32BufferAttribute(values, attr.itemSize))
   result.computeVertexNormals()
   geo.dispose()
   return result

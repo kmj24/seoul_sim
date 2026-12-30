@@ -4,7 +4,7 @@
 
 ## 그래픽 파일럿 · 별도 실험
 
-2026-12-29 KST · [G03 재질과 자원 관리 완료](../graphics_pilot/currentDevLevel/G03.md) · 3/27 · [실행 안내](../graphics_pilot/README.md) · [다음 G04 UV와 배치](../graphics_pilot/currentDevLevel/STATUS.md). [G0~G5 작업](../graphics_pilot/currentDevLevel/ROADMAP.md)은 V2 진행률과 별도로 관리한다. 본편은 D15 배포 리허설을 이어 간다.
+2026-12-30 KST · [G1 G07 색 관리 완료](../graphics_pilot/currentDevLevel/G07.md) · 7/27 · [실행 안내](../graphics_pilot/README.md) · [다음 G1 G08 태양 그림자](../graphics_pilot/currentDevLevel/STATUS.md#g08). [G0~G5 작업](../graphics_pilot/currentDevLevel/ROADMAP.md)은 V2 진행률과 별도로 관리한다. 본편은 D15 배포 리허설을 이어 간다.
 
 ## V1 완료 기록
 

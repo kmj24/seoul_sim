@@ -159,7 +159,7 @@ export function buildTower(
   scene.add(plaza)
 
   // 로비는 유리 뒤에 불이 켜진 것처럼 따뜻한 색으로 칠하고 굵은 기둥을 세운다.
-  const glow = new Batch(mode)
+  const glow = new Batch(mode, 'none')
   const wall = (
     local: number,
     y: number,

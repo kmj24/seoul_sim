@@ -7,14 +7,14 @@ export function createLookout(scene: T.Scene, spot: Spot) {
   const base = new T.Group()
   base.position.set(spot.x, 0.12, spot.z)
   scene.add(base)
-  const gold = new T.MeshBasicMaterial({ color: 0xffbd42 })
-  const ivory = new T.MeshBasicMaterial({ color: 0xfff5cc })
+  const gold = new T.MeshBasicMaterial({ toneMapped: false, color: 0xffbd42 })
+  const ivory = new T.MeshBasicMaterial({ toneMapped: false, color: 0xfff5cc })
   const ring = new T.Mesh(new T.TorusGeometry(1.26, 0.042, 6, 48), gold)
   ring.rotation.x = Math.PI / 2
   base.add(ring)
   const badge = new T.Group()
   base.add(badge)
-  const disc = new T.Mesh(new T.CircleGeometry(0.38, 32), new T.MeshBasicMaterial({ color: 0x173d41 }))
+  const disc = new T.Mesh(new T.CircleGeometry(0.38, 32), new T.MeshBasicMaterial({ toneMapped: false, color: 0x173d41 }))
   badge.add(disc, new T.Mesh(new T.TorusGeometry(0.38, 0.04, 8, 32), gold))
   const star = new T.Shape()
   for (let i = 0; i < 8; i++) {

@@ -40,8 +40,16 @@ for (const { id, versions } of report.photos) {
     textures: 3,
     textureRefs: 4,
   }
-  for (const v of versions) assert.deepEqual(v.managed, expected, id + ' ' + v.v)
-  if (id === 'start') assert.deepEqual(start, expected)
+  // G05는 A로 전환해도 B 포장을 보관한다. 기준값 복원 시 반납은 verify-pbr에서 검사한다.
+  if (report.env.paving?.color === 'stone') {
+    Object.assign(expected, { materials: 6, materialRefs: expected.materialRefs + 1, textures: 6, textureRefs: 8 })
+  }
+  const candidate =
+    report.env.benches === 'checker'
+      ? { ...expected, materials: 7, materialRefs: expected.materialRefs + 6, textures: 4, textureRefs: 6 }
+      : expected
+  for (const v of versions) assert.deepEqual(v.managed, v.v === 'A' ? expected : candidate, id + ' ' + v.v)
+  if (id === 'start') assert.deepEqual(start, candidate)
 }
 for (const { a, checks } of read('quality.json')) {
   for (const { b } of checks) assert.deepEqual(a.managed, b.managed)

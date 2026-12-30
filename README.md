@@ -12,9 +12,9 @@
 
 ## 그래픽 파일럿 · 석촌호수 남측 100m × 100m
 
-[실험 목표와 구역](graphics_pilot/README.md) · [그래픽 파일럿 실행](http://127.0.0.1:5180/) · [G01 기준 사진과 성능](graphics_pilot/currentDevLevel/G01.md) · [G02 품질 설정](graphics_pilot/currentDevLevel/G02.md) · [G03 재질과 자원 관리](graphics_pilot/currentDevLevel/G03.md) · [다음 G04](graphics_pilot/currentDevLevel/STATUS.md) · [G0~G5 개발 계획](graphics_pilot/currentDevLevel/ROADMAP.md) · [재질과 조명 설정표](graphics_pilot/SETTINGS.md)
+[실험 목표와 구역](graphics_pilot/README.md) · [그래픽 파일럿 실행](http://127.0.0.1:5180/) · [G01 기준 사진과 성능](graphics_pilot/currentDevLevel/G01.md) · [G02 품질 설정](graphics_pilot/currentDevLevel/G02.md) · [G03 재질과 자원 관리](graphics_pilot/currentDevLevel/G03.md) · [G04 UV와 배치](graphics_pilot/currentDevLevel/G04.md) · [G05 포장 PBR](graphics_pilot/currentDevLevel/G05.md) · [G06 HDR 환경광](graphics_pilot/currentDevLevel/G06.md) · [G07 색 관리](graphics_pilot/currentDevLevel/G07.md) · [다음 G08](graphics_pilot/currentDevLevel/STATUS.md#g08) · [G0~G5 개발 계획](graphics_pilot/currentDevLevel/ROADMAP.md) · [재질과 조명 설정표](graphics_pilot/SETTINGS.md)
 
-동호 남측의 같은 구도에서 기존 V2와 개선 화면을 비교한다. 포장과 조명부터 수면 반사, 벚나무, 타워 유리까지 실험하고 성능과 사진을 근거로 V3에 가져갈 항목을 고른다. G02에서 B의 렌더링 배율, 태양 그림자와 장식용 식생을 조정하는 기능을 추가했다. G03부터 공유 자원 패널에서 구역 이동에 따른 재질과 텍스처의 참조 수를 확인할 수 있다. 저장소 루트에서 `cd graphics_pilot` 후 처음 한 번 `npm ci`를 실행하고 `npm run dev`로 시작한다. V2 배포 준비와 별도로 진행한다.
+동호 남측의 같은 구도에서 기존 V2와 개선 화면을 비교한다. 포장과 조명부터 수면 반사, 벚나무, 타워 유리까지 실험하고 성능과 사진을 근거로 V3에 가져갈 항목을 고른다. G02에서 B의 렌더링 배율, 태양 그림자와 장식용 식생을 조정하는 기능을 추가했다. G03부터 공유 자원 패널에서 구역 이동에 따른 재질과 텍스처의 참조 수를 확인할 수 있다. G04에서는 벤치 목재와 철재의 체크무늬, 평지와 6% 경사면의 이음새를 확대해 볼 수 있다. G05의 **포장 근접**에서 기존 포장과 2K 보도블록을 비교하고 노멀, 거칠기, 틈새 음영을 조절할 수 있다. G06의 **회색 구 · 유리 구**로 그늘과 반사 방향을 비교한다. G07에서는 같은 장면에서 기존 출력과 ACES 노출을 비교하고 클릭한 위치의 색을 읽는다. 저장소 루트에서 `cd graphics_pilot` 후 처음 한 번 `npm ci`를 실행하고 `npm run dev`로 시작한다. V2 배포 준비와 별도로 진행한다.
 
 ## V1 · 석촌호수 산책
 

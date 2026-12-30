@@ -1,3 +1,4 @@
+import { addBenches, type BenchDisplay } from '../graphics/materials/benches'
 import { vertexColors, type MaterialLibrary } from '../graphics/materials/library'
 import * as T from 'three'
 import { Batch, leaf, pole, random } from './batch'
@@ -39,7 +40,7 @@ export function distantTrees(scene: T.Scene, mode: Terrain, materials: MaterialL
   const zones = new Map<ZoneId, Batch>()
   trees.forEach(([x, z], i) => {
     const zone = zoneOf([x, z])
-    if (!zones.has(zone)) zones.set(zone, new Batch(mode))
+    if (!zones.has(zone)) zones.set(zone, new Batch(mode, 'none'))
     const batch = zones.get(zone)!
     const height = tall(i)
     const colors = blossom(i) ? [0xf08ba7, 0xffc0cb, 0xff9fb2] : [0x61a744, 0x33875a, 0x7bbb4d]
@@ -60,35 +61,17 @@ export function dress(
   mode: Terrain,
   materials: MaterialLibrary,
   onDensity: (change: (density: number) => void) => () => void,
+  display?: BenchDisplay,
 ) {
   const ends: number[] = []
   const here = (p: Pair) => zoneOf(p) === zone
   const { column, row } = coords(zone)
   const { next, pick } = random(20261221 + column * 97 + row * 7919)
-  const park = new Batch(mode),
-    details = new Batch(mode)
+  const local = benches.filter(({ x, z }) => here([x, z]))
+  const park = new Batch(mode, local.length ? 'meters' : 'none'),
+    details = new Batch(mode, 'none')
   const iron = 0x243f4b
-  for (const { x, z, yaw } of benches) {
-    if (!here([x, z])) continue
-    // 벤치 기준의 위치를 바라보는 방향으로 돌린다.
-    const part = (c: number, u: number, y: number, v: number, w: number, h: number, d: number) =>
-      park.box(
-        c,
-        x + u * Math.cos(yaw) + v * Math.sin(yaw),
-        y,
-        z - u * Math.sin(yaw) + v * Math.cos(yaw),
-        w,
-        h,
-        d,
-        yaw,
-      )
-    for (const side of [-1, 1]) {
-      part(iron, side, 0.32, 0, 0.085, 0.62, 0.52)
-      part(iron, side, 0.63, 0.25, 0.07, 0.84, 0.07)
-    }
-    for (let k = 0; k < 4; k++) part(0xad6544, 0, 0.54, -0.26 + k * 0.15, 2.6, 0.09, 0.13)
-    for (let k = 0; k < 3; k++) part(0xbe744d, 0, 0.74 + k * 0.15, 0.25, 2.6, 0.12, 0.08)
-  }
+  const ranges = addBenches(park, local)
   for (const [x, z] of lamps.filter(here)) {
     park.add(pole, iron, x, 1.75, z, 0.13, 3.5, 0.13)
     park.add(pole, iron, x, 0.24, z, 0.33, 0.48, 0.33)
@@ -162,11 +145,13 @@ export function dress(
   const lease = materials.acquire(vertexColors)
   const meshes: T.Mesh[] = []
   let unsubscribe: (() => void) | undefined
+  let detach: (() => void) | undefined
   let removed = false
   function remove() {
     if (removed) return
     removed = true
     unsubscribe?.()
+    detach?.()
     for (const mesh of meshes) {
       scene.remove(mesh)
       mesh.geometry.dispose()
@@ -174,7 +159,11 @@ export function dress(
     lease.release()
   }
   try {
-    if (park.positions.length) meshes.push(park.finish(scene, true, lease.material))
+    if (park.positions.length) {
+      const mesh = park.finish(scene, true, lease.material)
+      meshes.push(mesh)
+      if (local.length) detach = display?.attach(mesh, ranges)
+    }
     if (details.positions.length) {
       const detailMesh = details.finish(scene, false, lease.material)
       meshes.push(detailMesh)

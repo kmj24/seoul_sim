@@ -8,7 +8,8 @@ const port = Number(process.env.G01_PORT ?? 4181)
 const origin = 'http://127.0.0.1:' + port
 const dir = join('measurements', new Date().toISOString().replace(/[:.]/g, '-'))
 await mkdir(dir, { recursive: true })
-const files = /^(?:(?:start|lake|finish)-[AB]\.png|(?:first|return|quality|sharing|report|shots|round[123]|error)\.json)$/
+const files =
+  /^(?:(?:(?:start|lake|finish)-[AB]|color-(?:start|lake|finish|probes)-(?:none|09|10|11|12)|hdr-(?:off|added|balanced|dim|bright|turned|(?:start|lake|finish)-(?:off|balanced))|pbr-(?:original|grid|standard|stone|mild|raised|gloss|rough|ao|single|full)|uv-(?:flat|start|end))\.png|(?:first|return|quality|uv|pbr|hdr|color|sharing|report|shots|round[123]|error)\.json)$/
 await preview({
   preview: { host: '127.0.0.1', port, strictPort: true },
   plugins: [
@@ -42,4 +43,19 @@ await preview({
     },
   ],
 })
-console.log(dir, origin + (process.argv.includes('--quality') ? '/#quality=' : '/#record=') + key)
+console.log(
+  dir,
+  origin +
+    (process.argv.includes('--color')
+      ? '/#color='
+      : process.argv.includes('--hdr')
+        ? '/#hdr='
+        : process.argv.includes('--pbr')
+          ? '/#pbr='
+          : process.argv.includes('--uv')
+            ? '/#uv='
+            : process.argv.includes('--quality')
+              ? '/#quality='
+              : '/#record=') +
+    key,
+)

@@ -195,7 +195,7 @@ export function createHost(scene: T.Scene, id: HostId) {
   head.position.y = 1.31
   const { eyes, arm } = build({ ...brush, root, body, head })
 
-  const label = new T.MeshBasicMaterial({ vertexColors: true })
+  const label = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false })
   oval(0x12494a, 0, 0, 0, 0.291, 0.217, 0.045)
   add(new T.ConeGeometry(0.094, 0.158, 4), 0x12494a, 0, -0.213, 0, Math.PI)
   for (const x of [-0.114, 0, 0.114]) oval(0xffe49c, x, 0, 0.05, 0.034, 0.034, 0.012)

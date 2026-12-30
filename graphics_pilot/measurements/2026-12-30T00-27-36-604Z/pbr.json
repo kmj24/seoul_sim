@@ -1,0 +1,1330 @@
+{
+  "a": {
+    "hash": "55b8fdc7231851bafef992162c2bece10e4fdf0e4ee0b0f42ca29c56866785f9",
+    "view": {
+      "eye": [
+        -28.348862223348867,
+        0.71325,
+        -13.753630531766442
+      ],
+      "rotation": [
+        -0.2649787526993962,
+        0.40415185365946193,
+        0.123561621632088,
+        0.8667064471094823
+      ],
+      "fov": 60
+    },
+    "quality": {
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "calls": 38,
+    "triangles": 499917,
+    "geometries": 81,
+    "textures": 7,
+    "near": 9,
+    "far": 11,
+    "requests": 40,
+    "loaded": 40,
+    "stale": 0,
+    "released": 20,
+    "failed": 0,
+    "revived": 0,
+    "managed": {
+      "materials": 5,
+      "materialRefs": 13,
+      "textures": 3,
+      "textureRefs": 4,
+      "pending": 0,
+      "failed": 0
+    },
+    "benches": "original",
+    "paving": {
+      "model": "Lambert",
+      "color": "original",
+      "normal": 0,
+      "roughness": 0.8,
+      "ao": false,
+      "filter": 4,
+      "effectiveFilter": 4
+    }
+  },
+  "samples": [
+    {
+      "name": "original",
+      "readyMs": 0.09999999962747097,
+      "hash": "55b8fdc7231851bafef992162c2bece10e4fdf0e4ee0b0f42ca29c56866785f9",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 7,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 5,
+        "materialRefs": 13,
+        "textures": 3,
+        "textureRefs": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Lambert",
+        "color": "original",
+        "normal": 0,
+        "roughness": 0.8,
+        "ao": false,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "grid",
+      "readyMs": 0.6000000000931323,
+      "hash": "443174073160ec76e67b2c97702fd87eace9b6c226a7a6cb0a8f264842a4ea7f",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 8,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 4,
+        "textureRefs": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Lambert",
+        "color": "grid",
+        "normal": 0,
+        "roughness": 0.8,
+        "ao": false,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "standard",
+      "readyMs": 0.10000000009313226,
+      "hash": "a3b277d8ca5eb115b841cd15758b6d439407af73a12ae0750311306a24396a9c",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 7,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 3,
+        "textureRefs": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "original",
+        "normal": 0,
+        "roughness": 0.8,
+        "ao": false,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "stone",
+      "readyMs": 224.29999999981374,
+      "hash": "b2c76d58abaaf03e204e94db069bf093b5167e2797238064893798a6e69b2ee9",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 8,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 4,
+        "textureRefs": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0,
+        "roughness": 0.8,
+        "ao": false,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "mild",
+      "readyMs": 0.19999999972060323,
+      "hash": "850ad6183e85baa2f83c9a94a2d74278970c924bf8cb59f41dbde3ee7bf85f83",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 9,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 5,
+        "textureRefs": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.4,
+        "roughness": 0.8,
+        "ao": false,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "raised",
+      "readyMs": 0.10000000009313226,
+      "hash": "7d832735039b228176cd9dead8f1830729163026916c12f3074e29dbedd320d4",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 9,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 5,
+        "textureRefs": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": 0.8,
+        "ao": false,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "gloss",
+      "readyMs": 0.10000000009313226,
+      "hash": "d78f376ec4a629ba19e37342072ba7baa69e9e11d8803d31602abf0a2535fff3",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 9,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 5,
+        "textureRefs": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": 0.3,
+        "ao": false,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "rough",
+      "readyMs": 0.20000000018626451,
+      "hash": "ac659d85ead6fb8ec7ca5fd41d6d80cdeda4844523d60ed8afb576a357478ac4",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 10,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 7,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": false,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "ao",
+      "readyMs": 0.10000000009313226,
+      "hash": "5b08365f4f032cb68b8d0e67658fdc572d1f0c8f17858ec7d015444a09eaed7a",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 10,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 4,
+        "effectiveFilter": 4
+      }
+    },
+    {
+      "name": "single",
+      "readyMs": 0.09999999962747097,
+      "hash": "0fa43bf6740ad1154f2a92bf6c2ec66d90357f4489935d5ab2190017e47de6cb",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 10,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 1,
+        "effectiveFilter": 1
+      }
+    },
+    {
+      "name": "full",
+      "readyMs": 0,
+      "hash": "dc202f8598629dea36b3a0364cfb973819c31037bd369db562d6a002714dd722",
+      "view": {
+        "eye": [
+          -28.348862223348867,
+          0.71325,
+          -13.753630531766442
+        ],
+        "rotation": [
+          -0.2649787526993962,
+          0.40415185365946193,
+          0.123561621632088,
+          0.8667064471094823
+        ],
+        "fov": 60
+      },
+      "quality": {
+        "preset": "원본과 동일",
+        "scale": 1,
+        "shadow": 2048,
+        "density": 100,
+        "buffer": [
+          1280,
+          720
+        ],
+        "shadowBuffer": 2048
+      },
+      "calls": 38,
+      "triangles": 499917,
+      "geometries": 81,
+      "textures": 10,
+      "near": 9,
+      "far": 11,
+      "requests": 40,
+      "loaded": 40,
+      "stale": 0,
+      "released": 20,
+      "failed": 0,
+      "revived": 0,
+      "managed": {
+        "materials": 6,
+        "materialRefs": 14,
+        "textures": 6,
+        "textureRefs": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "benches": "original",
+      "paving": {
+        "model": "Standard",
+        "color": "stone",
+        "normal": 0.7,
+        "roughness": "map",
+        "ao": true,
+        "filter": 8,
+        "effectiveFilter": 8
+      }
+    }
+  ],
+  "back": {
+    "hash": "55b8fdc7231851bafef992162c2bece10e4fdf0e4ee0b0f42ca29c56866785f9",
+    "view": {
+      "eye": [
+        -28.348862223348867,
+        0.71325,
+        -13.753630531766442
+      ],
+      "rotation": [
+        -0.2649787526993962,
+        0.40415185365946193,
+        0.123561621632088,
+        0.8667064471094823
+      ],
+      "fov": 60
+    },
+    "quality": {
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "calls": 38,
+    "triangles": 499917,
+    "geometries": 81,
+    "textures": 10,
+    "near": 9,
+    "far": 11,
+    "requests": 40,
+    "loaded": 40,
+    "stale": 0,
+    "released": 20,
+    "failed": 0,
+    "revived": 0,
+    "managed": {
+      "materials": 6,
+      "materialRefs": 14,
+      "textures": 6,
+      "textureRefs": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "benches": "original",
+    "paving": {
+      "model": "Lambert",
+      "color": "original",
+      "normal": 0,
+      "roughness": 0.8,
+      "ao": false,
+      "filter": 4,
+      "effectiveFilter": 4
+    }
+  },
+  "again": {
+    "hash": "dc202f8598629dea36b3a0364cfb973819c31037bd369db562d6a002714dd722",
+    "view": {
+      "eye": [
+        -28.348862223348867,
+        0.71325,
+        -13.753630531766442
+      ],
+      "rotation": [
+        -0.2649787526993962,
+        0.40415185365946193,
+        0.123561621632088,
+        0.8667064471094823
+      ],
+      "fov": 60
+    },
+    "quality": {
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "calls": 38,
+    "triangles": 499917,
+    "geometries": 81,
+    "textures": 10,
+    "near": 9,
+    "far": 11,
+    "requests": 40,
+    "loaded": 40,
+    "stale": 0,
+    "released": 20,
+    "failed": 0,
+    "revived": 0,
+    "managed": {
+      "materials": 6,
+      "materialRefs": 14,
+      "textures": 6,
+      "textureRefs": 8,
+      "pending": 0,
+      "failed": 0
+    },
+    "benches": "original",
+    "paving": {
+      "model": "Standard",
+      "color": "stone",
+      "normal": 0.7,
+      "roughness": "map",
+      "ao": true,
+      "filter": 8,
+      "effectiveFilter": 8
+    }
+  },
+  "reset": {
+    "hash": "55b8fdc7231851bafef992162c2bece10e4fdf0e4ee0b0f42ca29c56866785f9",
+    "view": {
+      "eye": [
+        -28.348862223348867,
+        0.71325,
+        -13.753630531766442
+      ],
+      "rotation": [
+        -0.2649787526993962,
+        0.40415185365946193,
+        0.123561621632088,
+        0.8667064471094823
+      ],
+      "fov": 60
+    },
+    "quality": {
+      "preset": "원본과 동일",
+      "scale": 1,
+      "shadow": 2048,
+      "density": 100,
+      "buffer": [
+        1280,
+        720
+      ],
+      "shadowBuffer": 2048
+    },
+    "calls": 38,
+    "triangles": 499917,
+    "geometries": 81,
+    "textures": 7,
+    "near": 9,
+    "far": 11,
+    "requests": 60,
+    "loaded": 60,
+    "stale": 0,
+    "released": 40,
+    "failed": 0,
+    "revived": 0,
+    "managed": {
+      "materials": 5,
+      "materialRefs": 13,
+      "textures": 3,
+      "textureRefs": 4,
+      "pending": 0,
+      "failed": 0
+    },
+    "benches": "original",
+    "paving": {
+      "model": "Lambert",
+      "color": "original",
+      "normal": 0,
+      "roughness": 0.8,
+      "ao": false,
+      "filter": 4,
+      "effectiveFilter": 4
+    }
+  },
+  "comparisons": [
+    {
+      "id": "start",
+      "a": {
+        "hash": "6915f57f0e0e16d7bc1fc3f16768c3a3129e122a009bb36ad09d366aef377d6a",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 81,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Lambert",
+          "color": "original",
+          "normal": 0,
+          "roughness": 0.8,
+          "ao": false,
+          "filter": 4,
+          "effectiveFilter": 4
+        }
+      },
+      "b": {
+        "hash": "91a671365bbc62ddebae29f2fa91b0385ef35681057e19d18f458b4b595f7c3c",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "calls": 70,
+        "triangles": 684093,
+        "geometries": 81,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        }
+      },
+      "medium": {
+        "hash": "aa98c635df4d5971b9d463b7722763c35986aa0f41b98a647562788f35554a09",
+        "view": {
+          "eye": [
+            -30.170230960961273,
+            1.7444299465242687,
+            -8.794496186017689
+          ],
+          "rotation": [
+            -0.04338043579737686,
+            -0.10442897533223375,
+            -0.004559467529975071,
+            0.993575330891892
+          ],
+          "fov": 60
+        },
+        "calls": 70,
+        "triangles": 616161,
+        "geometries": 81,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        }
+      }
+    },
+    {
+      "id": "lake",
+      "a": {
+        "hash": "73f1071feb65d08582a8cb835220eaa3f22be27fbfe3626009c05497ed3336b1",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 81,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Lambert",
+          "color": "original",
+          "normal": 0,
+          "roughness": 0.8,
+          "ao": false,
+          "filter": 4,
+          "effectiveFilter": 4
+        }
+      },
+      "b": {
+        "hash": "e519f386d81014e0edc2685a682884632397bca3283d5570c60f6294c93e02ea",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "calls": 56,
+        "triangles": 552921,
+        "geometries": 81,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        }
+      },
+      "medium": {
+        "hash": "86601fb5c4e0ead7050c2d0bd39f37a19b59bb42ab00ebfe0e26003d88736db8",
+        "view": {
+          "eye": [
+            -5.83,
+            1.64,
+            -23.37
+          ],
+          "rotation": [
+            0.2249181961898681,
+            0.016653312618556758,
+            -0.0038447201604947137,
+            0.9742277404839241
+          ],
+          "fov": 70
+        },
+        "calls": 56,
+        "triangles": 496653,
+        "geometries": 81,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 40,
+        "loaded": 40,
+        "stale": 0,
+        "released": 20,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 14,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        }
+      }
+    },
+    {
+      "id": "finish",
+      "a": {
+        "hash": "e1436ed40ef65089748e72d316c8170c64b5a095fc285b97364e2aa2a0facc2c",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 13,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Lambert",
+          "color": "original",
+          "normal": 0,
+          "roughness": 0.8,
+          "ao": false,
+          "filter": 4,
+          "effectiveFilter": 4
+        }
+      },
+      "b": {
+        "hash": "0d68bf05870c8d548bc207f54397eab43c7ace959e6e2edd470b8d700f65489a",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "calls": 48,
+        "triangles": 615663,
+        "geometries": 79,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 13,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        }
+      },
+      "medium": {
+        "hash": "4fc5ba8662e8f9bf1f0e5ff271cbd4c6de8f25786d76678b05b8e26d3f5c2048",
+        "view": {
+          "eye": [
+            45.44257347548012,
+            2.4267010531203406,
+            -28.92256171384428
+          ],
+          "rotation": [
+            -0.06718960104802223,
+            0.7618479715070196,
+            0.0800734484339522,
+            0.6392663519046989
+          ],
+          "fov": 60
+        },
+        "calls": 48,
+        "triangles": 556515,
+        "geometries": 79,
+        "textures": 10,
+        "near": 9,
+        "far": 11,
+        "requests": 50,
+        "loaded": 50,
+        "stale": 0,
+        "released": 30,
+        "failed": 0,
+        "revived": 0,
+        "managed": {
+          "materials": 6,
+          "materialRefs": 13,
+          "textures": 6,
+          "textureRefs": 8,
+          "pending": 0,
+          "failed": 0
+        },
+        "benches": "original",
+        "paving": {
+          "model": "Standard",
+          "color": "stone",
+          "normal": 0.7,
+          "roughness": "map",
+          "ao": true,
+          "filter": 8,
+          "effectiveFilter": 8
+        }
+      }
+    }
+  ]
+}

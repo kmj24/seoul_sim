@@ -1,3 +1,8 @@
+import { inspectPNG } from './graphics/renderer/colorProbe'
+import { exposures, type Tone } from './graphics/renderer/color'
+import { off, added, balanced, type Lighting } from './graphics/lighting/daylight'
+import { original, standard, full, type PavingOptions } from './graphics/materials/paving'
+import { surfaces } from './graphics/benchPreview'
 import { duration, preset, route, shots, summary, type Variant } from './experiment'
 import type { Stage } from './stage'
 import { baseline, presets, type Quality } from './graphics/renderer/quality'
@@ -9,8 +14,14 @@ const fingerprint = async (blob: Blob) => {
   const bytes = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())
   return Array.from(new Uint8Array(bytes), (x) => x.toString(16).padStart(2, '0')).join('')
 }
-export const qualityRun = location.hash.startsWith('#quality=')
-export let recorder: string | undefined = location.hash.match(/^#(?:record|quality)=([a-f0-9-]{36})$/)?.[1]
+export const uvRun = location.hash.startsWith('#uv=')
+export const pbrRun = location.hash.startsWith('#pbr=')
+export const hdrRun = location.hash.startsWith('#hdr=')
+export const colorRun = location.hash.startsWith('#color=')
+export const qualityRun = colorRun || hdrRun || pbrRun || uvRun || location.hash.startsWith('#quality=')
+export let recorder: string | undefined = location.hash.match(
+  /^#(?:record|quality|uv|pbr|hdr|color)=([a-f0-9-]{36})$/,
+)?.[1]
 export function endRecording() {
   recorder = undefined
 }
@@ -29,6 +40,10 @@ function context(s: Stage) {
   const gl = canvas.getContext('webgl2')!
   const ext = gl.getExtension('WEBGL_debug_renderer_info')
   return {
+    benches: s.data().benches,
+    paving: s.data().paving,
+    lighting: s.data().lighting,
+    color: s.data().color,
     when: new Date().toISOString(),
     browser: navigator.userAgent,
     gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
@@ -232,4 +247,229 @@ export async function inspectQuality(s: Stage) {
     records.push({ id, pose, a, checks })
   }
   await save('quality.json', records)
+}
+
+export async function inspectUV(s: Stage) {
+  const previews = []
+  s.draw(preset('start'), 'A')
+  for (const view of surfaces) {
+    const sample = s.preview(view)
+    try {
+      const data = sample.draw()
+      const image = await png(s.canvas)
+      await save('uv-' + view + '.png', image)
+      previews.push({ view, ...data, hash: await fingerprint(image) })
+    } finally {
+      sample.dispose()
+    }
+  }
+  const comparisons = []
+  for (const id of shots) {
+    const pose = preset(id)
+    await s.settle(pose)
+    const capture = async (v: Variant) => {
+      s.draw(pose, v)
+      return { ...s.data(), view: s.view(), hash: await fingerprint(await png(s.canvas)) }
+    }
+    s.quality.setB(baseline)
+    const a = await capture('A')
+    s.setBenches('split')
+    const split = await capture('B')
+    s.setBenches('checker')
+    const checker = await capture('B')
+    const back = await capture('A')
+    const again = await capture('B')
+    s.quality.setB(presets.Medium)
+    const medium = await capture('B')
+    comparisons.push({ id, a, split, checker, back, again, medium })
+  }
+  await save('uv.json', { previews, comparisons })
+}
+
+export async function inspectPaving(s: Stage) {
+  const pose = preset('start')
+  await s.settle(pose)
+  s.quality.setB(baseline)
+  const stone: PavingOptions = { ...standard, color: 'stone' }
+  const raised: PavingOptions = { ...stone, normal: 0.7 }
+  const settings: Record<string, PavingOptions> = {
+    original,
+    grid: { ...original, color: 'grid' },
+    standard,
+    stone,
+    mild: { ...raised, normal: 0.4 },
+    raised,
+    gloss: { ...raised, roughness: 0.3 },
+    rough: { ...raised, roughness: 'map' },
+    ao: { ...full, filter: 4 },
+    single: { ...full, filter: 1 },
+    full,
+  }
+  async function capture(v: Variant, low: boolean, name?: string) {
+    s.draw(pose, v, low)
+    const image = await png(s.canvas)
+    if (name) await save('pbr-' + name + '.png', image)
+    return { hash: await fingerprint(image), view: s.view(), quality: s.quality.snapshot(), ...s.data() }
+  }
+  const a = await capture('A', true)
+  const samples = []
+  for (const [name, o] of Object.entries(settings)) {
+    const begin = performance.now()
+    await s.paving.setB(o)
+    const readyMs = performance.now() - begin
+    samples.push({ name, readyMs, ...(await capture('B', true, name)) })
+  }
+  const back = await capture('A', true),
+    again = await capture('B', true)
+  const comparisons = []
+  for (const id of shots) {
+    const p = preset(id)
+    await s.settle(p)
+    async function sample(v: Variant) {
+      s.draw(p, v)
+      return { hash: await fingerprint(await png(s.canvas)), view: s.view(), ...s.data() }
+    }
+    s.quality.setB(baseline)
+    const a = await sample('A'),
+      b = await sample('B')
+    s.quality.setB(presets.Medium)
+    const medium = await sample('B')
+    comparisons.push({ id, a, b, medium })
+  }
+  await s.settle(pose)
+  s.quality.setB(baseline)
+  await s.paving.setB(original)
+  const reset = await capture('B', true)
+  await save('pbr.json', { a, samples, back, again, reset, comparisons })
+}
+
+// 출력 sRGB 코드값 평균이다. 같은 카메라에서 밝기 변화를 보기 위한 지표로만 사용한다.
+function graySample(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext('webgl2')!
+  const pixels = new Uint8Array(64 * 64 * 4)
+  gl.readPixels(
+    Math.floor(canvas.width * 0.3) - 32,
+    Math.floor(canvas.height * 0.42) - 32,
+    64,
+    64,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    pixels,
+  )
+  let sum = 0
+  for (let i = 0; i < pixels.length; i += 4)
+    sum += 0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]
+  return Number((sum / 4096).toFixed(2))
+}
+
+export async function inspectDaylight(s: Stage) {
+  const pose = preset('start')
+  s.quality.setB(baseline)
+  await s.settle(pose)
+  await s.paving.setB(full)
+  const samples = []
+  async function capture(v: Variant, probes: boolean, name?: string, p = pose) {
+    s.draw(p, v, false, probes)
+    const gray = probes ? graySample(s.canvas) : null
+    const image = await png(s.canvas)
+    if (name) await save('hdr-' + name + '.png', image)
+    return { ...s.data(), view: s.view(), quality: s.quality.snapshot(), gray, hash: await fingerprint(image) }
+  }
+  const settings: Record<string, Lighting> = {
+    off,
+    added,
+    balanced,
+    dim: { ...balanced, intensity: 0.5 },
+    bright: { ...balanced, intensity: 1 },
+    turned: { ...balanced, rotation: 180 },
+    realigned: balanced,
+  }
+  for (const [name, options] of Object.entries(settings)) {
+    const t = performance.now()
+    await s.daylight.setB(options)
+    const readyMs = performance.now() - t
+    if (s.daylight.snapshot().failed) throw Error('HDR 기록 실패')
+    samples.push({ name, readyMs, ...(await capture('B', true, name === 'realigned' ? undefined : name)) })
+  }
+  const back = await capture('A', true)
+  const again = await capture('B', true)
+  await s.daylight.setB(off)
+  const reset = await capture('B', true)
+  await s.daylight.setB(balanced)
+  const reloaded = await capture('B', true)
+  const comparisons = []
+  for (const id of shots) {
+    const p = preset(id)
+    await s.settle(p)
+    s.quality.setB(baseline)
+    const a = await capture('A', false, undefined, p)
+    await s.daylight.setB(off)
+    const before = await capture('B', false, id + '-off', p)
+    await s.daylight.setB(balanced)
+    const b = await capture('B', false, id + '-balanced', p)
+    s.quality.setB(presets.Medium)
+    const medium = await capture('B', false, undefined, p)
+    comparisons.push({ id, a, before, b, medium })
+  }
+  await save('hdr.json', { samples, back, again, reset, reloaded, comparisons })
+}
+
+export async function inspectColor(s: Stage) {
+  s.quality.setB(baseline)
+  await Promise.all([s.paving.setB(full), s.daylight.setB(balanced)])
+  if (s.daylight.snapshot().failed || s.data().managed.failed) throw Error('색상 실험 자료 준비 실패')
+  const comparisons = []
+  const bench = []
+  const modes: Tone[] = [null, ...exposures]
+  for (const id of [...shots, 'probes'] as const) {
+    const probe = id === 'probes'
+    const pose = preset(probe ? 'start' : id)
+    await s.settle(pose)
+    const capture = async (v: Variant) => {
+      s.draw(pose, v, false, probe)
+      return {
+        hash: await fingerprint(await png(s.canvas)),
+        view: s.view(),
+        quality: s.quality.snapshot(),
+        ...s.data(),
+      }
+    }
+    s.quality.setB(baseline)
+    const a = await capture('A')
+    const samples = []
+    for (const mode of modes) {
+      s.color.setB(mode)
+      s.draw(pose, 'B', false, probe)
+      const { image, ...pixels } = await inspectPNG(s.canvas, id, png)
+      const name = mode === null ? 'none' : String(Math.round(mode * 10)).padStart(2, '0')
+      await save('color-' + id + '-' + name + '.png', image)
+      samples.push({
+        name,
+        ...pixels,
+        hash: await fingerprint(image),
+        view: s.view(),
+        quality: s.quality.snapshot(),
+        ...s.data(),
+      })
+      if (id === 'start' && (mode === null || mode === 1)) {
+        const preview = s.preview('flat')
+        try {
+          preview.draw()
+          bench.push({ mode, hash: await fingerprint(await png(s.canvas)), after: s.color.snapshot() })
+        } finally {
+          preview.dispose()
+        }
+      }
+    }
+    const back = await capture('A'),
+      again = await capture('B')
+    s.color.setB(null)
+    const reset = await capture('B')
+    s.color.setB(1)
+    const selected = await capture('B')
+    s.quality.setB(presets.Medium)
+    const medium = await capture('B')
+    comparisons.push({ id, a, samples, back, again, reset, selected, medium })
+  }
+  await save('color.json', { bench, comparisons })
 }
